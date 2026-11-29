@@ -67,7 +67,7 @@ This section documents the architecture, design patterns, and key flows of the J
 
 - JWebMP AgGrid runs as a library JAR in the host application
 - Host application embeds AG Grid Angular and serves HTML/CSS/JS to browsers
-- WebSocket connections are managed by the host's GuicedEE/Vert.x server
+- WebSocket connections are managed by the host's Guiced/Vert.x server
 
 ---
 

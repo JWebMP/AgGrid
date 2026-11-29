@@ -19,7 +19,7 @@ graph TB
         DataService["Data Service Layer<br/>fetchData impl"]
     end
     
-    subgraph "Server - GuicedEE/Vert.x"
+    subgraph "Server - Guiced/Vert.x"
         InjectionContext["Injection Context<br/>IoC Container"]
         WebSocketServer["WebSocket Server<br/>Message Broker"]
     end
