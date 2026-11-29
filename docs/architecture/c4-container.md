@@ -62,14 +62,14 @@ graph TB
 | **AG Grid Library** | Grid rendering, column definitions, row data management, sorting/filtering/pagination |
 | **WebSocket Client** | Listens for server-pushed messages, updates grid rowData via GridApi |
 
-### Server-Side (JWebMP + GuicedEE)
+### Server-Side (JWebMP + Guiced)
 
 | Container | Responsibility |
 |-----------|-----------------|
 | **AgGrid Component** | Java POJO representing grid configuration; CRTP fluent API for setup |
 | **WebSocket Receiver** | Abstract message handler; dispatches to grid's fetchData() on events |
 | **Data Service Layer** | Application-specific implementation of fetchData(); queries DB, APIs, etc. |
-| **Injection Context** | GuicedEE IoC; resolves grid subclass instances and their dependencies |
+| **Injection Context** | Guiced IoC; resolves grid subclass instances and their dependencies |
 | **WebSocket Server** | Vert.x-based server; maintains client connections, routes messages |
 
 ---
@@ -148,8 +148,8 @@ protected static class AgGridFetchDataReceiver extends WebSocketAbstractCallRece
 | Layer | Depends On |
 |-------|-----------|
 | **Client** | AG Grid Angular (npm), Angular 21, RxJS (WebSocket subscriptions) |
-| **AgGrid Plugin** | JWebMP Core, GuicedEE Client, Lombok (optional), JSpecify (nullness) |
-| **Host App** | AgGrid Plugin (Maven dependency), JWebMP BOM, GuicedEE StandaloneBOM |
+| **AgGrid Plugin** | JWebMP Core, Guiced Client, Lombok (optional), JSpecify (nullness) |
+| **Host App** | AgGrid Plugin (Maven dependency), JWebMP BOM, Guiced StandaloneBOM |
 
 ---
 

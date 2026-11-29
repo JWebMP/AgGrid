@@ -9,15 +9,15 @@ graph TB
     
     JWebMPApp["JWebMP Host Application<br/>Backend Services"]
     AgGridPlugin["AgGrid Plugin<br/>Grid Component Library"]
-    GuicedEE["GuicedEE Client<br/>IoC/WebSocket"]
+    Guiced["Guiced Client<br/>IoC/WebSocket"]
     VertxServer["Vert.x 5 Server<br/>HTTP/WebSocket"]
     ExternalAPIs["External Services<br/>Data APIs, Auth"]
     
     User -->|uses| Browser
     Browser -->|loads| JWebMPApp
     JWebMPApp -->|embeds| AgGridPlugin
-    AgGridPlugin -->|depends on| GuicedEE
-    GuicedEE -->|communicates via| VertxServer
+    AgGridPlugin -->|depends on| Guiced
+    Guiced -->|communicates via| VertxServer
     VertxServer -->|serves| Browser
     VertxServer -->|calls| ExternalAPIs
     
@@ -25,7 +25,7 @@ graph TB
     style User fill:#F0F4C3
     style JWebMPApp fill:#FFF9C4
     style AgGridPlugin fill:#F1F8E9
-    style GuicedEE fill:#E0F2F1
+    style Guiced fill:#E0F2F1
     style VertxServer fill:#FFEBEE
     style ExternalAPIs fill:#F3E5F5
 ```
@@ -38,7 +38,7 @@ graph TB
 | **Web Browser** | Angular 21 + AG Grid Community/Enterprise | Renders grid UI, handles user input, WebSocket messages |
 | **JWebMP Host App** | Server-side Java application | Hosts AgGrid plugin, provides data, manages WebSocket receivers |
 | **AgGrid Plugin** | This library | Bridges Java grid configuration to Angular via annotations |
-| **GuicedEE Client** | Lightweight IoC container + WebSocket | Enables server-pushed grid updates, dependency injection |
+| **Guiced Client** | Lightweight IoC container + WebSocket | Enables server-pushed grid updates, dependency injection |
 | **Vert.x 5 Server** | Reactive HTTP/WebSocket backbone | Serves HTML/CSS/JS, handles WebSocket connections |
 | **External Services** | Data sources, authentication, APIs | Invoked by JWebMP host to populate grid data |
 
@@ -71,7 +71,7 @@ graph TB
 ## Trust Boundaries & Security
 
 - **Client-Side**: Browser + Angular code (user-controlled, untrusted for server decisions)
-- **Server-Side**: JWebMP + GuicedEE + Vert.x (authoritative, validates grid requests)
+- **Server-Side**: JWebMP + Guiced + Vert.x (authoritative, validates grid requests)
 - **Transport**: WebSocket + TLS (encrypted in production)
 - **Validation**: Server must validate all grid filter/sort/pagination requests
 

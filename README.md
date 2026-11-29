@@ -219,7 +219,7 @@ gridApi.createRangeChart(
 
 ### Technology Stack
 
-- **Backend**: Java 25 LTS, Maven, GuicedEE (IoC), Vert.x 5 (reactive), Hibernate (ORM)
+- **Backend**: Java 25 LTS, Maven, Guiced (IoC), Vert.x 5 (reactive), Hibernate (ORM)
 - **Frontend**: Angular 21, TypeScript, AG Grid v35.0.0+
 - **Integration**: JWebMP Page Configurators, ServiceLoader SPI
 - **Data**: Server-side row model, WebSocket real-time updates, transactions
@@ -456,7 +456,7 @@ limitations under the License.
 
 - **[AG Grid](https://www.ag-grid.com/)** — Enterprise data grid library
 - **[JWebMP](https://jwebmp.com/)** — Server-driven web framework
-- **[GuicedEE](https://github.com/GedMarc/GuicedEE)** — Dependency injection framework
+- **[Guiced](https://github.com/GedMarc/GuicedEE)** — Dependency injection framework
 - **[Vert.x](https://vertx.io/)** — Reactive runtime
 
 ---

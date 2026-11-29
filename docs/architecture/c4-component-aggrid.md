@@ -154,7 +154,7 @@ graph TB
 #### `AgGridPageConfigurator` (PageConfigurator Pattern)
 - **Role**: Plugin lifecycle manager
 - **Methods**: `setEnabled(boolean)` — Enable/disable plugin globally
-- **GuicedEE Integration**: Auto-discovered via SPI; no manual wiring needed
+- **Guiced Integration**: Auto-discovered via SPI; no manual wiring needed
 
 ---
 

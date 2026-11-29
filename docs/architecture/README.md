@@ -14,7 +14,7 @@ This section documents the architecture, design patterns, and key flows of the J
 
 1. **Component-Driven**: The plugin wraps AG Grid Angular as a JWebMP component, enabling server-driven grid configuration and client-side event handling.
 2. **CRTP Fluent API**: Subclasses of `AgGrid<J>` use CRTP chaining for expressive configuration (Java 25 LTS idiom).
-3. **WebSocket Real-Time Updates**: Grids subscribe to server-pushed data via WebSocket listeners (GuicedEE Client integration).
+3. **WebSocket Real-Time Updates**: Grids subscribe to server-pushed data via WebSocket listeners (Guiced Client integration).
 4. **Angular Module Integration**: Automatic `@NgImportReference` annotation processing bridges Java configuration to Angular module imports.
 5. **TDD-First Design**: Grid behavior, renderers, and data bindings are specified in code annotations and validated via Jacoco/SonarQube.
 
