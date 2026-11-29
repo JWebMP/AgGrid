@@ -13,10 +13,12 @@ import org.jspecify.annotations.Nullable;
  * @author DevSuite
  * @since 2025
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class PaginationOptions<J extends PaginationOptions<J>>
-{
+public class PaginationOptions<J extends PaginationOptions<J>> {
     @JsonProperty("pagination")
     private @Nullable Boolean pagination;
 
@@ -34,64 +36,54 @@ public class PaginationOptions<J extends PaginationOptions<J>>
 
     // Getters
 
-    public @Nullable Boolean getPagination()
-    {
+    public @Nullable Boolean getPagination() {
         return pagination;
     }
 
-    public @Nullable Integer getPaginationPageSize()
-    {
+    public @Nullable Integer getPaginationPageSize() {
         return paginationPageSize;
     }
 
-    public @Nullable Object getPaginationPageSizeSelector()
-    {
+    public @Nullable Object getPaginationPageSizeSelector() {
         return paginationPageSizeSelector;
     }
 
-    public @Nullable Boolean getSuppressPaginationPanel()
-    {
+    public @Nullable Boolean getSuppressPaginationPanel() {
         return suppressPaginationPanel;
     }
 
-    public @Nullable Boolean getSuppressPaginationGetRows()
-    {
+    public @Nullable Boolean getSuppressPaginationGetRows() {
         return suppressPaginationGetRows;
     }
 
     // Setters with CRTP return type
 
     @SuppressWarnings("unchecked")
-    public J setPagination(@Nullable Boolean pagination)
-    {
+    public J setPagination(@Nullable Boolean pagination) {
         this.pagination = pagination;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setPaginationPageSize(@Nullable Integer paginationPageSize)
-    {
+    public J setPaginationPageSize(@Nullable Integer paginationPageSize) {
         this.paginationPageSize = paginationPageSize;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setPaginationPageSizeSelector(@Nullable Object paginationPageSizeSelector)
-    {
+    public J setPaginationPageSizeSelector(@Nullable Object paginationPageSizeSelector) {
         this.paginationPageSizeSelector = paginationPageSizeSelector;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSuppressPaginationPanel(@Nullable Boolean suppressPaginationPanel)
-    {
+    public J setSuppressPaginationPanel(@Nullable Boolean suppressPaginationPanel) {
         this.suppressPaginationPanel = suppressPaginationPanel;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSuppressPaginationGetRows(@Nullable Boolean suppressPaginationGetRows)
-    {
+    public J setSuppressPaginationGetRows(@Nullable Boolean suppressPaginationGetRows) {
         this.suppressPaginationGetRows = suppressPaginationGetRows;
         return (J) this;
     }

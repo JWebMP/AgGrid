@@ -14,10 +14,12 @@ import com.fasterxml.jackson.annotation.JsonRawValue;
  * @author YourName
  * @since 2025
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class RowGroupingOptions<J extends RowGroupingOptions<J>>
-{
+public class RowGroupingOptions<J extends RowGroupingOptions<J>> {
     // ===== [1] GROUPING DISPLAY & RENDERING =====
 
     /**
@@ -236,83 +238,68 @@ public class RowGroupingOptions<J extends RowGroupingOptions<J>>
 
     // ===== GETTERS & SETTERS =====
 
-    public String getGroupDisplayType()
-    {
+    public String getGroupDisplayType() {
         return groupDisplayType;
     }
 
-    public @org.jspecify.annotations.NonNull J setGroupDisplayType(String groupDisplayType)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupDisplayType(String groupDisplayType) {
         this.groupDisplayType = groupDisplayType;
         return (J) this;
     }
 
-    public AgGridColumnDef<?> getAutoGroupColumnDef()
-    {
-        if (autoGroupColumnDef == null)
-        {
+    public AgGridColumnDef<?> getAutoGroupColumnDef() {
+        if (autoGroupColumnDef == null) {
             autoGroupColumnDef = new AgGridColumnDef<>();
         }
         return autoGroupColumnDef;
     }
 
-    public @org.jspecify.annotations.NonNull J setAutoGroupColumnDef(AgGridColumnDef<?> autoGroupColumnDef)
-    {
+    public @org.jspecify.annotations.NonNull J setAutoGroupColumnDef(AgGridColumnDef<?> autoGroupColumnDef) {
         this.autoGroupColumnDef = autoGroupColumnDef;
         return (J) this;
     }
 
-    public String getGroupRowRenderer()
-    {
+    public String getGroupRowRenderer() {
         return groupRowRenderer;
     }
 
-    public @org.jspecify.annotations.NonNull J setGroupRowRenderer(String groupRowRenderer)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupRowRenderer(String groupRowRenderer) {
         this.groupRowRenderer = groupRowRenderer;
         return (J) this;
     }
 
-    public Object getGroupRowRendererParams()
-    {
+    public Object getGroupRowRendererParams() {
         return groupRowRendererParams;
     }
 
-    public @org.jspecify.annotations.NonNull J setGroupRowRendererParams(Object groupRowRendererParams)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupRowRendererParams(Object groupRowRendererParams) {
         this.groupRowRendererParams = groupRowRendererParams;
         return (J) this;
     }
 
-    public Boolean getShowOpenedGroup()
-    {
+    public Boolean getShowOpenedGroup() {
         return showOpenedGroup;
     }
 
-    public @org.jspecify.annotations.NonNull J setShowOpenedGroup(Boolean showOpenedGroup)
-    {
+    public @org.jspecify.annotations.NonNull J setShowOpenedGroup(Boolean showOpenedGroup) {
         this.showOpenedGroup = showOpenedGroup;
         return (J) this;
     }
 
-    public Boolean getGroupHideParentOfSingleChild()
-    {
+    public Boolean getGroupHideParentOfSingleChild() {
         return groupHideParentOfSingleChild;
     }
 
-    public @org.jspecify.annotations.NonNull J setGroupHideParentOfSingleChild(Boolean groupHideParentOfSingleChild)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupHideParentOfSingleChild(Boolean groupHideParentOfSingleChild) {
         this.groupHideParentOfSingleChild = groupHideParentOfSingleChild;
         return (J) this;
     }
 
-    public Boolean getGroupHideOpenParents()
-    {
+    public Boolean getGroupHideOpenParents() {
         return groupHideOpenParents;
     }
 
-    public @org.jspecify.annotations.NonNull J setGroupHideOpenParents(Boolean groupHideOpenParents)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupHideOpenParents(Boolean groupHideOpenParents) {
         this.groupHideOpenParents = groupHideOpenParents;
         return (J) this;
     }
@@ -320,13 +307,11 @@ public class RowGroupingOptions<J extends RowGroupingOptions<J>>
     /**
      * @return whether selecting a group selects its children
      */
-    public Boolean getGroupSelectsChildren()
-    {
+    public Boolean getGroupSelectsChildren() {
         return groupSelectsChildren;
     }
 
-    public @org.jspecify.annotations.NonNull J setGroupSelectsChildren(Boolean groupSelectsChildren)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupSelectsChildren(Boolean groupSelectsChildren) {
         this.groupSelectsChildren = groupSelectsChildren;
         return (J) this;
     }
@@ -334,277 +319,229 @@ public class RowGroupingOptions<J extends RowGroupingOptions<J>>
     /**
      * @return whether group selection applies only to filtered children
      */
-    public Boolean getGroupSelectsFiltered()
-    {
+    public Boolean getGroupSelectsFiltered() {
         return groupSelectsFiltered;
     }
 
-    public @org.jspecify.annotations.NonNull J setGroupSelectsFiltered(Boolean groupSelectsFiltered)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupSelectsFiltered(Boolean groupSelectsFiltered) {
         this.groupSelectsFiltered = groupSelectsFiltered;
         return (J) this;
     }
 
-    public Integer getGroupDefaultExpanded()
-    {
+    public Integer getGroupDefaultExpanded() {
         return groupDefaultExpanded;
     }
 
-    public @org.jspecify.annotations.NonNull J setGroupDefaultExpanded(Integer groupDefaultExpanded)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupDefaultExpanded(Integer groupDefaultExpanded) {
         this.groupDefaultExpanded = groupDefaultExpanded;
         return (J) this;
     }
 
-    public String getIsGroupOpenByDefault()
-    {
+    public String getIsGroupOpenByDefault() {
         return isGroupOpenByDefault;
     }
 
-    public @org.jspecify.annotations.NonNull J setIsGroupOpenByDefaultRaw(String isGroupOpenByDefaultRawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setIsGroupOpenByDefaultRaw(String isGroupOpenByDefaultRawJs) {
         this.isGroupOpenByDefault = isGroupOpenByDefaultRawJs;
         return (J) this;
     }
 
-    public Boolean getSuppressGroupRowsSticky()
-    {
+    public Boolean getSuppressGroupRowsSticky() {
         return suppressGroupRowsSticky;
     }
 
-    public @org.jspecify.annotations.NonNull J setSuppressGroupRowsSticky(Boolean suppressGroupRowsSticky)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressGroupRowsSticky(Boolean suppressGroupRowsSticky) {
         this.suppressGroupRowsSticky = suppressGroupRowsSticky;
         return (J) this;
     }
 
-    public Integer getGroupLockGroupColumns()
-    {
+    public Integer getGroupLockGroupColumns() {
         return groupLockGroupColumns;
     }
 
-    public @org.jspecify.annotations.NonNull J setGroupLockGroupColumns(Integer groupLockGroupColumns)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupLockGroupColumns(Integer groupLockGroupColumns) {
         this.groupLockGroupColumns = groupLockGroupColumns;
         return (J) this;
     }
 
-    public Boolean getGroupMaintainOrder()
-    {
+    public Boolean getGroupMaintainOrder() {
         return groupMaintainOrder;
     }
 
-    public @org.jspecify.annotations.NonNull J setGroupMaintainOrder(Boolean groupMaintainOrder)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupMaintainOrder(Boolean groupMaintainOrder) {
         this.groupMaintainOrder = groupMaintainOrder;
         return (J) this;
     }
 
-    public Boolean getGroupAllowUnbalanced()
-    {
+    public Boolean getGroupAllowUnbalanced() {
         return groupAllowUnbalanced;
     }
 
-    public @org.jspecify.annotations.NonNull J setGroupAllowUnbalanced(Boolean groupAllowUnbalanced)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupAllowUnbalanced(Boolean groupAllowUnbalanced) {
         this.groupAllowUnbalanced = groupAllowUnbalanced;
         return (J) this;
     }
 
-    public String getInitialGroupOrderComparator()
-    {
+    public String getInitialGroupOrderComparator() {
         return initialGroupOrderComparator;
     }
 
-    public @org.jspecify.annotations.NonNull J setInitialGroupOrderComparatorRaw(String initialGroupOrderComparatorRawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setInitialGroupOrderComparatorRaw(
+            String initialGroupOrderComparatorRawJs) {
         this.initialGroupOrderComparator = initialGroupOrderComparatorRawJs;
         return (J) this;
     }
 
-    public String getRowGroupPanelShow()
-    {
+    public String getRowGroupPanelShow() {
         return rowGroupPanelShow;
     }
 
-    public @org.jspecify.annotations.NonNull J setRowGroupPanelShow(String rowGroupPanelShow)
-    {
+    public @org.jspecify.annotations.NonNull J setRowGroupPanelShow(String rowGroupPanelShow) {
         this.rowGroupPanelShow = rowGroupPanelShow;
         return (J) this;
     }
 
-    public Boolean getRowGroupPanelSuppressSort()
-    {
+    public Boolean getRowGroupPanelSuppressSort() {
         return rowGroupPanelSuppressSort;
     }
 
-    public @org.jspecify.annotations.NonNull J setRowGroupPanelSuppressSort(Boolean rowGroupPanelSuppressSort)
-    {
+    public @org.jspecify.annotations.NonNull J setRowGroupPanelSuppressSort(Boolean rowGroupPanelSuppressSort) {
         this.rowGroupPanelSuppressSort = rowGroupPanelSuppressSort;
         return (J) this;
     }
 
-    public Boolean getSuppressGroupChangesColumnVisibility()
-    {
+    public Boolean getSuppressGroupChangesColumnVisibility() {
         return suppressGroupChangesColumnVisibility;
     }
 
-    public @org.jspecify.annotations.NonNull J setSuppressGroupChangesColumnVisibility(Boolean suppressGroupChangesColumnVisibility)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressGroupChangesColumnVisibility(
+            Boolean suppressGroupChangesColumnVisibility) {
         this.suppressGroupChangesColumnVisibility = suppressGroupChangesColumnVisibility;
         return (J) this;
     }
 
-    public String getGroupHierarchyConfig()
-    {
+    public String getGroupHierarchyConfig() {
         return groupHierarchyConfig;
     }
 
-    public @org.jspecify.annotations.NonNull J setGroupHierarchyConfigRaw(String groupHierarchyConfigRawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupHierarchyConfigRaw(String groupHierarchyConfigRawJs) {
         this.groupHierarchyConfig = groupHierarchyConfigRawJs;
         return (J) this;
     }
 
-    public String getAggFuncs()
-    {
+    public String getAggFuncs() {
         return aggFuncs;
     }
 
-    public @org.jspecify.annotations.NonNull J setAggFuncsRaw(String aggFuncsRawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setAggFuncsRaw(String aggFuncsRawJs) {
         this.aggFuncs = aggFuncsRawJs;
         return (J) this;
     }
 
-    public Boolean getFunctionsReadOnly()
-    {
+    public Boolean getFunctionsReadOnly() {
         return functionsReadOnly;
     }
 
-    public @org.jspecify.annotations.NonNull J setFunctionsReadOnly(Boolean functionsReadOnly)
-    {
+    public @org.jspecify.annotations.NonNull J setFunctionsReadOnly(Boolean functionsReadOnly) {
         this.functionsReadOnly = functionsReadOnly;
         return (J) this;
     }
 
-    public Boolean getSuppressAggFuncInHeader()
-    {
+    public Boolean getSuppressAggFuncInHeader() {
         return suppressAggFuncInHeader;
     }
 
-    public @org.jspecify.annotations.NonNull J setSuppressAggFuncInHeader(Boolean suppressAggFuncInHeader)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressAggFuncInHeader(Boolean suppressAggFuncInHeader) {
         this.suppressAggFuncInHeader = suppressAggFuncInHeader;
         return (J) this;
     }
 
-    public Boolean getAggregateOnlyChangedColumns()
-    {
+    public Boolean getAggregateOnlyChangedColumns() {
         return aggregateOnlyChangedColumns;
     }
 
-    public @org.jspecify.annotations.NonNull J setAggregateOnlyChangedColumns(Boolean aggregateOnlyChangedColumns)
-    {
+    public @org.jspecify.annotations.NonNull J setAggregateOnlyChangedColumns(Boolean aggregateOnlyChangedColumns) {
         this.aggregateOnlyChangedColumns = aggregateOnlyChangedColumns;
         return (J) this;
     }
 
-    public Boolean getSuppressAggFilteredOnly()
-    {
+    public Boolean getSuppressAggFilteredOnly() {
         return suppressAggFilteredOnly;
     }
 
-    public @org.jspecify.annotations.NonNull J setSuppressAggFilteredOnly(Boolean suppressAggFilteredOnly)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressAggFilteredOnly(Boolean suppressAggFilteredOnly) {
         this.suppressAggFilteredOnly = suppressAggFilteredOnly;
         return (J) this;
     }
 
-    public String getGroupAggFiltering()
-    {
+    public String getGroupAggFiltering() {
         return groupAggFiltering;
     }
 
-    public @org.jspecify.annotations.NonNull J setGroupAggFiltering(String groupAggFiltering)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupAggFiltering(String groupAggFiltering) {
         this.groupAggFiltering = groupAggFiltering;
         return (J) this;
     }
 
-    public Boolean getGroupSuppressBlankHeader()
-    {
+    public Boolean getGroupSuppressBlankHeader() {
         return groupSuppressBlankHeader;
     }
 
-    public @org.jspecify.annotations.NonNull J setGroupSuppressBlankHeader(Boolean groupSuppressBlankHeader)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupSuppressBlankHeader(Boolean groupSuppressBlankHeader) {
         this.groupSuppressBlankHeader = groupSuppressBlankHeader;
         return (J) this;
     }
 
-    public String getGroupTotalRow()
-    {
+    public String getGroupTotalRow() {
         return groupTotalRow;
     }
 
-    public @org.jspecify.annotations.NonNull J setGroupTotalRow(String groupTotalRow)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupTotalRow(String groupTotalRow) {
         this.groupTotalRow = groupTotalRow;
         return (J) this;
     }
 
-    public String getGrandTotalRow()
-    {
+    public String getGrandTotalRow() {
         return grandTotalRow;
     }
 
-    public @org.jspecify.annotations.NonNull J setGrandTotalRow(String grandTotalRow)
-    {
+    public @org.jspecify.annotations.NonNull J setGrandTotalRow(String grandTotalRow) {
         this.grandTotalRow = grandTotalRow;
         return (J) this;
     }
 
-    public Boolean getSuppressStickyTotalRow()
-    {
+    public Boolean getSuppressStickyTotalRow() {
         return suppressStickyTotalRow;
     }
 
-    public @org.jspecify.annotations.NonNull J setSuppressStickyTotalRow(Boolean suppressStickyTotalRow)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressStickyTotalRow(Boolean suppressStickyTotalRow) {
         this.suppressStickyTotalRow = suppressStickyTotalRow;
         return (J) this;
     }
 
-    public Boolean getAlwaysAggregateAtRootLevel()
-    {
+    public Boolean getAlwaysAggregateAtRootLevel() {
         return alwaysAggregateAtRootLevel;
     }
 
-    public @org.jspecify.annotations.NonNull J setAlwaysAggregateAtRootLevel(Boolean alwaysAggregateAtRootLevel)
-    {
+    public @org.jspecify.annotations.NonNull J setAlwaysAggregateAtRootLevel(Boolean alwaysAggregateAtRootLevel) {
         this.alwaysAggregateAtRootLevel = alwaysAggregateAtRootLevel;
         return (J) this;
     }
 
-    public String getGetGroupRowAgg()
-    {
+    public String getGetGroupRowAgg() {
         return getGroupRowAgg;
     }
 
-    public @org.jspecify.annotations.NonNull J setGetGroupRowAggRaw(String getGroupRowAggRawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setGetGroupRowAggRaw(String getGroupRowAggRawJs) {
         this.getGroupRowAgg = getGroupRowAggRawJs;
         return (J) this;
     }
 
-    public Boolean getSsrmExpandAllAffectsAllRows()
-    {
+    public Boolean getSsrmExpandAllAffectsAllRows() {
         return ssrmExpandAllAffectsAllRows;
     }
 
-    public @org.jspecify.annotations.NonNull J setSsrmExpandAllAffectsAllRows(Boolean ssrmExpandAllAffectsAllRows)
-    {
+    public @org.jspecify.annotations.NonNull J setSsrmExpandAllAffectsAllRows(Boolean ssrmExpandAllAffectsAllRows) {
         this.ssrmExpandAllAffectsAllRows = ssrmExpandAllAffectsAllRows;
         return (J) this;
     }

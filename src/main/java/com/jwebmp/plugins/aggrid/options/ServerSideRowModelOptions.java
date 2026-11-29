@@ -14,10 +14,12 @@ import org.jspecify.annotations.Nullable;
  * @author DevSuite
  * @since 2025
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class ServerSideRowModelOptions<J extends ServerSideRowModelOptions<J>>
-{
+public class ServerSideRowModelOptions<J extends ServerSideRowModelOptions<J>> {
     /**
      * DataSource callback for fetching rows from server.
      * Signature: (params: IServerSideGetRowsParams) => void
@@ -142,220 +144,184 @@ public class ServerSideRowModelOptions<J extends ServerSideRowModelOptions<J>>
 
     // Getters
 
-    public @Nullable String getServerSideDatasource()
-    {
+    public @Nullable String getServerSideDatasource() {
         return serverSideDatasource;
     }
 
-    public @Nullable Integer getCacheBlockSize()
-    {
+    public @Nullable Integer getCacheBlockSize() {
         return cacheBlockSize;
     }
 
-    public @Nullable Integer getMaxBlocksInCache()
-    {
+    public @Nullable Integer getMaxBlocksInCache() {
         return maxBlocksInCache;
     }
 
-    public @Nullable Integer getMaxConcurrentDatasourceRequests()
-    {
+    public @Nullable Integer getMaxConcurrentDatasourceRequests() {
         return maxConcurrentDatasourceRequests;
     }
 
-    public @Nullable Integer getBlockLoadDebounceMillis()
-    {
+    public @Nullable Integer getBlockLoadDebounceMillis() {
         return blockLoadDebounceMillis;
     }
 
-    public @Nullable Boolean getSuppressServerSideFullWidthLoadingRow()
-    {
+    public @Nullable Boolean getSuppressServerSideFullWidthLoadingRow() {
         return suppressServerSideFullWidthLoadingRow;
     }
 
-    public @Nullable Boolean getPurgeClosedRowNodes()
-    {
+    public @Nullable Boolean getPurgeClosedRowNodes() {
         return purgeClosedRowNodes;
     }
 
-    public @Nullable String getServerSidePivotResultFieldSeparator()
-    {
+    public @Nullable String getServerSidePivotResultFieldSeparator() {
         return serverSidePivotResultFieldSeparator;
     }
 
-    public @Nullable Boolean getServerSideSortAllLevels()
-    {
+    public @Nullable Boolean getServerSideSortAllLevels() {
         return serverSideSortAllLevels;
     }
 
-    public @Nullable Boolean getServerSideEnableClientSideSort()
-    {
+    public @Nullable Boolean getServerSideEnableClientSideSort() {
         return serverSideEnableClientSideSort;
     }
 
-    public @Nullable Boolean getServerSideOnlyRefreshFilteredGroups()
-    {
+    public @Nullable Boolean getServerSideOnlyRefreshFilteredGroups() {
         return serverSideOnlyRefreshFilteredGroups;
     }
 
-    public @Nullable Integer getServerSideInitialRowCount()
-    {
+    public @Nullable Integer getServerSideInitialRowCount() {
         return serverSideInitialRowCount;
     }
 
-    public @Nullable String getGetChildCount()
-    {
+    public @Nullable String getGetChildCount() {
         return getChildCount;
     }
 
-    public @Nullable String getGetServerSideGroupLevelParams()
-    {
+    public @Nullable String getGetServerSideGroupLevelParams() {
         return getServerSideGroupLevelParams;
     }
 
-    public @Nullable String getIsServerSideGroupOpenByDefault()
-    {
+    public @Nullable String getIsServerSideGroupOpenByDefault() {
         return isServerSideGroupOpenByDefault;
     }
 
-    public @Nullable String getIsApplyServerSideTransaction()
-    {
+    public @Nullable String getIsApplyServerSideTransaction() {
         return isApplyServerSideTransaction;
     }
 
-    public @Nullable String getIsServerSideGroup()
-    {
+    public @Nullable String getIsServerSideGroup() {
         return isServerSideGroup;
     }
 
-    public @Nullable String getGetServerSideGroupKey()
-    {
+    public @Nullable String getGetServerSideGroupKey() {
         return getServerSideGroupKey;
     }
 
     // Setters with CRTP return type
 
     @SuppressWarnings("unchecked")
-    public J setServerSideDatasource(@Nullable String serverSideDatasource)
-    {
+    public J setServerSideDatasource(@Nullable String serverSideDatasource) {
         this.serverSideDatasource = serverSideDatasource;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setCacheBlockSize(@Nullable Integer cacheBlockSize)
-    {
+    public J setCacheBlockSize(@Nullable Integer cacheBlockSize) {
         this.cacheBlockSize = cacheBlockSize;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setMaxBlocksInCache(@Nullable Integer maxBlocksInCache)
-    {
+    public J setMaxBlocksInCache(@Nullable Integer maxBlocksInCache) {
         this.maxBlocksInCache = maxBlocksInCache;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setMaxConcurrentDatasourceRequests(@Nullable Integer maxConcurrentDatasourceRequests)
-    {
+    public J setMaxConcurrentDatasourceRequests(@Nullable Integer maxConcurrentDatasourceRequests) {
         this.maxConcurrentDatasourceRequests = maxConcurrentDatasourceRequests;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setBlockLoadDebounceMillis(@Nullable Integer blockLoadDebounceMillis)
-    {
+    public J setBlockLoadDebounceMillis(@Nullable Integer blockLoadDebounceMillis) {
         this.blockLoadDebounceMillis = blockLoadDebounceMillis;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSuppressServerSideFullWidthLoadingRow(@Nullable Boolean suppressServerSideFullWidthLoadingRow)
-    {
+    public J setSuppressServerSideFullWidthLoadingRow(@Nullable Boolean suppressServerSideFullWidthLoadingRow) {
         this.suppressServerSideFullWidthLoadingRow = suppressServerSideFullWidthLoadingRow;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setPurgeClosedRowNodes(@Nullable Boolean purgeClosedRowNodes)
-    {
+    public J setPurgeClosedRowNodes(@Nullable Boolean purgeClosedRowNodes) {
         this.purgeClosedRowNodes = purgeClosedRowNodes;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setServerSidePivotResultFieldSeparator(@Nullable String serverSidePivotResultFieldSeparator)
-    {
+    public J setServerSidePivotResultFieldSeparator(@Nullable String serverSidePivotResultFieldSeparator) {
         this.serverSidePivotResultFieldSeparator = serverSidePivotResultFieldSeparator;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setServerSideSortAllLevels(@Nullable Boolean serverSideSortAllLevels)
-    {
+    public J setServerSideSortAllLevels(@Nullable Boolean serverSideSortAllLevels) {
         this.serverSideSortAllLevels = serverSideSortAllLevels;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setServerSideEnableClientSideSort(@Nullable Boolean serverSideEnableClientSideSort)
-    {
+    public J setServerSideEnableClientSideSort(@Nullable Boolean serverSideEnableClientSideSort) {
         this.serverSideEnableClientSideSort = serverSideEnableClientSideSort;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setServerSideOnlyRefreshFilteredGroups(@Nullable Boolean serverSideOnlyRefreshFilteredGroups)
-    {
+    public J setServerSideOnlyRefreshFilteredGroups(@Nullable Boolean serverSideOnlyRefreshFilteredGroups) {
         this.serverSideOnlyRefreshFilteredGroups = serverSideOnlyRefreshFilteredGroups;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setServerSideInitialRowCount(@Nullable Integer serverSideInitialRowCount)
-    {
+    public J setServerSideInitialRowCount(@Nullable Integer serverSideInitialRowCount) {
         this.serverSideInitialRowCount = serverSideInitialRowCount;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setGetChildCount(@Nullable String getChildCount)
-    {
+    public J setGetChildCount(@Nullable String getChildCount) {
         this.getChildCount = getChildCount;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setGetServerSideGroupLevelParams(@Nullable String getServerSideGroupLevelParams)
-    {
+    public J setGetServerSideGroupLevelParams(@Nullable String getServerSideGroupLevelParams) {
         this.getServerSideGroupLevelParams = getServerSideGroupLevelParams;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setIsServerSideGroupOpenByDefault(@Nullable String isServerSideGroupOpenByDefault)
-    {
+    public J setIsServerSideGroupOpenByDefault(@Nullable String isServerSideGroupOpenByDefault) {
         this.isServerSideGroupOpenByDefault = isServerSideGroupOpenByDefault;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setIsApplyServerSideTransaction(@Nullable String isApplyServerSideTransaction)
-    {
+    public J setIsApplyServerSideTransaction(@Nullable String isApplyServerSideTransaction) {
         this.isApplyServerSideTransaction = isApplyServerSideTransaction;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setIsServerSideGroup(@Nullable String isServerSideGroup)
-    {
+    public J setIsServerSideGroup(@Nullable String isServerSideGroup) {
         this.isServerSideGroup = isServerSideGroup;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setGetServerSideGroupKey(@Nullable String getServerSideGroupKey)
-    {
+    public J setGetServerSideGroupKey(@Nullable String getServerSideGroupKey) {
         this.getServerSideGroupKey = getServerSideGroupKey;
         return (J) this;
     }

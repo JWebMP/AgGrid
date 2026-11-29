@@ -7,14 +7,19 @@ import com.jwebmp.core.base.angular.client.annotations.angular.NgDataType;
 import com.jwebmp.core.base.angular.client.services.interfaces.INgDataType;
 import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @NgDataType
 public class FocusedCellState<T extends FocusedCellState<T>> implements INgDataType<T> {
     @JsonProperty("colId")
     public String colId;
+
     @JsonProperty("rowIndex")
     public Integer rowIndex;
+
     @JsonProperty("rowPinned")
     public String rowPinned;
 

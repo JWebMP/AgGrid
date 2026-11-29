@@ -13,10 +13,12 @@ import org.jspecify.annotations.Nullable;
  * @author DevSuite
  * @since 2025
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class SelectionOptionsExpanded<J extends SelectionOptionsExpanded<J>>
-{
+public class SelectionOptionsExpanded<J extends SelectionOptionsExpanded<J>> {
     @JsonProperty("rowSelection")
     private @Nullable RowSelectionMode rowSelection;
 
@@ -40,88 +42,74 @@ public class SelectionOptionsExpanded<J extends SelectionOptionsExpanded<J>>
 
     // Getters
 
-    public @Nullable RowSelectionMode getRowSelection()
-    {
+    public @Nullable RowSelectionMode getRowSelection() {
         return rowSelection;
     }
 
-    public @Nullable String getCellSelection()
-    {
+    public @Nullable String getCellSelection() {
         return cellSelection;
     }
 
-    public @Nullable Boolean getRowMultiSelectWithClick()
-    {
+    public @Nullable Boolean getRowMultiSelectWithClick() {
         return rowMultiSelectWithClick;
     }
 
-    public @Nullable Boolean getSuppressRowDeselection()
-    {
+    public @Nullable Boolean getSuppressRowDeselection() {
         return suppressRowDeselection;
     }
 
-    public @Nullable Boolean getSuppressCellSelection()
-    {
+    public @Nullable Boolean getSuppressCellSelection() {
         return suppressCellSelection;
     }
 
-    public @Nullable Boolean getSuppressMultiRangeSelection()
-    {
+    public @Nullable Boolean getSuppressMultiRangeSelection() {
         return suppressMultiRangeSelection;
     }
 
-    public @Nullable Boolean getSuppressMultiSort()
-    {
+    public @Nullable Boolean getSuppressMultiSort() {
         return suppressMultiSort;
     }
 
     // Setters with CRTP return type
 
     @SuppressWarnings("unchecked")
-    public J setRowSelection(@Nullable RowSelectionMode rowSelection)
-    {
+    public J setRowSelection(@Nullable RowSelectionMode rowSelection) {
         this.rowSelection = rowSelection;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setCellSelection(@Nullable String cellSelection)
-    {
+    public J setCellSelection(@Nullable String cellSelection) {
         this.cellSelection = cellSelection;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setRowMultiSelectWithClick(@Nullable Boolean rowMultiSelectWithClick)
-    {
+    public J setRowMultiSelectWithClick(@Nullable Boolean rowMultiSelectWithClick) {
         this.rowMultiSelectWithClick = rowMultiSelectWithClick;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSuppressRowDeselection(@Nullable Boolean suppressRowDeselection)
-    {
+    public J setSuppressRowDeselection(@Nullable Boolean suppressRowDeselection) {
         this.suppressRowDeselection = suppressRowDeselection;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSuppressCellSelection(@Nullable Boolean suppressCellSelection)
-    {
+    public J setSuppressCellSelection(@Nullable Boolean suppressCellSelection) {
         this.suppressCellSelection = suppressCellSelection;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSuppressMultiRangeSelection(@Nullable Boolean suppressMultiRangeSelection)
-    {
+    public J setSuppressMultiRangeSelection(@Nullable Boolean suppressMultiRangeSelection) {
         this.suppressMultiRangeSelection = suppressMultiRangeSelection;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSuppressMultiSort(@Nullable Boolean suppressMultiSort)
-    {
+    public J setSuppressMultiSort(@Nullable Boolean suppressMultiSort) {
         this.suppressMultiSort = suppressMultiSort;
         return (J) this;
     }

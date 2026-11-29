@@ -10,8 +10,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * @author YourName
  * @since 2025
  */
-public enum GroupDisplayType
-{
+public enum GroupDisplayType {
     /**
      * Group columns are displayed in a single column (default).
      */
@@ -34,36 +33,29 @@ public enum GroupDisplayType
 
     private final String json;
 
-    GroupDisplayType(String json)
-    {
+    GroupDisplayType(String json) {
         this.json = json;
     }
 
     @JsonValue
-    public String getJson()
-    {
+    public String getJson() {
         return json;
     }
 
     @Override
-    public String toString()
-    {
+    public String toString() {
         return json;
     }
 
     /**
      * Factory method to convert string to enum.
      */
-    public static GroupDisplayType fromString(String value)
-    {
-        if (value == null)
-        {
+    public static GroupDisplayType fromString(String value) {
+        if (value == null) {
             return null;
         }
-        for (GroupDisplayType type : GroupDisplayType.values())
-        {
-            if (type.json.equalsIgnoreCase(value))
-            {
+        for (GroupDisplayType type : GroupDisplayType.values()) {
+            if (type.json.equalsIgnoreCase(value)) {
                 return type;
             }
         }

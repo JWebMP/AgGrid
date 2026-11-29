@@ -16,17 +16,18 @@ import com.jwebmp.plugins.aggrid.options.enums.PivotPanelShowType;
 import java.util.ArrayList;
 import java.util.List;
 
-
 /**
  * The options for AG Grid
  *
  * @author YourName
  * @since 2023
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaScriptPart<J>
-{
+public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaScriptPart<J> {
     /**
      * SECTION ORGANIZATION GUIDE
      * ===========================
@@ -92,7 +93,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * The column definitions - as presented in the html and ts component
      */
-    //@JsonProperty("columnDefs")
+    // @JsonProperty("columnDefs")
     @JsonIgnore
     private List<AgGridColumnDef<?>> columnDefs;
 
@@ -214,7 +215,6 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonProperty("suppressTabbing")
     private Boolean suppressTabbing;
 
-
     /**
      * Function to process columns being removed from pinned sections when viewport is too small
      * Serialized as raw JavaScript.
@@ -335,8 +335,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * Default constructor
      */
-    public AgGridOptionsLegacy()
-    {
+    public AgGridOptionsLegacy() {
         // Default constructor
     }
 
@@ -473,7 +472,6 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      */
     @JsonProperty("allowDragFromColumnsToolPanel")
     private Boolean allowDragFromColumnsToolPanel;
-
 
     // ===== [4] TOOLTIPS =====
     // Tooltip configuration: show delay, hide delay, mouse tracking, mode selection
@@ -648,69 +646,75 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     private Boolean enableCellTextSelection;
 
     // ----- Sorting getters/setters -----
-    public Boolean getAccentedSort() {return accentedSort;}
+    public Boolean getAccentedSort() {
+        return accentedSort;
+    }
 
-    public @org.jspecify.annotations.NonNull J setAccentedSort(Boolean accentedSort)
-    {
+    public @org.jspecify.annotations.NonNull J setAccentedSort(Boolean accentedSort) {
         this.accentedSort = accentedSort;
         return (J) this;
     }
 
-    public Boolean getSuppressMultiSort() {return suppressMultiSort;}
+    public Boolean getSuppressMultiSort() {
+        return suppressMultiSort;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressMultiSort(Boolean suppressMultiSort)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressMultiSort(Boolean suppressMultiSort) {
         this.suppressMultiSort = suppressMultiSort;
         return (J) this;
     }
 
-    public Boolean getAlwaysMultiSort() {return alwaysMultiSort;}
+    public Boolean getAlwaysMultiSort() {
+        return alwaysMultiSort;
+    }
 
-    public @org.jspecify.annotations.NonNull J setAlwaysMultiSort(Boolean alwaysMultiSort)
-    {
+    public @org.jspecify.annotations.NonNull J setAlwaysMultiSort(Boolean alwaysMultiSort) {
         this.alwaysMultiSort = alwaysMultiSort;
         return (J) this;
     }
 
-    public String getMultiSortKey() {return multiSortKey;}
+    public String getMultiSortKey() {
+        return multiSortKey;
+    }
 
-    public @org.jspecify.annotations.NonNull J setMultiSortKey(String multiSortKey)
-    {
+    public @org.jspecify.annotations.NonNull J setMultiSortKey(String multiSortKey) {
         this.multiSortKey = multiSortKey;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setMultiSortKey(MultiSortKey key)
-    {
+    public @org.jspecify.annotations.NonNull J setMultiSortKey(MultiSortKey key) {
         this.multiSortKey = key == null ? null : key.getJson();
         return (J) this;
     }
 
-    public Boolean getSuppressMaintainUnsortedOrder() {return suppressMaintainUnsortedOrder;}
+    public Boolean getSuppressMaintainUnsortedOrder() {
+        return suppressMaintainUnsortedOrder;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressMaintainUnsortedOrder(Boolean suppressMaintainUnsortedOrder)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressMaintainUnsortedOrder(Boolean suppressMaintainUnsortedOrder) {
         this.suppressMaintainUnsortedOrder = suppressMaintainUnsortedOrder;
         return (J) this;
     }
 
-    public String getPostSortRows() {return postSortRows;}
+    public String getPostSortRows() {
+        return postSortRows;
+    }
 
     /**
      * Set the postSortRows callback using a raw JavaScript function or arrow function.
      * Example: "nodes => nodes.sort((a,b)=>a.data.order-b.data.order)".
      * The value is serialized without quotes.
      */
-    public @org.jspecify.annotations.NonNull J setPostSortRowsRaw(String postSortRowsRawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setPostSortRowsRaw(String postSortRowsRawJs) {
         this.postSortRows = postSortRowsRawJs;
         return (J) this;
     }
 
-    public Boolean getDeltaSort() {return deltaSort;}
+    public Boolean getDeltaSort() {
+        return deltaSort;
+    }
 
-    public @org.jspecify.annotations.NonNull J setDeltaSort(Boolean deltaSort)
-    {
+    public @org.jspecify.annotations.NonNull J setDeltaSort(Boolean deltaSort) {
         this.deltaSort = deltaSort;
         return (J) this;
     }
@@ -719,13 +723,14 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * Get cell selection configuration (NEW in v34.2.0).
      */
-    public Object getCellSelection() {return cellSelection;}
+    public Object getCellSelection() {
+        return cellSelection;
+    }
 
     /**
      * Enable or disable cell selection (boolean value).
      */
-    public @org.jspecify.annotations.NonNull J setCellSelection(Boolean enabled)
-    {
+    public @org.jspecify.annotations.NonNull J setCellSelection(Boolean enabled) {
         this.cellSelection = enabled;
         return (J) this;
     }
@@ -734,50 +739,50 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * Set cell selection with detailed configuration object.
      * Can be a CellSelectionOptions object or similar configuration.
      */
-    public @org.jspecify.annotations.NonNull J setCellSelection(Object cellSelectionConfig)
-    {
+    public @org.jspecify.annotations.NonNull J setCellSelection(Object cellSelectionConfig) {
         this.cellSelection = cellSelectionConfig;
         return (J) this;
     }
 
-    public Boolean getSuppressCellFocus() {return suppressCellFocus;}
+    public Boolean getSuppressCellFocus() {
+        return suppressCellFocus;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressCellFocus(Boolean suppressCellFocus)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressCellFocus(Boolean suppressCellFocus) {
         this.suppressCellFocus = suppressCellFocus;
         return (J) this;
     }
 
-    public Boolean getSuppressHeaderFocus() {return suppressHeaderFocus;}
+    public Boolean getSuppressHeaderFocus() {
+        return suppressHeaderFocus;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressHeaderFocus(Boolean suppressHeaderFocus)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressHeaderFocus(Boolean suppressHeaderFocus) {
         this.suppressHeaderFocus = suppressHeaderFocus;
         return (J) this;
     }
 
-    public Boolean getEnableCellTextSelection() {return enableCellTextSelection;}
+    public Boolean getEnableCellTextSelection() {
+        return enableCellTextSelection;
+    }
 
-    public @org.jspecify.annotations.NonNull J setEnableCellTextSelection(Boolean enableCellTextSelection)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableCellTextSelection(Boolean enableCellTextSelection) {
         this.enableCellTextSelection = enableCellTextSelection;
         return (J) this;
     }
 
-
     /**
      * Get locale text customisations object.
      */
-    public com.jwebmp.plugins.aggrid.options.locale.ILocaleText<?> getLocaleText()
-    {
+    public com.jwebmp.plugins.aggrid.options.locale.ILocaleText<?> getLocaleText() {
         return localeText;
     }
 
     /**
      * Set locale text customisations object.
      */
-    public @org.jspecify.annotations.NonNull J setLocaleText(com.jwebmp.plugins.aggrid.options.locale.ILocaleText<?> localeText)
-    {
+    public @org.jspecify.annotations.NonNull J setLocaleText(
+            com.jwebmp.plugins.aggrid.options.locale.ILocaleText<?> localeText) {
         this.localeText = localeText;
         return (J) this;
     }
@@ -785,16 +790,14 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * Get whether Filter Handlers are enabled.
      */
-    public Boolean getEnableFilterHandlers()
-    {
+    public Boolean getEnableFilterHandlers() {
         return enableFilterHandlers;
     }
 
     /**
      * Enable/disable Filter Handlers so Multi Filter buttons control child filters.
      */
-    public @org.jspecify.annotations.NonNull J setEnableFilterHandlers(Boolean enableFilterHandlers)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableFilterHandlers(Boolean enableFilterHandlers) {
         this.enableFilterHandlers = enableFilterHandlers;
         return (J) this;
     }
@@ -802,8 +805,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * Get raw JavaScript onFillStart callback.
      */
-    public String getOnFillStart()
-    {
+    public String getOnFillStart() {
         return onFillStart;
     }
 
@@ -811,8 +813,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * Set the onFillStart callback as raw JavaScript.
      * Example: "e => console.log('fill start', e)".
      */
-    public @org.jspecify.annotations.NonNull J setOnFillStartRaw(String onFillStartRawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setOnFillStartRaw(String onFillStartRawJs) {
         this.onFillStart = onFillStartRawJs;
         return (J) this;
     }
@@ -820,8 +821,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * Get raw JavaScript onFillEnd callback.
      */
-    public String getOnFillEnd()
-    {
+    public String getOnFillEnd() {
         return onFillEnd;
     }
 
@@ -829,8 +829,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * Set the onFillEnd callback as raw JavaScript.
      * Example: "e => console.log('fill end', e)".
      */
-    public @org.jspecify.annotations.NonNull J setOnFillEndRaw(String onFillEndRawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setOnFillEndRaw(String onFillEndRawJs) {
         this.onFillEnd = onFillEndRawJs;
         return (J) this;
     }
@@ -838,10 +837,8 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * Convenience: set Mini Filter placeholder text (searchOoo). Creates LocaleText if needed.
      */
-    public @org.jspecify.annotations.NonNull J setLocaleSearchOoo(String searchOoo)
-    {
-        if (this.localeText == null)
-        {
+    public @org.jspecify.annotations.NonNull J setLocaleSearchOoo(String searchOoo) {
+        if (this.localeText == null) {
             this.localeText = new com.jwebmp.plugins.aggrid.options.locale.LocaleText();
         }
         // Safe cast because we only need to call the interface method
@@ -852,10 +849,8 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * Convenience: set Mini Filter no matches message. Creates LocaleText if needed.
      */
-    public @org.jspecify.annotations.NonNull J setLocaleNoMatches(String noMatches)
-    {
-        if (this.localeText == null)
-        {
+    public @org.jspecify.annotations.NonNull J setLocaleNoMatches(String noMatches) {
+        if (this.localeText == null) {
             this.localeText = new com.jwebmp.plugins.aggrid.options.locale.LocaleText();
         }
         this.localeText.setNoMatches(noMatches);
@@ -867,10 +862,8 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return The column definitions
      */
-    public List<AgGridColumnDef<?>> getColumnDefs()
-    {
-        if (columnDefs == null)
-        {
+    public List<AgGridColumnDef<?>> getColumnDefs() {
+        if (columnDefs == null) {
             columnDefs = new ArrayList<>();
         }
         return columnDefs;
@@ -882,8 +875,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param columnDefs The column definitions
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setColumnDefs(List<AgGridColumnDef<?>> columnDefs)
-    {
+    public @org.jspecify.annotations.NonNull J setColumnDefs(List<AgGridColumnDef<?>> columnDefs) {
         this.columnDefs = columnDefs;
         return (J) this;
     }
@@ -893,10 +885,8 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return The row data
      */
-    public List<Object> getRowData()
-    {
-        if (rowData instanceof List)
-        {
+    public List<Object> getRowData() {
+        if (rowData instanceof List) {
             return (List<Object>) rowData;
         }
         return null;
@@ -908,8 +898,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param rowData The row data
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setRowData(List<Object> rowData)
-    {
+    public @org.jspecify.annotations.NonNull J setRowData(List<Object> rowData) {
         this.rowData = rowData;
         return (J) this;
     }
@@ -918,8 +907,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * Gets the raw rowData binding expression.
      * When non-null/non-empty, this expression will be used for [rowData] binding.
      */
-    public String getRowDataRaw()
-    {
+    public String getRowDataRaw() {
         return rowDataRaw;
     }
 
@@ -931,15 +919,11 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param rowDataRaw The raw expression to bind.
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setRowDataRaw(String rowDataRaw)
-    {
+    public @org.jspecify.annotations.NonNull J setRowDataRaw(String rowDataRaw) {
         this.rowDataRaw = rowDataRaw;
-        if (rowDataRaw != null && !rowDataRaw.isBlank())
-        {
+        if (rowDataRaw != null && !rowDataRaw.isBlank()) {
             this.rowData = new RawValue(rowDataRaw);
-        }
-        else
-        {
+        } else {
             this.rowData = null;
         }
         return (J) this;
@@ -950,8 +934,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return Whether pagination is enabled
      */
-    public Boolean getPagination()
-    {
+    public Boolean getPagination() {
         return pagination;
     }
 
@@ -961,8 +944,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param pagination Whether pagination is enabled
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setPagination(Boolean pagination)
-    {
+    public @org.jspecify.annotations.NonNull J setPagination(Boolean pagination) {
         this.pagination = pagination;
         return (J) this;
     }
@@ -972,8 +954,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return The page size for pagination
      */
-    public Integer getPaginationPageSize()
-    {
+    public Integer getPaginationPageSize() {
         return paginationPageSize;
     }
 
@@ -983,8 +964,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param paginationPageSize The page size for pagination
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setPaginationPageSize(Integer paginationPageSize)
-    {
+    public @org.jspecify.annotations.NonNull J setPaginationPageSize(Integer paginationPageSize) {
         this.paginationPageSize = paginationPageSize;
         return (J) this;
     }
@@ -994,8 +974,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return The row height in pixels
      */
-    public Integer getRowHeight()
-    {
+    public Integer getRowHeight() {
         return rowHeight;
     }
 
@@ -1005,8 +984,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param rowHeight The row height in pixels (e.g., 50)
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setRowHeight(Integer rowHeight)
-    {
+    public @org.jspecify.annotations.NonNull J setRowHeight(Integer rowHeight) {
         this.rowHeight = rowHeight;
         return (J) this;
     }
@@ -1016,22 +994,18 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return The row selection options
      */
-    public RowSelectionOptions<?> getRowSelection()
-    {
+    public RowSelectionOptions<?> getRowSelection() {
         return rowSelection;
     }
 
-    public AgGridColumnDef<?> getDefaultColDef()
-    {
-        if (defaultColDef == null)
-        {
+    public AgGridColumnDef<?> getDefaultColDef() {
+        if (defaultColDef == null) {
             defaultColDef = new AgGridColumnDef<>();
         }
         return defaultColDef;
     }
 
-    public @org.jspecify.annotations.NonNull J setDefaultColDef(AgGridColumnDef<?> defaultColDef)
-    {
+    public @org.jspecify.annotations.NonNull J setDefaultColDef(AgGridColumnDef<?> defaultColDef) {
         this.defaultColDef = defaultColDef;
         return (J) this;
     }
@@ -1042,8 +1016,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param rowSelection The row selection options
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setRowSelection(RowSelectionOptions<?> rowSelection)
-    {
+    public @org.jspecify.annotations.NonNull J setRowSelection(RowSelectionOptions<?> rowSelection) {
         this.rowSelection = rowSelection;
         return (J) this;
     }
@@ -1054,10 +1027,8 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param mode The row selection mode
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setRowSelectionMode(RowSelectionMode mode)
-    {
-        if (this.rowSelection == null)
-        {
+    public @org.jspecify.annotations.NonNull J setRowSelectionMode(RowSelectionMode mode) {
+        if (this.rowSelection == null) {
             this.rowSelection = new RowSelectionOptions<>();
         }
         this.rowSelection.setMode(mode);
@@ -1068,25 +1039,18 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * Convenience overload to set row selection using a string mode: 'single' | 'multiple'.
      * This maps to RowSelectionMode enum values.
      */
-    public @org.jspecify.annotations.NonNull J setRowSelection(String mode)
-    {
-        if (this.rowSelection == null)
-        {
+    public @org.jspecify.annotations.NonNull J setRowSelection(String mode) {
+        if (this.rowSelection == null) {
             this.rowSelection = new RowSelectionOptions<>();
         }
-        if (mode == null)
-        {
+        if (mode == null) {
             this.rowSelection.setMode(null);
             return (J) this;
         }
-        String m = mode.trim()
-                       .toLowerCase();
-        if ("single".equals(m))
-        {
+        String m = mode.trim().toLowerCase();
+        if ("single".equals(m)) {
             this.rowSelection.setMode(RowSelectionMode.SINGLE);
-        }
-        else if ("multiple".equals(m))
-        {
+        } else if ("multiple".equals(m)) {
             this.rowSelection.setMode(RowSelectionMode.MULTIPLE);
         }
         return (J) this;
@@ -1097,8 +1061,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return The header height
      */
-    public Integer getHeaderHeight()
-    {
+    public Integer getHeaderHeight() {
         return headerHeight;
     }
 
@@ -1108,8 +1071,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param headerHeight The header height
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setHeaderHeight(Integer headerHeight)
-    {
+    public @org.jspecify.annotations.NonNull J setHeaderHeight(Integer headerHeight) {
         this.headerHeight = headerHeight;
         return (J) this;
     }
@@ -1119,8 +1081,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return The group header height
      */
-    public Integer getGroupHeaderHeight()
-    {
+    public Integer getGroupHeaderHeight() {
         return groupHeaderHeight;
     }
 
@@ -1130,8 +1091,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param groupHeaderHeight The group header height
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setGroupHeaderHeight(Integer groupHeaderHeight)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupHeaderHeight(Integer groupHeaderHeight) {
         this.groupHeaderHeight = groupHeaderHeight;
         return (J) this;
     }
@@ -1141,8 +1101,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return The floating filters height
      */
-    public Integer getFloatingFiltersHeight()
-    {
+    public Integer getFloatingFiltersHeight() {
         return floatingFiltersHeight;
     }
 
@@ -1152,8 +1111,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param floatingFiltersHeight The floating filters height
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setFloatingFiltersHeight(Integer floatingFiltersHeight)
-    {
+    public @org.jspecify.annotations.NonNull J setFloatingFiltersHeight(Integer floatingFiltersHeight) {
         this.floatingFiltersHeight = floatingFiltersHeight;
         return (J) this;
     }
@@ -1163,8 +1121,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return The pivot header height
      */
-    public Integer getPivotHeaderHeight()
-    {
+    public Integer getPivotHeaderHeight() {
         return pivotHeaderHeight;
     }
 
@@ -1174,8 +1131,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param pivotHeaderHeight The pivot header height
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setPivotHeaderHeight(Integer pivotHeaderHeight)
-    {
+    public @org.jspecify.annotations.NonNull J setPivotHeaderHeight(Integer pivotHeaderHeight) {
         this.pivotHeaderHeight = pivotHeaderHeight;
         return (J) this;
     }
@@ -1185,8 +1141,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return The pivot group header height
      */
-    public Integer getPivotGroupHeaderHeight()
-    {
+    public Integer getPivotGroupHeaderHeight() {
         return pivotGroupHeaderHeight;
     }
 
@@ -1196,8 +1151,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param pivotGroupHeaderHeight The pivot group header height
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setPivotGroupHeaderHeight(Integer pivotGroupHeaderHeight)
-    {
+    public @org.jspecify.annotations.NonNull J setPivotGroupHeaderHeight(Integer pivotGroupHeaderHeight) {
         this.pivotGroupHeaderHeight = pivotGroupHeaderHeight;
         return (J) this;
     }
@@ -1207,8 +1161,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return Whether to automatically adjust header height
      */
-    public Boolean getAutoHeaderHeight()
-    {
+    public Boolean getAutoHeaderHeight() {
         return autoHeaderHeight;
     }
 
@@ -1218,8 +1171,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param autoHeaderHeight Whether to automatically adjust header height
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setAutoHeaderHeight(Boolean autoHeaderHeight)
-    {
+    public @org.jspecify.annotations.NonNull J setAutoHeaderHeight(Boolean autoHeaderHeight) {
         this.autoHeaderHeight = autoHeaderHeight;
         return (J) this;
     }
@@ -1229,8 +1181,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return Whether to hide padded header rows
      */
-    public Boolean getHidePaddedHeaderRows()
-    {
+    public Boolean getHidePaddedHeaderRows() {
         return hidePaddedHeaderRows;
     }
 
@@ -1240,8 +1191,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param hidePaddedHeaderRows Whether to hide padded header rows
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setHidePaddedHeaderRows(Boolean hidePaddedHeaderRows)
-    {
+    public @org.jspecify.annotations.NonNull J setHidePaddedHeaderRows(Boolean hidePaddedHeaderRows) {
         this.hidePaddedHeaderRows = hidePaddedHeaderRows;
         return (J) this;
     }
@@ -1251,8 +1201,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return The default column group definition
      */
-    public AgGridColumnDef<?> getDefaultColGroupDef()
-    {
+    public AgGridColumnDef<?> getDefaultColGroupDef() {
         return defaultColGroupDef;
     }
 
@@ -1262,8 +1211,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param defaultColGroupDef The default column group definition
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setDefaultColGroupDef(AgGridColumnDef<?> defaultColGroupDef)
-    {
+    public @org.jspecify.annotations.NonNull J setDefaultColGroupDef(AgGridColumnDef<?> defaultColGroupDef) {
         this.defaultColGroupDef = defaultColGroupDef;
         return (J) this;
     }
@@ -1273,8 +1221,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return Whether to suppress column move animation
      */
-    public Boolean getSuppressColumnMoveAnimation()
-    {
+    public Boolean getSuppressColumnMoveAnimation() {
         return suppressColumnMoveAnimation;
     }
 
@@ -1284,8 +1231,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param suppressColumnMoveAnimation Whether to suppress column move animation
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setSuppressColumnMoveAnimation(Boolean suppressColumnMoveAnimation)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressColumnMoveAnimation(Boolean suppressColumnMoveAnimation) {
         this.suppressColumnMoveAnimation = suppressColumnMoveAnimation;
         return (J) this;
     }
@@ -1295,8 +1241,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return Whether to suppress columns being hidden when dragged outside the grid
      */
-    public Boolean getSuppressDragLeaveHidesColumns()
-    {
+    public Boolean getSuppressDragLeaveHidesColumns() {
         return suppressDragLeaveHidesColumns;
     }
 
@@ -1306,8 +1251,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param suppressDragLeaveHidesColumns Whether to suppress columns being hidden when dragged outside the grid
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setSuppressDragLeaveHidesColumns(Boolean suppressDragLeaveHidesColumns)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressDragLeaveHidesColumns(Boolean suppressDragLeaveHidesColumns) {
         this.suppressDragLeaveHidesColumns = suppressDragLeaveHidesColumns;
         return (J) this;
     }
@@ -1317,8 +1261,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return Whether to suppress column movement while dragging
      */
-    public Boolean getSuppressMoveWhenColumnDragging()
-    {
+    public Boolean getSuppressMoveWhenColumnDragging() {
         return suppressMoveWhenColumnDragging;
     }
 
@@ -1328,8 +1271,8 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param suppressMoveWhenColumnDragging Whether to suppress column movement while dragging
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setSuppressMoveWhenColumnDragging(Boolean suppressMoveWhenColumnDragging)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressMoveWhenColumnDragging(
+            Boolean suppressMoveWhenColumnDragging) {
         this.suppressMoveWhenColumnDragging = suppressMoveWhenColumnDragging;
         return (J) this;
     }
@@ -1339,8 +1282,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return Whether to suppress tabbing
      */
-    public Boolean getSuppressTabbing()
-    {
+    public Boolean getSuppressTabbing() {
         return suppressTabbing;
     }
 
@@ -1350,20 +1292,17 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param suppressTabbing Whether to suppress tabbing
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setSuppressTabbing(Boolean suppressTabbing)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressTabbing(Boolean suppressTabbing) {
         this.suppressTabbing = suppressTabbing;
         return (J) this;
     }
-
 
     /**
      * Gets the function to process columns being removed from pinned sections when viewport is too small
      *
      * @return The function to process columns being removed from pinned sections
      */
-    public String getProcessUnpinnedColumns()
-    {
+    public String getProcessUnpinnedColumns() {
         return processUnpinnedColumns;
     }
 
@@ -1373,8 +1312,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param processUnpinnedColumns The function to process columns being removed from pinned sections
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setProcessUnpinnedColumns(String processUnpinnedColumns)
-    {
+    public @org.jspecify.annotations.NonNull J setProcessUnpinnedColumns(String processUnpinnedColumns) {
         this.processUnpinnedColumns = processUnpinnedColumns;
         return (J) this;
     }
@@ -1384,8 +1322,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return The auto-size strategy for columns
      */
-    public AutoSizeStrategy getAutoSizeStrategy()
-    {
+    public AutoSizeStrategy getAutoSizeStrategy() {
         return autoSizeStrategy;
     }
 
@@ -1395,8 +1332,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param autoSizeStrategy The auto-size strategy for columns
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setAutoSizeStrategy(AutoSizeStrategy autoSizeStrategy)
-    {
+    public @org.jspecify.annotations.NonNull J setAutoSizeStrategy(AutoSizeStrategy autoSizeStrategy) {
         this.autoSizeStrategy = autoSizeStrategy;
         return (J) this;
     }
@@ -1406,8 +1342,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return The default column resize behavior
      */
-    public String getColResizeDefault()
-    {
+    public String getColResizeDefault() {
         return colResizeDefault;
     }
 
@@ -1417,8 +1352,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param colResizeDefault The default column resize behavior ('normal' or 'shift')
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setColResizeDefault(String colResizeDefault)
-    {
+    public @org.jspecify.annotations.NonNull J setColResizeDefault(String colResizeDefault) {
         this.colResizeDefault = colResizeDefault;
         return (J) this;
     }
@@ -1428,8 +1362,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return Whether to skip the header when auto-sizing columns
      */
-    public Boolean getSkipHeaderOnAutoSize()
-    {
+    public Boolean getSkipHeaderOnAutoSize() {
         return skipHeaderOnAutoSize;
     }
 
@@ -1439,8 +1372,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param skipHeaderOnAutoSize Whether to skip the header when auto-sizing columns
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setSkipHeaderOnAutoSize(Boolean skipHeaderOnAutoSize)
-    {
+    public @org.jspecify.annotations.NonNull J setSkipHeaderOnAutoSize(Boolean skipHeaderOnAutoSize) {
         this.skipHeaderOnAutoSize = skipHeaderOnAutoSize;
         return (J) this;
     }
@@ -1450,8 +1382,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return Whether to suppress column virtualization
      */
-    public Boolean getSuppressColumnVirtualisation()
-    {
+    public Boolean getSuppressColumnVirtualisation() {
         return suppressColumnVirtualisation;
     }
 
@@ -1461,8 +1392,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param suppressColumnVirtualisation Whether to suppress column virtualization
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setSuppressColumnVirtualisation(Boolean suppressColumnVirtualisation)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressColumnVirtualisation(Boolean suppressColumnVirtualisation) {
         this.suppressColumnVirtualisation = suppressColumnVirtualisation;
         return (J) this;
     }
@@ -1472,8 +1402,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return The selection column configuration
      */
-    public AgGridColumnDef<?> getSelectionColumnDef()
-    {
+    public AgGridColumnDef<?> getSelectionColumnDef() {
         return selectionColumnDef;
     }
 
@@ -1483,8 +1412,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param selectionColumnDef The selection column configuration
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setSelectionColumnDef(AgGridColumnDef<?> selectionColumnDef)
-    {
+    public @org.jspecify.annotations.NonNull J setSelectionColumnDef(AgGridColumnDef<?> selectionColumnDef) {
         this.selectionColumnDef = selectionColumnDef;
         return (J) this;
     }
@@ -1494,8 +1422,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return The callback function as a string
      */
-    public String getIsFullWidthRow()
-    {
+    public String getIsFullWidthRow() {
         return isFullWidthRow;
     }
 
@@ -1505,8 +1432,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param isFullWidthRow The callback function as a string
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setIsFullWidthRow(String isFullWidthRow)
-    {
+    public @org.jspecify.annotations.NonNull J setIsFullWidthRow(String isFullWidthRow) {
         this.isFullWidthRow = isFullWidthRow;
         return (J) this;
     }
@@ -1516,8 +1442,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return The cell renderer name
      */
-    public String getFullWidthCellRenderer()
-    {
+    public String getFullWidthCellRenderer() {
         return fullWidthCellRenderer;
     }
 
@@ -1527,8 +1452,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param fullWidthCellRenderer The cell renderer name
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setFullWidthCellRenderer(String fullWidthCellRenderer)
-    {
+    public @org.jspecify.annotations.NonNull J setFullWidthCellRenderer(String fullWidthCellRenderer) {
         this.fullWidthCellRenderer = fullWidthCellRenderer;
         return (J) this;
     }
@@ -1539,8 +1463,8 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param fullWidthCellRendererClassName The cell renderer class name
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setFullWidthCellRendererClassName(String fullWidthCellRendererClassName)
-    {
+    public @org.jspecify.annotations.NonNull J setFullWidthCellRendererClassName(
+            String fullWidthCellRendererClassName) {
         this.fullWidthCellRenderer = fullWidthCellRendererClassName;
         return (J) this;
     }
@@ -1551,8 +1475,8 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param fullWidthCellRendererClass The cell renderer component class
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setFullWidthCellRenderer(Class<? extends INgComponent<?>> fullWidthCellRendererClass)
-    {
+    public @org.jspecify.annotations.NonNull J setFullWidthCellRenderer(
+            Class<? extends INgComponent<?>> fullWidthCellRendererClass) {
         this.fullWidthCellRenderer = fullWidthCellRendererClass.getSimpleName();
         return (J) this;
     }
@@ -1562,8 +1486,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      *
      * @return Whether to embed full width rows
      */
-    public Boolean getEmbedFullWidthRows()
-    {
+    public Boolean getEmbedFullWidthRows() {
         return embedFullWidthRows;
     }
 
@@ -1574,8 +1497,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * @param embedFullWidthRows Whether to embed full width rows
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setEmbedFullWidthRows(Boolean embedFullWidthRows)
-    {
+    public @org.jspecify.annotations.NonNull J setEmbedFullWidthRows(Boolean embedFullWidthRows) {
         this.embedFullWidthRows = embedFullWidthRows;
         return (J) this;
     }
@@ -1583,8 +1505,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * Get the raw JavaScript onCellValueChanged callback.
      */
-    public String getOnCellValueChanged()
-    {
+    public String getOnCellValueChanged() {
         return onCellValueChanged;
     }
 
@@ -1593,8 +1514,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * Example: "params => { params.api.onFilterChanged(); }"
      * The value is serialized without quotes.
      */
-    public @org.jspecify.annotations.NonNull J setOnCellValueChangedRaw(String onCellValueChangedRawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setOnCellValueChangedRaw(String onCellValueChangedRawJs) {
         this.onCellValueChanged = onCellValueChangedRawJs;
         return (J) this;
     }
@@ -1603,8 +1523,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * Convenience: enable re-applying filters automatically after cell edits.
      * This sets onCellValueChanged to call params.api.onFilterChanged().
      */
-    public J enableReapplyFiltersOnCellValueChanged()
-    {
+    public J enableReapplyFiltersOnCellValueChanged() {
         this.onCellValueChanged = "params => { params.api.onFilterChanged(); }";
         return (J) this;
     }
@@ -1612,16 +1531,14 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * Get whether Tree Data mode is enabled.
      */
-    public Boolean getTreeData()
-    {
+    public Boolean getTreeData() {
         return treeData;
     }
 
     /**
      * Enable/disable Tree Data mode.
      */
-    public @org.jspecify.annotations.NonNull J setTreeData(Boolean treeData)
-    {
+    public @org.jspecify.annotations.NonNull J setTreeData(Boolean treeData) {
         this.treeData = treeData;
         return (J) this;
     }
@@ -1629,8 +1546,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * Get the raw JavaScript getDataPath callback used by Tree Data.
      */
-    public String getGetDataPath()
-    {
+    public String getGetDataPath() {
         return getDataPath;
     }
 
@@ -1638,8 +1554,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * Set the getDataPath callback using a raw JavaScript function or arrow function.
      * Example: "(data) => data.path"
      */
-    public @org.jspecify.annotations.NonNull J setGetDataPathRaw(String getDataPathRawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setGetDataPathRaw(String getDataPathRawJs) {
         this.getDataPath = getDataPathRawJs;
         return (J) this;
     }
@@ -1647,10 +1562,8 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * Get the auto group column definition.
      */
-    public AgGridColumnDef<?> getAutoGroupColumnDef()
-    {
-        if (autoGroupColumnDef == null)
-        {
+    public AgGridColumnDef<?> getAutoGroupColumnDef() {
+        if (autoGroupColumnDef == null) {
             autoGroupColumnDef = new AgGridColumnDef<>();
         }
         return autoGroupColumnDef;
@@ -1659,8 +1572,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * Set the auto group column definition used when grouping/tree data is enabled.
      */
-    public @org.jspecify.annotations.NonNull J setAutoGroupColumnDef(AgGridColumnDef<?> autoGroupColumnDef)
-    {
+    public @org.jspecify.annotations.NonNull J setAutoGroupColumnDef(AgGridColumnDef<?> autoGroupColumnDef) {
         this.autoGroupColumnDef = autoGroupColumnDef;
         return (J) this;
     }
@@ -1668,16 +1580,14 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * @return whether cell change flash is enabled at grid level
      */
-    public Boolean getEnableCellChangeFlash()
-    {
+    public Boolean getEnableCellChangeFlash() {
         return enableCellChangeFlash;
     }
 
     /**
      * Enable/disable cell flash on value changes at grid level.
      */
-    public @org.jspecify.annotations.NonNull J setEnableCellChangeFlash(Boolean enableCellChangeFlash)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableCellChangeFlash(Boolean enableCellChangeFlash) {
         this.enableCellChangeFlash = enableCellChangeFlash;
         return (J) this;
     }
@@ -1687,16 +1597,14 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * @return whether row animation is enabled
      */
-    public Boolean getAnimateRows()
-    {
+    public Boolean getAnimateRows() {
         return animateRows;
     }
 
     /**
      * Enable/disable row animation (true by default in AG Grid).
      */
-    public @org.jspecify.annotations.NonNull J setAnimateRows(Boolean animateRows)
-    {
+    public @org.jspecify.annotations.NonNull J setAnimateRows(Boolean animateRows) {
         this.animateRows = animateRows;
         return (J) this;
     }
@@ -1704,16 +1612,14 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * @return the cell flash duration in milliseconds
      */
-    public Integer getCellFlashDuration()
-    {
+    public Integer getCellFlashDuration() {
         return cellFlashDuration;
     }
 
     /**
      * Sets the duration a cell remains in flashed state after changes.
      */
-    public @org.jspecify.annotations.NonNull J setCellFlashDuration(Integer cellFlashDuration)
-    {
+    public @org.jspecify.annotations.NonNull J setCellFlashDuration(Integer cellFlashDuration) {
         this.cellFlashDuration = cellFlashDuration;
         return (J) this;
     }
@@ -1721,16 +1627,14 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * @return the cell fade duration in milliseconds
      */
-    public Integer getCellFadeDuration()
-    {
+    public Integer getCellFadeDuration() {
         return cellFadeDuration;
     }
 
     /**
      * Sets the fade-out duration for the flashed cell state.
      */
-    public @org.jspecify.annotations.NonNull J setCellFadeDuration(Integer cellFadeDuration)
-    {
+    public @org.jspecify.annotations.NonNull J setCellFadeDuration(Integer cellFadeDuration) {
         this.cellFadeDuration = cellFadeDuration;
         return (J) this;
     }
@@ -1738,454 +1642,444 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * @return whether flashing is allowed for changes due to filtering
      */
-    public Boolean getAllowShowChangeAfterFilter()
-    {
+    public Boolean getAllowShowChangeAfterFilter() {
         return allowShowChangeAfterFilter;
     }
 
     /**
      * Allow cells to flash even when change is caused by filtering (default false).
      */
-    public @org.jspecify.annotations.NonNull J setAllowShowChangeAfterFilter(Boolean allowShowChangeAfterFilter)
-    {
+    public @org.jspecify.annotations.NonNull J setAllowShowChangeAfterFilter(Boolean allowShowChangeAfterFilter) {
         this.allowShowChangeAfterFilter = allowShowChangeAfterFilter;
         return (J) this;
     }
 
     // ----- Clipboard getters/setters -----
 
-    public Boolean getCopyHeadersToClipboard()
-    {
+    public Boolean getCopyHeadersToClipboard() {
         return copyHeadersToClipboard;
     }
 
-    public @org.jspecify.annotations.NonNull J setCopyHeadersToClipboard(Boolean copyHeadersToClipboard)
-    {
+    public @org.jspecify.annotations.NonNull J setCopyHeadersToClipboard(Boolean copyHeadersToClipboard) {
         this.copyHeadersToClipboard = copyHeadersToClipboard;
         return (J) this;
     }
 
-    public Boolean getCopyGroupHeadersToClipboard()
-    {
+    public Boolean getCopyGroupHeadersToClipboard() {
         return copyGroupHeadersToClipboard;
     }
 
-    public @org.jspecify.annotations.NonNull J setCopyGroupHeadersToClipboard(Boolean copyGroupHeadersToClipboard)
-    {
+    public @org.jspecify.annotations.NonNull J setCopyGroupHeadersToClipboard(Boolean copyGroupHeadersToClipboard) {
         this.copyGroupHeadersToClipboard = copyGroupHeadersToClipboard;
         return (J) this;
     }
 
-    public String getClipboardDelimiter()
-    {
+    public String getClipboardDelimiter() {
         return clipboardDelimiter;
     }
 
-    public @org.jspecify.annotations.NonNull J setClipboardDelimiter(String clipboardDelimiter)
-    {
+    public @org.jspecify.annotations.NonNull J setClipboardDelimiter(String clipboardDelimiter) {
         this.clipboardDelimiter = clipboardDelimiter;
         return (J) this;
     }
 
-    public Boolean getSuppressCutToClipboard()
-    {
+    public Boolean getSuppressCutToClipboard() {
         return suppressCutToClipboard;
     }
 
-    public @org.jspecify.annotations.NonNull J setSuppressCutToClipboard(Boolean suppressCutToClipboard)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressCutToClipboard(Boolean suppressCutToClipboard) {
         this.suppressCutToClipboard = suppressCutToClipboard;
         return (J) this;
     }
 
-    public Boolean getSuppressLastEmptyLineOnPaste()
-    {
+    public Boolean getSuppressLastEmptyLineOnPaste() {
         return suppressLastEmptyLineOnPaste;
     }
 
-    public @org.jspecify.annotations.NonNull J setSuppressLastEmptyLineOnPaste(Boolean suppressLastEmptyLineOnPaste)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressLastEmptyLineOnPaste(Boolean suppressLastEmptyLineOnPaste) {
         this.suppressLastEmptyLineOnPaste = suppressLastEmptyLineOnPaste;
         return (J) this;
     }
 
-    public Boolean getSuppressClipboardPaste()
-    {
+    public Boolean getSuppressClipboardPaste() {
         return suppressClipboardPaste;
     }
 
-    public @org.jspecify.annotations.NonNull J setSuppressClipboardPaste(Boolean suppressClipboardPaste)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressClipboardPaste(Boolean suppressClipboardPaste) {
         this.suppressClipboardPaste = suppressClipboardPaste;
         return (J) this;
     }
 
-    public Boolean getSuppressClipboardApi()
-    {
+    public Boolean getSuppressClipboardApi() {
         return suppressClipboardApi;
     }
 
-    public @org.jspecify.annotations.NonNull J setSuppressClipboardApi(Boolean suppressClipboardApi)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressClipboardApi(Boolean suppressClipboardApi) {
         this.suppressClipboardApi = suppressClipboardApi;
         return (J) this;
     }
 
-    public String getProcessCellForClipboard()
-    {
+    public String getProcessCellForClipboard() {
         return processCellForClipboard;
     }
 
-    public @org.jspecify.annotations.NonNull J setProcessCellForClipboardRaw(String processCellForClipboard)
-    {
+    public @org.jspecify.annotations.NonNull J setProcessCellForClipboardRaw(String processCellForClipboard) {
         this.processCellForClipboard = processCellForClipboard;
         return (J) this;
     }
 
-    public String getProcessHeaderForClipboard()
-    {
+    public String getProcessHeaderForClipboard() {
         return processHeaderForClipboard;
     }
 
-    public @org.jspecify.annotations.NonNull J setProcessHeaderForClipboardRaw(String processHeaderForClipboard)
-    {
+    public @org.jspecify.annotations.NonNull J setProcessHeaderForClipboardRaw(String processHeaderForClipboard) {
         this.processHeaderForClipboard = processHeaderForClipboard;
         return (J) this;
     }
 
-    public String getProcessGroupHeaderForClipboard()
-    {
+    public String getProcessGroupHeaderForClipboard() {
         return processGroupHeaderForClipboard;
     }
 
-    public @org.jspecify.annotations.NonNull J setProcessGroupHeaderForClipboardRaw(String processGroupHeaderForClipboard)
-    {
+    public @org.jspecify.annotations.NonNull J setProcessGroupHeaderForClipboardRaw(
+            String processGroupHeaderForClipboard) {
         this.processGroupHeaderForClipboard = processGroupHeaderForClipboard;
         return (J) this;
     }
 
-    public String getProcessCellFromClipboard()
-    {
+    public String getProcessCellFromClipboard() {
         return processCellFromClipboard;
     }
 
-    public @org.jspecify.annotations.NonNull J setProcessCellFromClipboardRaw(String processCellFromClipboard)
-    {
+    public @org.jspecify.annotations.NonNull J setProcessCellFromClipboardRaw(String processCellFromClipboard) {
         this.processCellFromClipboard = processCellFromClipboard;
         return (J) this;
     }
 
-    public String getSendToClipboard()
-    {
+    public String getSendToClipboard() {
         return sendToClipboard;
     }
 
-    public @org.jspecify.annotations.NonNull J setSendToClipboardRaw(String sendToClipboard)
-    {
+    public @org.jspecify.annotations.NonNull J setSendToClipboardRaw(String sendToClipboard) {
         this.sendToClipboard = sendToClipboard;
         return (J) this;
     }
 
-    public String getProcessDataFromClipboard()
-    {
+    public String getProcessDataFromClipboard() {
         return processDataFromClipboard;
     }
 
-    public @org.jspecify.annotations.NonNull J setProcessDataFromClipboardRaw(String processDataFromClipboard)
-    {
+    public @org.jspecify.annotations.NonNull J setProcessDataFromClipboardRaw(String processDataFromClipboard) {
         this.processDataFromClipboard = processDataFromClipboard;
         return (J) this;
     }
 
     // ----- Column Moving toggles getters/setters -----
 
-    public Boolean getSuppressMovableColumns()
-    {
+    public Boolean getSuppressMovableColumns() {
         return suppressMovableColumns;
     }
 
-    public @org.jspecify.annotations.NonNull J setSuppressMovableColumns(Boolean suppressMovableColumns)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressMovableColumns(Boolean suppressMovableColumns) {
         this.suppressMovableColumns = suppressMovableColumns;
         return (J) this;
     }
 
-    public Boolean getAllowDragFromColumnsToolPanel() {return allowDragFromColumnsToolPanel;}
+    public Boolean getAllowDragFromColumnsToolPanel() {
+        return allowDragFromColumnsToolPanel;
+    }
 
-    public @org.jspecify.annotations.NonNull J setAllowDragFromColumnsToolPanel(Boolean allowDragFromColumnsToolPanel)
-    {
+    public @org.jspecify.annotations.NonNull J setAllowDragFromColumnsToolPanel(Boolean allowDragFromColumnsToolPanel) {
         this.allowDragFromColumnsToolPanel = allowDragFromColumnsToolPanel;
         return (J) this;
     }
 
     // ----- Tooltip enums -----
-    public enum TooltipShowMode
-    {
+    public enum TooltipShowMode {
         STANDARD("standard"),
         WHEN_TRUNCATED("whenTruncated");
         private final String json;
 
-        TooltipShowMode(String json) {this.json = json;}
+        TooltipShowMode(String json) {
+            this.json = json;
+        }
 
-        public String getJson() {return json;}
+        public String getJson() {
+            return json;
+        }
 
         @Override
-        public String toString() {return json;}
+        public String toString() {
+            return json;
+        }
     }
 
-    public enum TooltipTrigger
-    {
+    public enum TooltipTrigger {
         HOVER("hover"),
         FOCUS("focus");
         private final String json;
 
-        TooltipTrigger(String json) {this.json = json;}
+        TooltipTrigger(String json) {
+            this.json = json;
+        }
 
-        public String getJson() {return json;}
+        public String getJson() {
+            return json;
+        }
 
         @Override
-        public String toString() {return json;}
+        public String toString() {
+            return json;
+        }
     }
 
     // ----- Sorting enums -----
-    public enum MultiSortKey
-    {
+    public enum MultiSortKey {
         CTRL("ctrl");
         private final String json;
 
-        MultiSortKey(String json) {this.json = json;}
+        MultiSortKey(String json) {
+            this.json = json;
+        }
 
-        public String getJson() {return json;}
+        public String getJson() {
+            return json;
+        }
 
         @Override
-        public String toString() {return json;}
+        public String toString() {
+            return json;
+        }
     }
 
     // ----- Tooltip getters/setters -----
 
     // Scrolling getters/setters
-    public Boolean getAlwaysShowHorizontalScroll() {return alwaysShowHorizontalScroll;}
+    public Boolean getAlwaysShowHorizontalScroll() {
+        return alwaysShowHorizontalScroll;
+    }
 
-    public @org.jspecify.annotations.NonNull J setAlwaysShowHorizontalScroll(Boolean v)
-    {
+    public @org.jspecify.annotations.NonNull J setAlwaysShowHorizontalScroll(Boolean v) {
         this.alwaysShowHorizontalScroll = v;
         return (J) this;
     }
 
-    public Boolean getAlwaysShowVerticalScroll() {return alwaysShowVerticalScroll;}
+    public Boolean getAlwaysShowVerticalScroll() {
+        return alwaysShowVerticalScroll;
+    }
 
-    public @org.jspecify.annotations.NonNull J setAlwaysShowVerticalScroll(Boolean v)
-    {
+    public @org.jspecify.annotations.NonNull J setAlwaysShowVerticalScroll(Boolean v) {
         this.alwaysShowVerticalScroll = v;
         return (J) this;
     }
 
-    public Boolean getDebounceVerticalScrollbar() {return debounceVerticalScrollbar;}
+    public Boolean getDebounceVerticalScrollbar() {
+        return debounceVerticalScrollbar;
+    }
 
-    public @org.jspecify.annotations.NonNull J setDebounceVerticalScrollbar(Boolean v)
-    {
+    public @org.jspecify.annotations.NonNull J setDebounceVerticalScrollbar(Boolean v) {
         this.debounceVerticalScrollbar = v;
         return (J) this;
     }
 
-    public Boolean getSuppressHorizontalScroll() {return suppressHorizontalScroll;}
+    public Boolean getSuppressHorizontalScroll() {
+        return suppressHorizontalScroll;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressHorizontalScroll(Boolean v)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressHorizontalScroll(Boolean v) {
         this.suppressHorizontalScroll = v;
         return (J) this;
     }
 
-    public Boolean getSuppressScrollOnNewData() {return suppressScrollOnNewData;}
+    public Boolean getSuppressScrollOnNewData() {
+        return suppressScrollOnNewData;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressScrollOnNewData(Boolean v)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressScrollOnNewData(Boolean v) {
         this.suppressScrollOnNewData = v;
         return (J) this;
     }
 
-    public Boolean getSuppressScrollWhenPopupsAreOpen() {return suppressScrollWhenPopupsAreOpen;}
+    public Boolean getSuppressScrollWhenPopupsAreOpen() {
+        return suppressScrollWhenPopupsAreOpen;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressScrollWhenPopupsAreOpen(Boolean v)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressScrollWhenPopupsAreOpen(Boolean v) {
         this.suppressScrollWhenPopupsAreOpen = v;
         return (J) this;
     }
 
-    public Boolean getSuppressMiddleClickScrolls() {return suppressMiddleClickScrolls;}
+    public Boolean getSuppressMiddleClickScrolls() {
+        return suppressMiddleClickScrolls;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressMiddleClickScrolls(Boolean v)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressMiddleClickScrolls(Boolean v) {
         this.suppressMiddleClickScrolls = v;
         return (J) this;
     }
 
-    public Boolean getSuppressPreventDefaultOnMouseWheel() {return suppressPreventDefaultOnMouseWheel;}
+    public Boolean getSuppressPreventDefaultOnMouseWheel() {
+        return suppressPreventDefaultOnMouseWheel;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressPreventDefaultOnMouseWheel(Boolean v)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressPreventDefaultOnMouseWheel(Boolean v) {
         this.suppressPreventDefaultOnMouseWheel = v;
         return (J) this;
     }
 
-    public Integer getScrollbarWidth() {return scrollbarWidth;}
+    public Integer getScrollbarWidth() {
+        return scrollbarWidth;
+    }
 
-    public @org.jspecify.annotations.NonNull J setScrollbarWidth(Integer v)
-    {
+    public @org.jspecify.annotations.NonNull J setScrollbarWidth(Integer v) {
         this.scrollbarWidth = v;
         return (J) this;
     }
 
-    public Boolean getEnableBrowserTooltips()
-    {
+    public Boolean getEnableBrowserTooltips() {
         return enableBrowserTooltips;
     }
 
-    public @org.jspecify.annotations.NonNull J setEnableBrowserTooltips(Boolean enableBrowserTooltips)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableBrowserTooltips(Boolean enableBrowserTooltips) {
         this.enableBrowserTooltips = enableBrowserTooltips;
         return (J) this;
     }
 
-    public Integer getTooltipShowDelay()
-    {
+    public Integer getTooltipShowDelay() {
         return tooltipShowDelay;
     }
 
-    public @org.jspecify.annotations.NonNull J setTooltipShowDelay(Integer tooltipShowDelay)
-    {
+    public @org.jspecify.annotations.NonNull J setTooltipShowDelay(Integer tooltipShowDelay) {
         this.tooltipShowDelay = tooltipShowDelay;
         return (J) this;
     }
 
-    public Integer getTooltipHideDelay()
-    {
+    public Integer getTooltipHideDelay() {
         return tooltipHideDelay;
     }
 
-    public @org.jspecify.annotations.NonNull J setTooltipHideDelay(Integer tooltipHideDelay)
-    {
+    public @org.jspecify.annotations.NonNull J setTooltipHideDelay(Integer tooltipHideDelay) {
         this.tooltipHideDelay = tooltipHideDelay;
         return (J) this;
     }
 
-    public Boolean getTooltipMouseTrack()
-    {
+    public Boolean getTooltipMouseTrack() {
         return tooltipMouseTrack;
     }
 
-    public @org.jspecify.annotations.NonNull J setTooltipMouseTrack(Boolean tooltipMouseTrack)
-    {
+    public @org.jspecify.annotations.NonNull J setTooltipMouseTrack(Boolean tooltipMouseTrack) {
         this.tooltipMouseTrack = tooltipMouseTrack;
         return (J) this;
     }
 
-    public String getTooltipShowMode()
-    {
+    public String getTooltipShowMode() {
         return tooltipShowMode;
     }
 
-    public @org.jspecify.annotations.NonNull J setTooltipShowMode(String tooltipShowMode)
-    {
+    public @org.jspecify.annotations.NonNull J setTooltipShowMode(String tooltipShowMode) {
         this.tooltipShowMode = tooltipShowMode;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setTooltipShowMode(TooltipShowMode mode)
-    {
+    public @org.jspecify.annotations.NonNull J setTooltipShowMode(TooltipShowMode mode) {
         this.tooltipShowMode = mode == null ? null : mode.getJson();
         return (J) this;
     }
 
-    public String getTooltipTrigger()
-    {
+    public String getTooltipTrigger() {
         return tooltipTrigger;
     }
 
-    public @org.jspecify.annotations.NonNull J setTooltipTrigger(String tooltipTrigger)
-    {
+    public @org.jspecify.annotations.NonNull J setTooltipTrigger(String tooltipTrigger) {
         this.tooltipTrigger = tooltipTrigger;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setTooltipTrigger(TooltipTrigger trigger)
-    {
+    public @org.jspecify.annotations.NonNull J setTooltipTrigger(TooltipTrigger trigger) {
         this.tooltipTrigger = trigger == null ? null : trigger.getJson();
         return (J) this;
     }
 
-    public Boolean getTooltipInteraction()
-    {
+    public Boolean getTooltipInteraction() {
         return tooltipInteraction;
     }
 
-    public @org.jspecify.annotations.NonNull J setTooltipInteraction(Boolean tooltipInteraction)
-    {
+    public @org.jspecify.annotations.NonNull J setTooltipInteraction(Boolean tooltipInteraction) {
         this.tooltipInteraction = tooltipInteraction;
         return (J) this;
     }
 
     // Column Menu display type: 'legacy' | 'new'
-    public enum ColumnMenuType
-    {
+    public enum ColumnMenuType {
         LEGACY("legacy"),
         NEW("new");
         private final String json;
 
-        ColumnMenuType(String json) {this.json = json;}
+        ColumnMenuType(String json) {
+            this.json = json;
+        }
 
-        public String getJson() {return json;}
+        public String getJson() {
+            return json;
+        }
 
         @Override
-        public String toString() {return json;}
+        public String toString() {
+            return json;
+        }
     }
 
     @JsonProperty("columnMenu")
     private String columnMenu;
 
-    public String getColumnMenu() {return columnMenu;}
+    public String getColumnMenu() {
+        return columnMenu;
+    }
 
-    public @org.jspecify.annotations.NonNull J setColumnMenu(String columnMenu)
-    {
+    public @org.jspecify.annotations.NonNull J setColumnMenu(String columnMenu) {
         this.columnMenu = columnMenu;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setColumnMenu(ColumnMenuType type)
-    {
+    public @org.jspecify.annotations.NonNull J setColumnMenu(ColumnMenuType type) {
         this.columnMenu = type == null ? null : type.getJson();
         return (J) this;
     }
 
     // Dom layout type: 'normal' | 'autoHeight' | 'print'
-    public enum DomLayoutType
-    {
+    public enum DomLayoutType {
         NORMAL("normal"),
         AUTO_HEIGHT("autoHeight"),
         PRINT("print");
         private final String json;
 
-        DomLayoutType(String json) {this.json = json;}
+        DomLayoutType(String json) {
+            this.json = json;
+        }
 
-        public String getJson() {return json;}
+        public String getJson() {
+            return json;
+        }
 
         @Override
-        public String toString() {return json;}
+        public String toString() {
+            return json;
+        }
     }
 
     @JsonProperty("domLayout")
     private String domLayout;
 
-    public String getDomLayout() {return domLayout;}
+    public String getDomLayout() {
+        return domLayout;
+    }
 
-    public @org.jspecify.annotations.NonNull J setDomLayout(String domLayout)
-    {
+    public @org.jspecify.annotations.NonNull J setDomLayout(String domLayout) {
         this.domLayout = domLayout;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setDomLayout(DomLayoutType type)
-    {
+    public @org.jspecify.annotations.NonNull J setDomLayout(DomLayoutType type) {
         this.domLayout = type == null ? null : type.getJson();
         return (J) this;
     }
@@ -2210,40 +2104,43 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonRawValue
     private String paginationNumberFormatter;
 
-    public Boolean getPaginationAutoPageSize() {return paginationAutoPageSize;}
+    public Boolean getPaginationAutoPageSize() {
+        return paginationAutoPageSize;
+    }
 
-    public @org.jspecify.annotations.NonNull J setPaginationAutoPageSize(Boolean v)
-    {
+    public @org.jspecify.annotations.NonNull J setPaginationAutoPageSize(Boolean v) {
         this.paginationAutoPageSize = v;
         return (J) this;
     }
 
-    public Boolean getPaginateChildRows() {return paginateChildRows;}
+    public Boolean getPaginateChildRows() {
+        return paginateChildRows;
+    }
 
-    public @org.jspecify.annotations.NonNull J setPaginateChildRows(Boolean v)
-    {
+    public @org.jspecify.annotations.NonNull J setPaginateChildRows(Boolean v) {
         this.paginateChildRows = v;
         return (J) this;
     }
 
-    public Boolean getSuppressPaginationPanel() {return suppressPaginationPanel;}
+    public Boolean getSuppressPaginationPanel() {
+        return suppressPaginationPanel;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressPaginationPanel(Boolean v)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressPaginationPanel(Boolean v) {
         this.suppressPaginationPanel = v;
         return (J) this;
     }
 
-    public Object getPaginationPageSizeSelector() {return paginationPageSizeSelector;}
+    public Object getPaginationPageSizeSelector() {
+        return paginationPageSizeSelector;
+    }
 
-    public @org.jspecify.annotations.NonNull J setPaginationPageSizeSelector(Boolean show)
-    {
+    public @org.jspecify.annotations.NonNull J setPaginationPageSizeSelector(Boolean show) {
         this.paginationPageSizeSelector = show;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setPaginationPageSizeSelector(int[] values)
-    {
+    public @org.jspecify.annotations.NonNull J setPaginationPageSizeSelector(int[] values) {
         this.paginationPageSizeSelector = values;
         return (J) this;
     }
@@ -2251,20 +2148,20 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * Convenience overload accepting a {@code List<Integer>} of page sizes.
      */
-    public @org.jspecify.annotations.NonNull J setPaginationPageSizeSelector(java.util.List<Integer> values)
-    {
+    public @org.jspecify.annotations.NonNull J setPaginationPageSizeSelector(java.util.List<Integer> values) {
         this.paginationPageSizeSelector = values;
         return (J) this;
     }
 
-    public String getPaginationNumberFormatter() {return paginationNumberFormatter;}
+    public String getPaginationNumberFormatter() {
+        return paginationNumberFormatter;
+    }
 
     /**
      * Set the paginationNumberFormatter callback using raw JavaScript.
      * Example: "params => `${params.value.toLocaleString()}`"
      */
-    public @org.jspecify.annotations.NonNull J setPaginationNumberFormatterRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setPaginationNumberFormatterRaw(String rawJs) {
         this.paginationNumberFormatter = rawJs;
         return (J) this;
     }
@@ -2292,68 +2189,76 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     private java.util.List<Object> pinnedBottomRowData;
 
     // Typed enum for pin position convenience
-    public enum RowPinPosition
-    {
+    public enum RowPinPosition {
         TOP("top"),
         BOTTOM("bottom");
         private final String json;
 
-        RowPinPosition(String json) {this.json = json;}
+        RowPinPosition(String json) {
+            this.json = json;
+        }
 
-        public String getJson() {return json;}
+        public String getJson() {
+            return json;
+        }
 
         @Override
-        public String toString() {return json;}
+        public String toString() {
+            return json;
+        }
     }
 
-    public Object getEnableRowPinning() {return enableRowPinning;}
+    public Object getEnableRowPinning() {
+        return enableRowPinning;
+    }
 
-    public @org.jspecify.annotations.NonNull J setEnableRowPinning(Boolean v)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableRowPinning(Boolean v) {
         this.enableRowPinning = v;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setEnableRowPinning(String position)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableRowPinning(String position) {
         this.enableRowPinning = position;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setEnableRowPinning(RowPinPosition pos)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableRowPinning(RowPinPosition pos) {
         this.enableRowPinning = pos == null ? null : pos.getJson();
         return (J) this;
     }
 
-    public String getIsRowPinnable() {return isRowPinnable;}
+    public String getIsRowPinnable() {
+        return isRowPinnable;
+    }
 
-    public @org.jspecify.annotations.NonNull J setIsRowPinnableRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setIsRowPinnableRaw(String rawJs) {
         this.isRowPinnable = rawJs;
         return (J) this;
     }
 
-    public String getIsRowPinned() {return isRowPinned;}
+    public String getIsRowPinned() {
+        return isRowPinned;
+    }
 
-    public @org.jspecify.annotations.NonNull J setIsRowPinnedRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setIsRowPinnedRaw(String rawJs) {
         this.isRowPinned = rawJs;
         return (J) this;
     }
 
-    public java.util.List<Object> getPinnedTopRowData() {return pinnedTopRowData;}
+    public java.util.List<Object> getPinnedTopRowData() {
+        return pinnedTopRowData;
+    }
 
-    public @org.jspecify.annotations.NonNull J setPinnedTopRowData(java.util.List<Object> data)
-    {
+    public @org.jspecify.annotations.NonNull J setPinnedTopRowData(java.util.List<Object> data) {
         this.pinnedTopRowData = data;
         return (J) this;
     }
 
-    public java.util.List<Object> getPinnedBottomRowData() {return pinnedBottomRowData;}
+    public java.util.List<Object> getPinnedBottomRowData() {
+        return pinnedBottomRowData;
+    }
 
-    public @org.jspecify.annotations.NonNull J setPinnedBottomRowData(java.util.List<Object> data)
-    {
+    public @org.jspecify.annotations.NonNull J setPinnedBottomRowData(java.util.List<Object> data) {
         this.pinnedBottomRowData = data;
         return (J) this;
     }
@@ -2409,66 +2314,74 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     private Object noRowsOverlayComponentParams;
 
     // Overlays getters/setters
-    public Boolean getLoading() {return loading;}
+    public Boolean getLoading() {
+        return loading;
+    }
 
-    public @org.jspecify.annotations.NonNull J setLoading(Boolean loading)
-    {
+    public @org.jspecify.annotations.NonNull J setLoading(Boolean loading) {
         this.loading = loading;
         return (J) this;
     }
 
-    public String getOverlayLoadingTemplate() {return overlayLoadingTemplate;}
+    public String getOverlayLoadingTemplate() {
+        return overlayLoadingTemplate;
+    }
 
-    public @org.jspecify.annotations.NonNull J setOverlayLoadingTemplate(String overlayLoadingTemplate)
-    {
+    public @org.jspecify.annotations.NonNull J setOverlayLoadingTemplate(String overlayLoadingTemplate) {
         this.overlayLoadingTemplate = overlayLoadingTemplate;
         return (J) this;
     }
 
-    public Object getLoadingOverlayComponent() {return loadingOverlayComponent;}
+    public Object getLoadingOverlayComponent() {
+        return loadingOverlayComponent;
+    }
 
-    public @org.jspecify.annotations.NonNull J setLoadingOverlayComponent(Object loadingOverlayComponent)
-    {
+    public @org.jspecify.annotations.NonNull J setLoadingOverlayComponent(Object loadingOverlayComponent) {
         this.loadingOverlayComponent = loadingOverlayComponent;
         return (J) this;
     }
 
-    public Object getLoadingOverlayComponentParams() {return loadingOverlayComponentParams;}
+    public Object getLoadingOverlayComponentParams() {
+        return loadingOverlayComponentParams;
+    }
 
-    public @org.jspecify.annotations.NonNull J setLoadingOverlayComponentParams(Object loadingOverlayComponentParams)
-    {
+    public @org.jspecify.annotations.NonNull J setLoadingOverlayComponentParams(Object loadingOverlayComponentParams) {
         this.loadingOverlayComponentParams = loadingOverlayComponentParams;
         return (J) this;
     }
 
-    public Boolean getSuppressNoRowsOverlay() {return suppressNoRowsOverlay;}
+    public Boolean getSuppressNoRowsOverlay() {
+        return suppressNoRowsOverlay;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressNoRowsOverlay(Boolean suppressNoRowsOverlay)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressNoRowsOverlay(Boolean suppressNoRowsOverlay) {
         this.suppressNoRowsOverlay = suppressNoRowsOverlay;
         return (J) this;
     }
 
-    public String getOverlayNoRowsTemplate() {return overlayNoRowsTemplate;}
+    public String getOverlayNoRowsTemplate() {
+        return overlayNoRowsTemplate;
+    }
 
-    public @org.jspecify.annotations.NonNull J setOverlayNoRowsTemplate(String overlayNoRowsTemplate)
-    {
+    public @org.jspecify.annotations.NonNull J setOverlayNoRowsTemplate(String overlayNoRowsTemplate) {
         this.overlayNoRowsTemplate = overlayNoRowsTemplate;
         return (J) this;
     }
 
-    public Object getNoRowsOverlayComponent() {return noRowsOverlayComponent;}
+    public Object getNoRowsOverlayComponent() {
+        return noRowsOverlayComponent;
+    }
 
-    public @org.jspecify.annotations.NonNull J setNoRowsOverlayComponent(Object noRowsOverlayComponent)
-    {
+    public @org.jspecify.annotations.NonNull J setNoRowsOverlayComponent(Object noRowsOverlayComponent) {
         this.noRowsOverlayComponent = noRowsOverlayComponent;
         return (J) this;
     }
 
-    public Object getNoRowsOverlayComponentParams() {return noRowsOverlayComponentParams;}
+    public Object getNoRowsOverlayComponentParams() {
+        return noRowsOverlayComponentParams;
+    }
 
-    public @org.jspecify.annotations.NonNull J setNoRowsOverlayComponentParams(Object noRowsOverlayComponentParams)
-    {
+    public @org.jspecify.annotations.NonNull J setNoRowsOverlayComponentParams(Object noRowsOverlayComponentParams) {
         this.noRowsOverlayComponentParams = noRowsOverlayComponentParams;
         return (J) this;
     }
@@ -2494,29 +2407,32 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonRawValue
     private String loadingCellRendererSelector;
 
-    public Object getLoadingCellRenderer() {return loadingCellRenderer;}
+    public Object getLoadingCellRenderer() {
+        return loadingCellRenderer;
+    }
 
-    public @org.jspecify.annotations.NonNull J setLoadingCellRenderer(Object loadingCellRenderer)
-    {
+    public @org.jspecify.annotations.NonNull J setLoadingCellRenderer(Object loadingCellRenderer) {
         this.loadingCellRenderer = loadingCellRenderer;
         return (J) this;
     }
 
-    public Object getLoadingCellRendererParams() {return loadingCellRendererParams;}
+    public Object getLoadingCellRendererParams() {
+        return loadingCellRendererParams;
+    }
 
-    public @org.jspecify.annotations.NonNull J setLoadingCellRendererParams(Object loadingCellRendererParams)
-    {
+    public @org.jspecify.annotations.NonNull J setLoadingCellRendererParams(Object loadingCellRendererParams) {
         this.loadingCellRendererParams = loadingCellRendererParams;
         return (J) this;
     }
 
-    public String getLoadingCellRendererSelector() {return loadingCellRendererSelector;}
+    public String getLoadingCellRendererSelector() {
+        return loadingCellRendererSelector;
+    }
 
     /**
      * Set loadingCellRendererSelector using raw JS. Example: "params => ({ component: 'MyRenderer' })".
      */
-    public @org.jspecify.annotations.NonNull J setLoadingCellRendererSelectorRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setLoadingCellRendererSelectorRaw(String rawJs) {
         this.loadingCellRendererSelector = rawJs;
         return (J) this;
     }
@@ -2567,58 +2483,65 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonProperty("columnHoverHighlight")
     private Boolean columnHoverHighlight;
 
-    public Object getRowStyle() {return rowStyle;}
+    public Object getRowStyle() {
+        return rowStyle;
+    }
 
-    public @org.jspecify.annotations.NonNull J setRowStyle(Object rowStyle)
-    {
+    public @org.jspecify.annotations.NonNull J setRowStyle(Object rowStyle) {
         this.rowStyle = rowStyle;
         return (J) this;
     }
 
-    public String getGetRowStyle() {return getRowStyle;}
+    public String getGetRowStyle() {
+        return getRowStyle;
+    }
 
-    public @org.jspecify.annotations.NonNull J setGetRowStyleRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setGetRowStyleRaw(String rawJs) {
         this.getRowStyle = rawJs;
         return (J) this;
     }
 
-    public Object getRowClass() {return rowClass;}
+    public Object getRowClass() {
+        return rowClass;
+    }
 
-    public @org.jspecify.annotations.NonNull J setRowClass(Object rowClass)
-    {
+    public @org.jspecify.annotations.NonNull J setRowClass(Object rowClass) {
         this.rowClass = rowClass;
         return (J) this;
     }
 
-    public String getGetRowClass() {return getRowClass;}
+    public String getGetRowClass() {
+        return getRowClass;
+    }
 
-    public @org.jspecify.annotations.NonNull J setGetRowClassRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setGetRowClassRaw(String rawJs) {
         this.getRowClass = rawJs;
         return (J) this;
     }
 
-    public Object getRowClassRules() {return rowClassRules;}
+    public Object getRowClassRules() {
+        return rowClassRules;
+    }
 
-    public @org.jspecify.annotations.NonNull J setRowClassRules(Object rowClassRules)
-    {
+    public @org.jspecify.annotations.NonNull J setRowClassRules(Object rowClassRules) {
         this.rowClassRules = rowClassRules;
         return (J) this;
     }
 
-    public Boolean getSuppressRowHoverHighlight() {return suppressRowHoverHighlight;}
+    public Boolean getSuppressRowHoverHighlight() {
+        return suppressRowHoverHighlight;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressRowHoverHighlight(Boolean suppressRowHoverHighlight)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressRowHoverHighlight(Boolean suppressRowHoverHighlight) {
         this.suppressRowHoverHighlight = suppressRowHoverHighlight;
         return (J) this;
     }
 
-    public Boolean getColumnHoverHighlight() {return columnHoverHighlight;}
+    public Boolean getColumnHoverHighlight() {
+        return columnHoverHighlight;
+    }
 
-    public @org.jspecify.annotations.NonNull J setColumnHoverHighlight(Boolean columnHoverHighlight)
-    {
+    public @org.jspecify.annotations.NonNull J setColumnHoverHighlight(Boolean columnHoverHighlight) {
         this.columnHoverHighlight = columnHoverHighlight;
         return (J) this;
     }
@@ -2643,26 +2566,30 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonProperty("allowContextMenuWithControlKey")
     private Boolean allowContextMenuWithControlKey;
 
-    public Boolean getSuppressContextMenu() {return suppressContextMenu;}
+    public Boolean getSuppressContextMenu() {
+        return suppressContextMenu;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressContextMenu(Boolean suppressContextMenu)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressContextMenu(Boolean suppressContextMenu) {
         this.suppressContextMenu = suppressContextMenu;
         return (J) this;
     }
 
-    public Boolean getPreventDefaultOnContextMenu() {return preventDefaultOnContextMenu;}
+    public Boolean getPreventDefaultOnContextMenu() {
+        return preventDefaultOnContextMenu;
+    }
 
-    public @org.jspecify.annotations.NonNull J setPreventDefaultOnContextMenu(Boolean preventDefaultOnContextMenu)
-    {
+    public @org.jspecify.annotations.NonNull J setPreventDefaultOnContextMenu(Boolean preventDefaultOnContextMenu) {
         this.preventDefaultOnContextMenu = preventDefaultOnContextMenu;
         return (J) this;
     }
 
-    public Boolean getAllowContextMenuWithControlKey() {return allowContextMenuWithControlKey;}
+    public Boolean getAllowContextMenuWithControlKey() {
+        return allowContextMenuWithControlKey;
+    }
 
-    public @org.jspecify.annotations.NonNull J setAllowContextMenuWithControlKey(Boolean allowContextMenuWithControlKey)
-    {
+    public @org.jspecify.annotations.NonNull J setAllowContextMenuWithControlKey(
+            Boolean allowContextMenuWithControlKey) {
         this.allowContextMenuWithControlKey = allowContextMenuWithControlKey;
         return (J) this;
     }
@@ -2704,45 +2631,50 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonRawValue
     private String tabToNextCell;
 
-    public String getFocusGridInnerElement() {return focusGridInnerElement;}
+    public String getFocusGridInnerElement() {
+        return focusGridInnerElement;
+    }
 
     /**
      * Example: "() => true" to handle focusing yourself.
      */
-    public @org.jspecify.annotations.NonNull J setFocusGridInnerElementRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setFocusGridInnerElementRaw(String rawJs) {
         this.focusGridInnerElement = rawJs;
         return (J) this;
     }
 
-    public String getNavigateToNextHeader() {return navigateToNextHeader;}
+    public String getNavigateToNextHeader() {
+        return navigateToNextHeader;
+    }
 
-    public @org.jspecify.annotations.NonNull J setNavigateToNextHeaderRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setNavigateToNextHeaderRaw(String rawJs) {
         this.navigateToNextHeader = rawJs;
         return (J) this;
     }
 
-    public String getTabToNextHeader() {return tabToNextHeader;}
+    public String getTabToNextHeader() {
+        return tabToNextHeader;
+    }
 
-    public @org.jspecify.annotations.NonNull J setTabToNextHeaderRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setTabToNextHeaderRaw(String rawJs) {
         this.tabToNextHeader = rawJs;
         return (J) this;
     }
 
-    public String getNavigateToNextCell() {return navigateToNextCell;}
+    public String getNavigateToNextCell() {
+        return navigateToNextCell;
+    }
 
-    public @org.jspecify.annotations.NonNull J setNavigateToNextCellRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setNavigateToNextCellRaw(String rawJs) {
         this.navigateToNextCell = rawJs;
         return (J) this;
     }
 
-    public String getTabToNextCell() {return tabToNextCell;}
+    public String getTabToNextCell() {
+        return tabToNextCell;
+    }
 
-    public @org.jspecify.annotations.NonNull J setTabToNextCellRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setTabToNextCellRaw(String rawJs) {
         this.tabToNextCell = rawJs;
         return (J) this;
     }
@@ -2810,85 +2742,96 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonProperty("rowBuffer")
     private Integer rowBuffer;
 
-    public Boolean getDebug() {return debug;}
+    public Boolean getDebug() {
+        return debug;
+    }
 
-    public @org.jspecify.annotations.NonNull J setDebug(Boolean debug)
-    {
+    public @org.jspecify.annotations.NonNull J setDebug(Boolean debug) {
         this.debug = debug;
         return (J) this;
     }
 
-    public Boolean getSuppressFocusAfterRefresh() {return suppressFocusAfterRefresh;}
+    public Boolean getSuppressFocusAfterRefresh() {
+        return suppressFocusAfterRefresh;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressFocusAfterRefresh(Boolean suppressFocusAfterRefresh)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressFocusAfterRefresh(Boolean suppressFocusAfterRefresh) {
         this.suppressFocusAfterRefresh = suppressFocusAfterRefresh;
         return (J) this;
     }
 
-    public Boolean getEnsureDomOrder() {return ensureDomOrder;}
+    public Boolean getEnsureDomOrder() {
+        return ensureDomOrder;
+    }
 
-    public @org.jspecify.annotations.NonNull J setEnsureDomOrder(Boolean ensureDomOrder)
-    {
+    public @org.jspecify.annotations.NonNull J setEnsureDomOrder(Boolean ensureDomOrder) {
         this.ensureDomOrder = ensureDomOrder;
         return (J) this;
     }
 
-    public String getGridId() {return gridId;}
+    public String getGridId() {
+        return gridId;
+    }
 
-    public @org.jspecify.annotations.NonNull J setGridId(String gridId)
-    {
+    public @org.jspecify.annotations.NonNull J setGridId(String gridId) {
         this.gridId = gridId;
         return (J) this;
     }
 
-    public String getProcessRowPostCreate() {return processRowPostCreate;}
+    public String getProcessRowPostCreate() {
+        return processRowPostCreate;
+    }
 
     /**
      * Set raw JS: e.g., "params => { console.log('row created'); }"
      */
-    public @org.jspecify.annotations.NonNull J setProcessRowPostCreateRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setProcessRowPostCreateRaw(String rawJs) {
         this.processRowPostCreate = rawJs;
         return (J) this;
     }
 
-    public Boolean getEnableRtl() {return enableRtl;}
+    public Boolean getEnableRtl() {
+        return enableRtl;
+    }
 
-    public @org.jspecify.annotations.NonNull J setEnableRtl(Boolean enableRtl)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableRtl(Boolean enableRtl) {
         this.enableRtl = enableRtl;
         return (J) this;
     }
 
-    public Boolean getSuppressRowVirtualisation() {return suppressRowVirtualisation;}
+    public Boolean getSuppressRowVirtualisation() {
+        return suppressRowVirtualisation;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressRowVirtualisation(Boolean suppressRowVirtualisation)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressRowVirtualisation(Boolean suppressRowVirtualisation) {
         this.suppressRowVirtualisation = suppressRowVirtualisation;
         return (J) this;
     }
 
-    public Boolean getSuppressMaxRenderedRowRestriction() {return suppressMaxRenderedRowRestriction;}
+    public Boolean getSuppressMaxRenderedRowRestriction() {
+        return suppressMaxRenderedRowRestriction;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressMaxRenderedRowRestriction(Boolean suppressMaxRenderedRowRestriction)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressMaxRenderedRowRestriction(
+            Boolean suppressMaxRenderedRowRestriction) {
         this.suppressMaxRenderedRowRestriction = suppressMaxRenderedRowRestriction;
         return (J) this;
     }
 
-    public Boolean getEnableCellSpan() {return enableCellSpan;}
+    public Boolean getEnableCellSpan() {
+        return enableCellSpan;
+    }
 
-    public @org.jspecify.annotations.NonNull J setEnableCellSpan(Boolean enableCellSpan)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableCellSpan(Boolean enableCellSpan) {
         this.enableCellSpan = enableCellSpan;
         return (J) this;
     }
 
-    public Integer getRowBuffer() {return rowBuffer;}
+    public Integer getRowBuffer() {
+        return rowBuffer;
+    }
 
-    public @org.jspecify.annotations.NonNull J setRowBuffer(Integer rowBuffer)
-    {
+    public @org.jspecify.annotations.NonNull J setRowBuffer(Integer rowBuffer) {
         this.rowBuffer = rowBuffer;
         return (J) this;
     }
@@ -2944,69 +2887,77 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonProperty("keepDetailRowsCount")
     private Integer keepDetailRowsCount;
 
-    public Boolean getMasterDetail() {return masterDetail;}
+    public Boolean getMasterDetail() {
+        return masterDetail;
+    }
 
-    public @org.jspecify.annotations.NonNull J setMasterDetail(Boolean masterDetail)
-    {
+    public @org.jspecify.annotations.NonNull J setMasterDetail(Boolean masterDetail) {
         this.masterDetail = masterDetail;
         return (J) this;
     }
 
-    public String getIsRowMaster() {return isRowMaster;}
+    public String getIsRowMaster() {
+        return isRowMaster;
+    }
 
     /**
      * Set raw JS for isRowMaster, e.g., {@code params => params.data && params.data.master}
      */
-    public @org.jspecify.annotations.NonNull J setIsRowMasterRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setIsRowMasterRaw(String rawJs) {
         this.isRowMaster = rawJs;
         return (J) this;
     }
 
-    public Object getDetailCellRenderer() {return detailCellRenderer;}
+    public Object getDetailCellRenderer() {
+        return detailCellRenderer;
+    }
 
-    public @org.jspecify.annotations.NonNull J setDetailCellRenderer(Object detailCellRenderer)
-    {
+    public @org.jspecify.annotations.NonNull J setDetailCellRenderer(Object detailCellRenderer) {
         this.detailCellRenderer = detailCellRenderer;
         return (J) this;
     }
 
-    public Object getDetailCellRendererParams() {return detailCellRendererParams;}
+    public Object getDetailCellRendererParams() {
+        return detailCellRendererParams;
+    }
 
-    public @org.jspecify.annotations.NonNull J setDetailCellRendererParams(Object detailCellRendererParams)
-    {
+    public @org.jspecify.annotations.NonNull J setDetailCellRendererParams(Object detailCellRendererParams) {
         this.detailCellRendererParams = detailCellRendererParams;
         return (J) this;
     }
 
-    public Integer getDetailRowHeight() {return detailRowHeight;}
+    public Integer getDetailRowHeight() {
+        return detailRowHeight;
+    }
 
-    public @org.jspecify.annotations.NonNull J setDetailRowHeight(Integer detailRowHeight)
-    {
+    public @org.jspecify.annotations.NonNull J setDetailRowHeight(Integer detailRowHeight) {
         this.detailRowHeight = detailRowHeight;
         return (J) this;
     }
 
-    public Boolean getDetailRowAutoHeight() {return detailRowAutoHeight;}
+    public Boolean getDetailRowAutoHeight() {
+        return detailRowAutoHeight;
+    }
 
-    public @org.jspecify.annotations.NonNull J setDetailRowAutoHeight(Boolean detailRowAutoHeight)
-    {
+    public @org.jspecify.annotations.NonNull J setDetailRowAutoHeight(Boolean detailRowAutoHeight) {
         this.detailRowAutoHeight = detailRowAutoHeight;
         return (J) this;
     }
 
-    public Boolean getKeepDetailRows() {return keepDetailRows;}
+    public Boolean getKeepDetailRows() {
+        return keepDetailRows;
+    }
 
-    public @org.jspecify.annotations.NonNull J setKeepDetailRows(Boolean keepDetailRows)
-    {
+    public @org.jspecify.annotations.NonNull J setKeepDetailRows(Boolean keepDetailRows) {
         this.keepDetailRows = keepDetailRows;
         return (J) this;
     }
 
-    public Integer getKeepDetailRowsCount() {return keepDetailRowsCount;}
+    public Integer getKeepDetailRowsCount() {
+        return keepDetailRowsCount;
+    }
 
-    public @org.jspecify.annotations.NonNull J setKeepDetailRowsCount(Integer keepDetailRowsCount)
-    {
+    public @org.jspecify.annotations.NonNull J setKeepDetailRowsCount(Integer keepDetailRowsCount) {
         this.keepDetailRowsCount = keepDetailRowsCount;
         return (J) this;
     }
@@ -3075,82 +3026,93 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonRawValue
     private String isRowValidDropPosition;
 
-    public Boolean getRowDragManaged() {return rowDragManaged;}
+    public Boolean getRowDragManaged() {
+        return rowDragManaged;
+    }
 
-    public @org.jspecify.annotations.NonNull J setRowDragManaged(Boolean rowDragManaged)
-    {
+    public @org.jspecify.annotations.NonNull J setRowDragManaged(Boolean rowDragManaged) {
         this.rowDragManaged = rowDragManaged;
         return (J) this;
     }
 
-    public Boolean getRowDragEntireRow() {return rowDragEntireRow;}
+    public Boolean getRowDragEntireRow() {
+        return rowDragEntireRow;
+    }
 
-    public @org.jspecify.annotations.NonNull J setRowDragEntireRow(Boolean rowDragEntireRow)
-    {
+    public @org.jspecify.annotations.NonNull J setRowDragEntireRow(Boolean rowDragEntireRow) {
         this.rowDragEntireRow = rowDragEntireRow;
         return (J) this;
     }
 
-    public Boolean getRowDragMultiRow() {return rowDragMultiRow;}
+    public Boolean getRowDragMultiRow() {
+        return rowDragMultiRow;
+    }
 
-    public @org.jspecify.annotations.NonNull J setRowDragMultiRow(Boolean rowDragMultiRow)
-    {
+    public @org.jspecify.annotations.NonNull J setRowDragMultiRow(Boolean rowDragMultiRow) {
         this.rowDragMultiRow = rowDragMultiRow;
         return (J) this;
     }
 
-    public Boolean getSuppressRowDrag() {return suppressRowDrag;}
+    public Boolean getSuppressRowDrag() {
+        return suppressRowDrag;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressRowDrag(Boolean suppressRowDrag)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressRowDrag(Boolean suppressRowDrag) {
         this.suppressRowDrag = suppressRowDrag;
         return (J) this;
     }
 
-    public Boolean getSuppressMoveWhenRowDragging() {return suppressMoveWhenRowDragging;}
+    public Boolean getSuppressMoveWhenRowDragging() {
+        return suppressMoveWhenRowDragging;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressMoveWhenRowDragging(Boolean suppressMoveWhenRowDragging)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressMoveWhenRowDragging(Boolean suppressMoveWhenRowDragging) {
         this.suppressMoveWhenRowDragging = suppressMoveWhenRowDragging;
         return (J) this;
     }
 
-    public String getRowDragText() {return rowDragText;}
+    public String getRowDragText() {
+        return rowDragText;
+    }
 
-    public @org.jspecify.annotations.NonNull J setRowDragTextRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setRowDragTextRaw(String rawJs) {
         this.rowDragText = rawJs;
         return (J) this;
     }
 
-    public Object getDragAndDropImageComponent() {return dragAndDropImageComponent;}
+    public Object getDragAndDropImageComponent() {
+        return dragAndDropImageComponent;
+    }
 
-    public @org.jspecify.annotations.NonNull J setDragAndDropImageComponent(Object dragAndDropImageComponent)
-    {
+    public @org.jspecify.annotations.NonNull J setDragAndDropImageComponent(Object dragAndDropImageComponent) {
         this.dragAndDropImageComponent = dragAndDropImageComponent;
         return (J) this;
     }
 
-    public Object getDragAndDropImageComponentParams() {return dragAndDropImageComponentParams;}
+    public Object getDragAndDropImageComponentParams() {
+        return dragAndDropImageComponentParams;
+    }
 
-    public @org.jspecify.annotations.NonNull J setDragAndDropImageComponentParams(Object dragAndDropImageComponentParams)
-    {
+    public @org.jspecify.annotations.NonNull J setDragAndDropImageComponentParams(
+            Object dragAndDropImageComponentParams) {
         this.dragAndDropImageComponentParams = dragAndDropImageComponentParams;
         return (J) this;
     }
 
-    public Integer getRowDragInsertDelay() {return rowDragInsertDelay;}
+    public Integer getRowDragInsertDelay() {
+        return rowDragInsertDelay;
+    }
 
-    public @org.jspecify.annotations.NonNull J setRowDragInsertDelay(Integer rowDragInsertDelay)
-    {
+    public @org.jspecify.annotations.NonNull J setRowDragInsertDelay(Integer rowDragInsertDelay) {
         this.rowDragInsertDelay = rowDragInsertDelay;
         return (J) this;
     }
 
-    public String getIsRowValidDropPosition() {return isRowValidDropPosition;}
+    public String getIsRowValidDropPosition() {
+        return isRowValidDropPosition;
+    }
 
-    public @org.jspecify.annotations.NonNull J setIsRowValidDropPositionRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setIsRowValidDropPositionRaw(String rawJs) {
         this.isRowValidDropPosition = rawJs;
         return (J) this;
     }
@@ -3187,48 +3149,52 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonProperty("styleNonce")
     private String styleNonce;
 
-    public Object getTheme() {return theme;}
+    public Object getTheme() {
+        return theme;
+    }
 
-    public @org.jspecify.annotations.NonNull J setTheme(Object theme)
-    {
+    public @org.jspecify.annotations.NonNull J setTheme(Object theme) {
         this.theme = theme;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setTheme(String theme)
-    {
+    public @org.jspecify.annotations.NonNull J setTheme(String theme) {
         this.theme = theme;
         return (J) this;
     }
 
-    public Boolean getLoadThemeGoogleFonts() {return loadThemeGoogleFonts;}
+    public Boolean getLoadThemeGoogleFonts() {
+        return loadThemeGoogleFonts;
+    }
 
-    public @org.jspecify.annotations.NonNull J setLoadThemeGoogleFonts(Boolean loadThemeGoogleFonts)
-    {
+    public @org.jspecify.annotations.NonNull J setLoadThemeGoogleFonts(Boolean loadThemeGoogleFonts) {
         this.loadThemeGoogleFonts = loadThemeGoogleFonts;
         return (J) this;
     }
 
-    public Object getThemeStyleContainer() {return themeStyleContainer;}
+    public Object getThemeStyleContainer() {
+        return themeStyleContainer;
+    }
 
-    public @org.jspecify.annotations.NonNull J setThemeStyleContainer(Object themeStyleContainer)
-    {
+    public @org.jspecify.annotations.NonNull J setThemeStyleContainer(Object themeStyleContainer) {
         this.themeStyleContainer = themeStyleContainer;
         return (J) this;
     }
 
-    public String getThemeCssLayer() {return themeCssLayer;}
+    public String getThemeCssLayer() {
+        return themeCssLayer;
+    }
 
-    public @org.jspecify.annotations.NonNull J setThemeCssLayer(String themeCssLayer)
-    {
+    public @org.jspecify.annotations.NonNull J setThemeCssLayer(String themeCssLayer) {
         this.themeCssLayer = themeCssLayer;
         return (J) this;
     }
 
-    public String getStyleNonce() {return styleNonce;}
+    public String getStyleNonce() {
+        return styleNonce;
+    }
 
-    public @org.jspecify.annotations.NonNull J setStyleNonce(String styleNonce)
-    {
+    public @org.jspecify.annotations.NonNull J setStyleNonce(String styleNonce) {
         this.styleNonce = styleNonce;
         return (J) this;
     }
@@ -3244,26 +3210,29 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonProperty("resetRowDataOnUpdate")
     private Boolean resetRowDataOnUpdate;
 
-    public Integer getAsyncTransactionWaitMillis() {return asyncTransactionWaitMillis;}
+    public Integer getAsyncTransactionWaitMillis() {
+        return asyncTransactionWaitMillis;
+    }
 
-    public @org.jspecify.annotations.NonNull J setAsyncTransactionWaitMillis(Integer millis)
-    {
+    public @org.jspecify.annotations.NonNull J setAsyncTransactionWaitMillis(Integer millis) {
         this.asyncTransactionWaitMillis = millis;
         return (J) this;
     }
 
-    public Boolean getSuppressModelUpdateAfterUpdateTransaction() {return suppressModelUpdateAfterUpdateTransaction;}
+    public Boolean getSuppressModelUpdateAfterUpdateTransaction() {
+        return suppressModelUpdateAfterUpdateTransaction;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressModelUpdateAfterUpdateTransaction(Boolean v)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressModelUpdateAfterUpdateTransaction(Boolean v) {
         this.suppressModelUpdateAfterUpdateTransaction = v;
         return (J) this;
     }
 
-    public Boolean getResetRowDataOnUpdate() {return resetRowDataOnUpdate;}
+    public Boolean getResetRowDataOnUpdate() {
+        return resetRowDataOnUpdate;
+    }
 
-    public @org.jspecify.annotations.NonNull J setResetRowDataOnUpdate(Boolean v)
-    {
+    public @org.jspecify.annotations.NonNull J setResetRowDataOnUpdate(Boolean v) {
         this.resetRowDataOnUpdate = v;
         return (J) this;
     }
@@ -3272,10 +3241,11 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonProperty("immutableData")
     private Boolean immutableData;
 
-    public Boolean getImmutableData() {return immutableData;}
+    public Boolean getImmutableData() {
+        return immutableData;
+    }
 
-    public @org.jspecify.annotations.NonNull J setImmutableData(Boolean immutableData)
-    {
+    public @org.jspecify.annotations.NonNull J setImmutableData(Boolean immutableData) {
         this.immutableData = immutableData;
         return (J) this;
     }
@@ -3301,50 +3271,57 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonProperty("infiniteInitialRowCount")
     private Integer infiniteInitialRowCount;
 
-    public String getDatasource() {return datasource;}
+    public String getDatasource() {
+        return datasource;
+    }
 
-    public @org.jspecify.annotations.NonNull J setDatasourceRaw(String rawJsDatasource)
-    {
+    public @org.jspecify.annotations.NonNull J setDatasourceRaw(String rawJsDatasource) {
         this.datasource = rawJsDatasource;
         return (J) this;
     }
 
-    public Integer getCacheOverflowSize() {return cacheOverflowSize;}
+    public Integer getCacheOverflowSize() {
+        return cacheOverflowSize;
+    }
 
-    public @org.jspecify.annotations.NonNull J setCacheOverflowSize(Integer cacheOverflowSize)
-    {
+    public @org.jspecify.annotations.NonNull J setCacheOverflowSize(Integer cacheOverflowSize) {
         this.cacheOverflowSize = cacheOverflowSize;
         return (J) this;
     }
 
-    public Integer getInfiniteMaxConcurrentDatasourceRequests() {return infiniteMaxConcurrentDatasourceRequests;}
+    public Integer getInfiniteMaxConcurrentDatasourceRequests() {
+        return infiniteMaxConcurrentDatasourceRequests;
+    }
 
-    public @org.jspecify.annotations.NonNull J setInfiniteMaxConcurrentDatasourceRequests(Integer maxConcurrentDatasourceRequests)
-    {
+    public @org.jspecify.annotations.NonNull J setInfiniteMaxConcurrentDatasourceRequests(
+            Integer maxConcurrentDatasourceRequests) {
         this.infiniteMaxConcurrentDatasourceRequests = maxConcurrentDatasourceRequests;
         return (J) this;
     }
 
-    public Integer getInfiniteCacheBlockSize() {return infiniteCacheBlockSize;}
+    public Integer getInfiniteCacheBlockSize() {
+        return infiniteCacheBlockSize;
+    }
 
-    public @org.jspecify.annotations.NonNull J setInfiniteCacheBlockSize(Integer infiniteCacheBlockSize)
-    {
+    public @org.jspecify.annotations.NonNull J setInfiniteCacheBlockSize(Integer infiniteCacheBlockSize) {
         this.infiniteCacheBlockSize = infiniteCacheBlockSize;
         return (J) this;
     }
 
-    public Integer getInfiniteMaxBlocksInCache() {return infiniteMaxBlocksInCache;}
+    public Integer getInfiniteMaxBlocksInCache() {
+        return infiniteMaxBlocksInCache;
+    }
 
-    public @org.jspecify.annotations.NonNull J setInfiniteMaxBlocksInCache(Integer infiniteMaxBlocksInCache)
-    {
+    public @org.jspecify.annotations.NonNull J setInfiniteMaxBlocksInCache(Integer infiniteMaxBlocksInCache) {
         this.infiniteMaxBlocksInCache = infiniteMaxBlocksInCache;
         return (J) this;
     }
 
-    public Integer getInfiniteInitialRowCount() {return infiniteInitialRowCount;}
+    public Integer getInfiniteInitialRowCount() {
+        return infiniteInitialRowCount;
+    }
 
-    public @org.jspecify.annotations.NonNull J setInfiniteInitialRowCount(Integer infiniteInitialRowCount)
-    {
+    public @org.jspecify.annotations.NonNull J setInfiniteInitialRowCount(Integer infiniteInitialRowCount) {
         this.infiniteInitialRowCount = infiniteInitialRowCount;
         return (J) this;
     }
@@ -3361,26 +3338,29 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonProperty("viewportRowModelBufferSize")
     private Integer viewportRowModelBufferSize;
 
-    public String getViewportDatasource() {return viewportDatasource;}
+    public String getViewportDatasource() {
+        return viewportDatasource;
+    }
 
-    public @org.jspecify.annotations.NonNull J setViewportDatasourceRaw(String rawJsViewportDatasource)
-    {
+    public @org.jspecify.annotations.NonNull J setViewportDatasourceRaw(String rawJsViewportDatasource) {
         this.viewportDatasource = rawJsViewportDatasource;
         return (J) this;
     }
 
-    public Integer getViewportRowModelPageSize() {return viewportRowModelPageSize;}
+    public Integer getViewportRowModelPageSize() {
+        return viewportRowModelPageSize;
+    }
 
-    public @org.jspecify.annotations.NonNull J setViewportRowModelPageSize(Integer viewportRowModelPageSize)
-    {
+    public @org.jspecify.annotations.NonNull J setViewportRowModelPageSize(Integer viewportRowModelPageSize) {
         this.viewportRowModelPageSize = viewportRowModelPageSize;
         return (J) this;
     }
 
-    public Integer getViewportRowModelBufferSize() {return viewportRowModelBufferSize;}
+    public Integer getViewportRowModelBufferSize() {
+        return viewportRowModelBufferSize;
+    }
 
-    public @org.jspecify.annotations.NonNull J setViewportRowModelBufferSize(Integer viewportRowModelBufferSize)
-    {
+    public @org.jspecify.annotations.NonNull J setViewportRowModelBufferSize(Integer viewportRowModelBufferSize) {
         this.viewportRowModelBufferSize = viewportRowModelBufferSize;
         return (J) this;
     }
@@ -3448,146 +3428,169 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonRawValue
     private String getServerSideGroupKey;
 
-    public String getServerSideDatasource() {return serverSideDatasource;}
+    public String getServerSideDatasource() {
+        return serverSideDatasource;
+    }
 
-    public @org.jspecify.annotations.NonNull J setServerSideDatasourceRaw(String rawJsServerSideDatasource)
-    {
+    public @org.jspecify.annotations.NonNull J setServerSideDatasourceRaw(String rawJsServerSideDatasource) {
         this.serverSideDatasource = rawJsServerSideDatasource;
         return (J) this;
     }
 
-    public Integer getServerSideCacheBlockSize() {return serverSideCacheBlockSize;}
+    public Integer getServerSideCacheBlockSize() {
+        return serverSideCacheBlockSize;
+    }
 
-    public @org.jspecify.annotations.NonNull J setServerSideCacheBlockSize(Integer cacheBlockSize)
-    {
+    public @org.jspecify.annotations.NonNull J setServerSideCacheBlockSize(Integer cacheBlockSize) {
         this.serverSideCacheBlockSize = cacheBlockSize;
         return (J) this;
     }
 
-    public Integer getServerSideMaxBlocksInCache() {return serverSideMaxBlocksInCache;}
+    public Integer getServerSideMaxBlocksInCache() {
+        return serverSideMaxBlocksInCache;
+    }
 
-    public @org.jspecify.annotations.NonNull J setServerSideMaxBlocksInCache(Integer maxBlocksInCache)
-    {
+    public @org.jspecify.annotations.NonNull J setServerSideMaxBlocksInCache(Integer maxBlocksInCache) {
         this.serverSideMaxBlocksInCache = maxBlocksInCache;
         return (J) this;
     }
 
-    public Integer getServerSideMaxConcurrentDatasourceRequests() {return serverSideMaxConcurrentDatasourceRequests;}
+    public Integer getServerSideMaxConcurrentDatasourceRequests() {
+        return serverSideMaxConcurrentDatasourceRequests;
+    }
 
-    public @org.jspecify.annotations.NonNull J setServerSideMaxConcurrentDatasourceRequests(Integer maxConcurrentDatasourceRequests)
-    {
+    public @org.jspecify.annotations.NonNull J setServerSideMaxConcurrentDatasourceRequests(
+            Integer maxConcurrentDatasourceRequests) {
         this.serverSideMaxConcurrentDatasourceRequests = maxConcurrentDatasourceRequests;
         return (J) this;
     }
 
-    public Integer getBlockLoadDebounceMillis() {return blockLoadDebounceMillis;}
+    public Integer getBlockLoadDebounceMillis() {
+        return blockLoadDebounceMillis;
+    }
 
-    public @org.jspecify.annotations.NonNull J setBlockLoadDebounceMillis(Integer blockLoadDebounceMillis)
-    {
+    public @org.jspecify.annotations.NonNull J setBlockLoadDebounceMillis(Integer blockLoadDebounceMillis) {
         this.blockLoadDebounceMillis = blockLoadDebounceMillis;
         return (J) this;
     }
 
-    public Boolean getSuppressServerSideFullWidthLoadingRow() {return suppressServerSideFullWidthLoadingRow;}
+    public Boolean getSuppressServerSideFullWidthLoadingRow() {
+        return suppressServerSideFullWidthLoadingRow;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressServerSideFullWidthLoadingRow(Boolean suppressServerSideFullWidthLoadingRow)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressServerSideFullWidthLoadingRow(
+            Boolean suppressServerSideFullWidthLoadingRow) {
         this.suppressServerSideFullWidthLoadingRow = suppressServerSideFullWidthLoadingRow;
         return (J) this;
     }
 
-    public Boolean getPurgeClosedRowNodes() {return purgeClosedRowNodes;}
+    public Boolean getPurgeClosedRowNodes() {
+        return purgeClosedRowNodes;
+    }
 
-    public @org.jspecify.annotations.NonNull J setPurgeClosedRowNodes(Boolean purgeClosedRowNodes)
-    {
+    public @org.jspecify.annotations.NonNull J setPurgeClosedRowNodes(Boolean purgeClosedRowNodes) {
         this.purgeClosedRowNodes = purgeClosedRowNodes;
         return (J) this;
     }
 
-    public String getServerSidePivotResultFieldSeparator() {return serverSidePivotResultFieldSeparator;}
+    public String getServerSidePivotResultFieldSeparator() {
+        return serverSidePivotResultFieldSeparator;
+    }
 
-    public @org.jspecify.annotations.NonNull J setServerSidePivotResultFieldSeparator(String serverSidePivotResultFieldSeparator)
-    {
+    public @org.jspecify.annotations.NonNull J setServerSidePivotResultFieldSeparator(
+            String serverSidePivotResultFieldSeparator) {
         this.serverSidePivotResultFieldSeparator = serverSidePivotResultFieldSeparator;
         return (J) this;
     }
 
-    public Boolean getServerSideSortAllLevels() {return serverSideSortAllLevels;}
+    public Boolean getServerSideSortAllLevels() {
+        return serverSideSortAllLevels;
+    }
 
-    public @org.jspecify.annotations.NonNull J setServerSideSortAllLevels(Boolean serverSideSortAllLevels)
-    {
+    public @org.jspecify.annotations.NonNull J setServerSideSortAllLevels(Boolean serverSideSortAllLevels) {
         this.serverSideSortAllLevels = serverSideSortAllLevels;
         return (J) this;
     }
 
-    public Boolean getServerSideEnableClientSideSort() {return serverSideEnableClientSideSort;}
+    public Boolean getServerSideEnableClientSideSort() {
+        return serverSideEnableClientSideSort;
+    }
 
-    public @org.jspecify.annotations.NonNull J setServerSideEnableClientSideSort(Boolean serverSideEnableClientSideSort)
-    {
+    public @org.jspecify.annotations.NonNull J setServerSideEnableClientSideSort(
+            Boolean serverSideEnableClientSideSort) {
         this.serverSideEnableClientSideSort = serverSideEnableClientSideSort;
         return (J) this;
     }
 
-    public Boolean getServerSideOnlyRefreshFilteredGroups() {return serverSideOnlyRefreshFilteredGroups;}
+    public Boolean getServerSideOnlyRefreshFilteredGroups() {
+        return serverSideOnlyRefreshFilteredGroups;
+    }
 
-    public @org.jspecify.annotations.NonNull J setServerSideOnlyRefreshFilteredGroups(Boolean serverSideOnlyRefreshFilteredGroups)
-    {
+    public @org.jspecify.annotations.NonNull J setServerSideOnlyRefreshFilteredGroups(
+            Boolean serverSideOnlyRefreshFilteredGroups) {
         this.serverSideOnlyRefreshFilteredGroups = serverSideOnlyRefreshFilteredGroups;
         return (J) this;
     }
 
-    public Integer getServerSideInitialRowCount() {return serverSideInitialRowCount;}
+    public Integer getServerSideInitialRowCount() {
+        return serverSideInitialRowCount;
+    }
 
-    public @org.jspecify.annotations.NonNull J setServerSideInitialRowCount(Integer serverSideInitialRowCount)
-    {
+    public @org.jspecify.annotations.NonNull J setServerSideInitialRowCount(Integer serverSideInitialRowCount) {
         this.serverSideInitialRowCount = serverSideInitialRowCount;
         return (J) this;
     }
 
-    public String getGetChildCount() {return getChildCount;}
+    public String getGetChildCount() {
+        return getChildCount;
+    }
 
-    public @org.jspecify.annotations.NonNull J setGetChildCountRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setGetChildCountRaw(String rawJs) {
         this.getChildCount = rawJs;
         return (J) this;
     }
 
-    public String getGetServerSideGroupLevelParams() {return getServerSideGroupLevelParams;}
+    public String getGetServerSideGroupLevelParams() {
+        return getServerSideGroupLevelParams;
+    }
 
-    public @org.jspecify.annotations.NonNull J setGetServerSideGroupLevelParamsRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setGetServerSideGroupLevelParamsRaw(String rawJs) {
         this.getServerSideGroupLevelParams = rawJs;
         return (J) this;
     }
 
-    public String getIsServerSideGroupOpenByDefault() {return isServerSideGroupOpenByDefault;}
+    public String getIsServerSideGroupOpenByDefault() {
+        return isServerSideGroupOpenByDefault;
+    }
 
-    public @org.jspecify.annotations.NonNull J setIsServerSideGroupOpenByDefaultRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setIsServerSideGroupOpenByDefaultRaw(String rawJs) {
         this.isServerSideGroupOpenByDefault = rawJs;
         return (J) this;
     }
 
-    public String getIsApplyServerSideTransaction() {return isApplyServerSideTransaction;}
+    public String getIsApplyServerSideTransaction() {
+        return isApplyServerSideTransaction;
+    }
 
-    public @org.jspecify.annotations.NonNull J setIsApplyServerSideTransactionRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setIsApplyServerSideTransactionRaw(String rawJs) {
         this.isApplyServerSideTransaction = rawJs;
         return (J) this;
     }
 
-    public String getIsServerSideGroup() {return isServerSideGroup;}
+    public String getIsServerSideGroup() {
+        return isServerSideGroup;
+    }
 
-    public @org.jspecify.annotations.NonNull J setIsServerSideGroupRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setIsServerSideGroupRaw(String rawJs) {
         this.isServerSideGroup = rawJs;
         return (J) this;
     }
 
-    public String getGetServerSideGroupKey() {return getServerSideGroupKey;}
+    public String getGetServerSideGroupKey() {
+        return getServerSideGroupKey;
+    }
 
-    public @org.jspecify.annotations.NonNull J setGetServerSideGroupKeyRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setGetServerSideGroupKeyRaw(String rawJs) {
         this.getServerSideGroupKey = rawJs;
         return (J) this;
     }
@@ -3727,343 +3730,386 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     private String pivotFieldSeparator;
 
     // ----- Row Grouping getters/setters -----
-    public String getGroupDisplayType() {return groupDisplayType;}
+    public String getGroupDisplayType() {
+        return groupDisplayType;
+    }
 
-    public @org.jspecify.annotations.NonNull J setGroupDisplayType(String groupDisplayType)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupDisplayType(String groupDisplayType) {
         this.groupDisplayType = groupDisplayType;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setGroupDisplayType(GroupDisplayType type)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupDisplayType(GroupDisplayType type) {
         this.groupDisplayType = type == null ? null : type.getJson();
         return (J) this;
     }
 
-    public String getGroupRowRenderer() {return groupRowRenderer;}
+    public String getGroupRowRenderer() {
+        return groupRowRenderer;
+    }
 
-    public @org.jspecify.annotations.NonNull J setGroupRowRenderer(String groupRowRenderer)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupRowRenderer(String groupRowRenderer) {
         this.groupRowRenderer = groupRowRenderer;
         return (J) this;
     }
 
-    public Object getGroupRowRendererParams() {return groupRowRendererParams;}
+    public Object getGroupRowRendererParams() {
+        return groupRowRendererParams;
+    }
 
-    public @org.jspecify.annotations.NonNull J setGroupRowRendererParams(Object groupRowRendererParams)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupRowRendererParams(Object groupRowRendererParams) {
         this.groupRowRendererParams = groupRowRendererParams;
         return (J) this;
     }
 
-    public Boolean getShowOpenedGroup() {return showOpenedGroup;}
+    public Boolean getShowOpenedGroup() {
+        return showOpenedGroup;
+    }
 
-    public @org.jspecify.annotations.NonNull J setShowOpenedGroup(Boolean showOpenedGroup)
-    {
+    public @org.jspecify.annotations.NonNull J setShowOpenedGroup(Boolean showOpenedGroup) {
         this.showOpenedGroup = showOpenedGroup;
         return (J) this;
     }
 
-    public Boolean getGroupHideParentOfSingleChild() {return groupHideParentOfSingleChild;}
+    public Boolean getGroupHideParentOfSingleChild() {
+        return groupHideParentOfSingleChild;
+    }
 
-    public @org.jspecify.annotations.NonNull J setGroupHideParentOfSingleChild(Boolean groupHideParentOfSingleChild)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupHideParentOfSingleChild(Boolean groupHideParentOfSingleChild) {
         this.groupHideParentOfSingleChild = groupHideParentOfSingleChild;
         return (J) this;
     }
 
-    public Boolean getGroupHideOpenParents() {return groupHideOpenParents;}
+    public Boolean getGroupHideOpenParents() {
+        return groupHideOpenParents;
+    }
 
-    public @org.jspecify.annotations.NonNull J setGroupHideOpenParents(Boolean groupHideOpenParents)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupHideOpenParents(Boolean groupHideOpenParents) {
         this.groupHideOpenParents = groupHideOpenParents;
         return (J) this;
     }
 
-    public Integer getGroupDefaultExpanded() {return groupDefaultExpanded;}
+    public Integer getGroupDefaultExpanded() {
+        return groupDefaultExpanded;
+    }
 
-    public @org.jspecify.annotations.NonNull J setGroupDefaultExpanded(Integer groupDefaultExpanded)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupDefaultExpanded(Integer groupDefaultExpanded) {
         this.groupDefaultExpanded = groupDefaultExpanded;
         return (J) this;
     }
 
-    public String getIsGroupOpenByDefault() {return isGroupOpenByDefault;}
+    public String getIsGroupOpenByDefault() {
+        return isGroupOpenByDefault;
+    }
 
-    public @org.jspecify.annotations.NonNull J setIsGroupOpenByDefaultRaw(String isGroupOpenByDefaultRawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setIsGroupOpenByDefaultRaw(String isGroupOpenByDefaultRawJs) {
         this.isGroupOpenByDefault = isGroupOpenByDefaultRawJs;
         return (J) this;
     }
 
-    public Boolean getSuppressGroupRowsSticky() {return suppressGroupRowsSticky;}
+    public Boolean getSuppressGroupRowsSticky() {
+        return suppressGroupRowsSticky;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressGroupRowsSticky(Boolean suppressGroupRowsSticky)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressGroupRowsSticky(Boolean suppressGroupRowsSticky) {
         this.suppressGroupRowsSticky = suppressGroupRowsSticky;
         return (J) this;
     }
 
-    public Integer getGroupLockGroupColumns() {return groupLockGroupColumns;}
+    public Integer getGroupLockGroupColumns() {
+        return groupLockGroupColumns;
+    }
 
-    public @org.jspecify.annotations.NonNull J setGroupLockGroupColumns(Integer groupLockGroupColumns)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupLockGroupColumns(Integer groupLockGroupColumns) {
         this.groupLockGroupColumns = groupLockGroupColumns;
         return (J) this;
     }
 
-    public Boolean getGroupMaintainOrder() {return groupMaintainOrder;}
+    public Boolean getGroupMaintainOrder() {
+        return groupMaintainOrder;
+    }
 
-    public @org.jspecify.annotations.NonNull J setGroupMaintainOrder(Boolean groupMaintainOrder)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupMaintainOrder(Boolean groupMaintainOrder) {
         this.groupMaintainOrder = groupMaintainOrder;
         return (J) this;
     }
 
-    public Boolean getGroupAllowUnbalanced() {return groupAllowUnbalanced;}
+    public Boolean getGroupAllowUnbalanced() {
+        return groupAllowUnbalanced;
+    }
 
-    public @org.jspecify.annotations.NonNull J setGroupAllowUnbalanced(Boolean groupAllowUnbalanced)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupAllowUnbalanced(Boolean groupAllowUnbalanced) {
         this.groupAllowUnbalanced = groupAllowUnbalanced;
         return (J) this;
     }
 
-    public String getInitialGroupOrderComparator() {return initialGroupOrderComparator;}
+    public String getInitialGroupOrderComparator() {
+        return initialGroupOrderComparator;
+    }
 
-    public @org.jspecify.annotations.NonNull J setInitialGroupOrderComparatorRaw(String initialGroupOrderComparatorRawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setInitialGroupOrderComparatorRaw(
+            String initialGroupOrderComparatorRawJs) {
         this.initialGroupOrderComparator = initialGroupOrderComparatorRawJs;
         return (J) this;
     }
 
-    public String getRowGroupPanelShow() {return rowGroupPanelShow;}
+    public String getRowGroupPanelShow() {
+        return rowGroupPanelShow;
+    }
 
-    public @org.jspecify.annotations.NonNull J setRowGroupPanelShow(String rowGroupPanelShow)
-    {
+    public @org.jspecify.annotations.NonNull J setRowGroupPanelShow(String rowGroupPanelShow) {
         this.rowGroupPanelShow = rowGroupPanelShow;
         return (J) this;
     }
 
-    public Boolean getRowGroupPanelSuppressSort() {return rowGroupPanelSuppressSort;}
+    public Boolean getRowGroupPanelSuppressSort() {
+        return rowGroupPanelSuppressSort;
+    }
 
-    public @org.jspecify.annotations.NonNull J setRowGroupPanelSuppressSort(Boolean rowGroupPanelSuppressSort)
-    {
+    public @org.jspecify.annotations.NonNull J setRowGroupPanelSuppressSort(Boolean rowGroupPanelSuppressSort) {
         this.rowGroupPanelSuppressSort = rowGroupPanelSuppressSort;
         return (J) this;
     }
 
-    public Boolean getSuppressGroupChangesColumnVisibility() {return suppressGroupChangesColumnVisibility;}
+    public Boolean getSuppressGroupChangesColumnVisibility() {
+        return suppressGroupChangesColumnVisibility;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressGroupChangesColumnVisibility(Boolean suppressGroupChangesColumnVisibility)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressGroupChangesColumnVisibility(
+            Boolean suppressGroupChangesColumnVisibility) {
         this.suppressGroupChangesColumnVisibility = suppressGroupChangesColumnVisibility;
         return (J) this;
     }
 
-    public String getGroupHierarchyConfig() {return groupHierarchyConfig;}
+    public String getGroupHierarchyConfig() {
+        return groupHierarchyConfig;
+    }
 
-    public @org.jspecify.annotations.NonNull J setGroupHierarchyConfigRaw(String groupHierarchyConfigRawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupHierarchyConfigRaw(String groupHierarchyConfigRawJs) {
         this.groupHierarchyConfig = groupHierarchyConfigRawJs;
         return (J) this;
     }
 
-    public String getAggFuncs() {return aggFuncs;}
+    public String getAggFuncs() {
+        return aggFuncs;
+    }
 
-    public @org.jspecify.annotations.NonNull J setAggFuncsRaw(String aggFuncsRawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setAggFuncsRaw(String aggFuncsRawJs) {
         this.aggFuncs = aggFuncsRawJs;
         return (J) this;
     }
 
-    public Boolean getFunctionsReadOnly() {return functionsReadOnly;}
+    public Boolean getFunctionsReadOnly() {
+        return functionsReadOnly;
+    }
 
-    public @org.jspecify.annotations.NonNull J setFunctionsReadOnly(Boolean functionsReadOnly)
-    {
+    public @org.jspecify.annotations.NonNull J setFunctionsReadOnly(Boolean functionsReadOnly) {
         this.functionsReadOnly = functionsReadOnly;
         return (J) this;
     }
 
-    public Boolean getSuppressAggFuncInHeader() {return suppressAggFuncInHeader;}
+    public Boolean getSuppressAggFuncInHeader() {
+        return suppressAggFuncInHeader;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressAggFuncInHeader(Boolean suppressAggFuncInHeader)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressAggFuncInHeader(Boolean suppressAggFuncInHeader) {
         this.suppressAggFuncInHeader = suppressAggFuncInHeader;
         return (J) this;
     }
 
-    public Boolean getAggregateOnlyChangedColumns() {return aggregateOnlyChangedColumns;}
+    public Boolean getAggregateOnlyChangedColumns() {
+        return aggregateOnlyChangedColumns;
+    }
 
-    public @org.jspecify.annotations.NonNull J setAggregateOnlyChangedColumns(Boolean aggregateOnlyChangedColumns)
-    {
+    public @org.jspecify.annotations.NonNull J setAggregateOnlyChangedColumns(Boolean aggregateOnlyChangedColumns) {
         this.aggregateOnlyChangedColumns = aggregateOnlyChangedColumns;
         return (J) this;
     }
 
-    public Boolean getSuppressAggFilteredOnly() {return suppressAggFilteredOnly;}
+    public Boolean getSuppressAggFilteredOnly() {
+        return suppressAggFilteredOnly;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressAggFilteredOnly(Boolean suppressAggFilteredOnly)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressAggFilteredOnly(Boolean suppressAggFilteredOnly) {
         this.suppressAggFilteredOnly = suppressAggFilteredOnly;
         return (J) this;
     }
 
-    public String getGroupAggFiltering() {return groupAggFiltering;}
+    public String getGroupAggFiltering() {
+        return groupAggFiltering;
+    }
 
-    public @org.jspecify.annotations.NonNull J setGroupAggFiltering(String groupAggFiltering)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupAggFiltering(String groupAggFiltering) {
         this.groupAggFiltering = groupAggFiltering;
         return (J) this;
     }
 
-    public Boolean getGroupSuppressBlankHeader() {return groupSuppressBlankHeader;}
+    public Boolean getGroupSuppressBlankHeader() {
+        return groupSuppressBlankHeader;
+    }
 
-    public @org.jspecify.annotations.NonNull J setGroupSuppressBlankHeader(Boolean groupSuppressBlankHeader)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupSuppressBlankHeader(Boolean groupSuppressBlankHeader) {
         this.groupSuppressBlankHeader = groupSuppressBlankHeader;
         return (J) this;
     }
 
-    public String getGroupTotalRow() {return groupTotalRow;}
+    public String getGroupTotalRow() {
+        return groupTotalRow;
+    }
 
-    public @org.jspecify.annotations.NonNull J setGroupTotalRow(String groupTotalRow)
-    {
+    public @org.jspecify.annotations.NonNull J setGroupTotalRow(String groupTotalRow) {
         this.groupTotalRow = groupTotalRow;
         return (J) this;
     }
 
-    public String getGrandTotalRow() {return grandTotalRow;}
+    public String getGrandTotalRow() {
+        return grandTotalRow;
+    }
 
-    public @org.jspecify.annotations.NonNull J setGrandTotalRow(String grandTotalRow)
-    {
+    public @org.jspecify.annotations.NonNull J setGrandTotalRow(String grandTotalRow) {
         this.grandTotalRow = grandTotalRow;
         return (J) this;
     }
 
-    public Boolean getSuppressStickyTotalRow() {return suppressStickyTotalRow;}
+    public Boolean getSuppressStickyTotalRow() {
+        return suppressStickyTotalRow;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressStickyTotalRow(Boolean suppressStickyTotalRow)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressStickyTotalRow(Boolean suppressStickyTotalRow) {
         this.suppressStickyTotalRow = suppressStickyTotalRow;
         return (J) this;
     }
 
-    public Boolean getAlwaysAggregateAtRootLevel() {return alwaysAggregateAtRootLevel;}
+    public Boolean getAlwaysAggregateAtRootLevel() {
+        return alwaysAggregateAtRootLevel;
+    }
 
-    public @org.jspecify.annotations.NonNull J setAlwaysAggregateAtRootLevel(Boolean alwaysAggregateAtRootLevel)
-    {
+    public @org.jspecify.annotations.NonNull J setAlwaysAggregateAtRootLevel(Boolean alwaysAggregateAtRootLevel) {
         this.alwaysAggregateAtRootLevel = alwaysAggregateAtRootLevel;
         return (J) this;
     }
 
-    public String getGetGroupRowAgg() {return getGroupRowAgg;}
+    public String getGetGroupRowAgg() {
+        return getGroupRowAgg;
+    }
 
-    public @org.jspecify.annotations.NonNull J setGetGroupRowAggRaw(String getGroupRowAggRawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setGetGroupRowAggRaw(String getGroupRowAggRawJs) {
         this.getGroupRowAgg = getGroupRowAggRawJs;
         return (J) this;
     }
 
-    public Boolean getSsrmExpandAllAffectsAllRows() {return ssrmExpandAllAffectsAllRows;}
+    public Boolean getSsrmExpandAllAffectsAllRows() {
+        return ssrmExpandAllAffectsAllRows;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSsrmExpandAllAffectsAllRows(Boolean ssrmExpandAllAffectsAllRows)
-    {
+    public @org.jspecify.annotations.NonNull J setSsrmExpandAllAffectsAllRows(Boolean ssrmExpandAllAffectsAllRows) {
         this.ssrmExpandAllAffectsAllRows = ssrmExpandAllAffectsAllRows;
         return (J) this;
     }
 
     // ----- Row Pivoting getters/setters -----
-    public Boolean getPivotMode() {return pivotMode;}
+    public Boolean getPivotMode() {
+        return pivotMode;
+    }
 
-    public @org.jspecify.annotations.NonNull J setPivotMode(Boolean pivotMode)
-    {
+    public @org.jspecify.annotations.NonNull J setPivotMode(Boolean pivotMode) {
         this.pivotMode = pivotMode;
         return (J) this;
     }
 
-    public String getPivotPanelShow() {return pivotPanelShow;}
+    public String getPivotPanelShow() {
+        return pivotPanelShow;
+    }
 
-    public @org.jspecify.annotations.NonNull J setPivotPanelShow(String pivotPanelShow)
-    {
+    public @org.jspecify.annotations.NonNull J setPivotPanelShow(String pivotPanelShow) {
         this.pivotPanelShow = pivotPanelShow;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setPivotPanelShow(PivotPanelShowType type)
-    {
+    public @org.jspecify.annotations.NonNull J setPivotPanelShow(PivotPanelShowType type) {
         this.pivotPanelShow = type == null ? null : type.getJson();
         return (J) this;
     }
 
-    public Integer getPivotDefaultExpanded() {return pivotDefaultExpanded;}
+    public Integer getPivotDefaultExpanded() {
+        return pivotDefaultExpanded;
+    }
 
-    public @org.jspecify.annotations.NonNull J setPivotDefaultExpanded(Integer pivotDefaultExpanded)
-    {
+    public @org.jspecify.annotations.NonNull J setPivotDefaultExpanded(Integer pivotDefaultExpanded) {
         this.pivotDefaultExpanded = pivotDefaultExpanded;
         return (J) this;
     }
 
-    public String getPivotRowTotals() {return pivotRowTotals;}
+    public String getPivotRowTotals() {
+        return pivotRowTotals;
+    }
 
-    public @org.jspecify.annotations.NonNull J setPivotRowTotals(String pivotRowTotals)
-    {
+    public @org.jspecify.annotations.NonNull J setPivotRowTotals(String pivotRowTotals) {
         this.pivotRowTotals = pivotRowTotals;
         return (J) this;
     }
 
-    public Boolean getPivotSuppressAutoColumn() {return pivotSuppressAutoColumn;}
+    public Boolean getPivotSuppressAutoColumn() {
+        return pivotSuppressAutoColumn;
+    }
 
-    public @org.jspecify.annotations.NonNull J setPivotSuppressAutoColumn(Boolean pivotSuppressAutoColumn)
-    {
+    public @org.jspecify.annotations.NonNull J setPivotSuppressAutoColumn(Boolean pivotSuppressAutoColumn) {
         this.pivotSuppressAutoColumn = pivotSuppressAutoColumn;
         return (J) this;
     }
 
-    public Integer getPivotMaxGeneratedColumns() {return pivotMaxGeneratedColumns;}
+    public Integer getPivotMaxGeneratedColumns() {
+        return pivotMaxGeneratedColumns;
+    }
 
-    public @org.jspecify.annotations.NonNull J setPivotMaxGeneratedColumns(Integer pivotMaxGeneratedColumns)
-    {
+    public @org.jspecify.annotations.NonNull J setPivotMaxGeneratedColumns(Integer pivotMaxGeneratedColumns) {
         this.pivotMaxGeneratedColumns = pivotMaxGeneratedColumns;
         return (J) this;
     }
 
-    public String getProcessPivotResultColDef() {return processPivotResultColDef;}
+    public String getProcessPivotResultColDef() {
+        return processPivotResultColDef;
+    }
 
-    public @org.jspecify.annotations.NonNull J setProcessPivotResultColDefRaw(String processPivotResultColDefRawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setProcessPivotResultColDefRaw(String processPivotResultColDefRawJs) {
         this.processPivotResultColDef = processPivotResultColDefRawJs;
         return (J) this;
     }
 
-    public String getProcessPivotResultColGroupDef() {return processPivotResultColGroupDef;}
+    public String getProcessPivotResultColGroupDef() {
+        return processPivotResultColGroupDef;
+    }
 
-    public @org.jspecify.annotations.NonNull J setProcessPivotResultColGroupDefRaw(String processPivotResultColGroupDefRawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setProcessPivotResultColGroupDefRaw(
+            String processPivotResultColGroupDefRawJs) {
         this.processPivotResultColGroupDef = processPivotResultColGroupDefRawJs;
         return (J) this;
     }
 
-    public Boolean getSuppressExpandablePivotGroups() {return suppressExpandablePivotGroups;}
+    public Boolean getSuppressExpandablePivotGroups() {
+        return suppressExpandablePivotGroups;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressExpandablePivotGroups(Boolean suppressExpandablePivotGroups)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressExpandablePivotGroups(Boolean suppressExpandablePivotGroups) {
         this.suppressExpandablePivotGroups = suppressExpandablePivotGroups;
         return (J) this;
     }
 
-    public Boolean getRemovePivotHeaderRowWhenSingleValueColumn() {return removePivotHeaderRowWhenSingleValueColumn;}
+    public Boolean getRemovePivotHeaderRowWhenSingleValueColumn() {
+        return removePivotHeaderRowWhenSingleValueColumn;
+    }
 
-    public @org.jspecify.annotations.NonNull J setRemovePivotHeaderRowWhenSingleValueColumn(Boolean removePivotHeaderRowWhenSingleValueColumn)
-    {
+    public @org.jspecify.annotations.NonNull J setRemovePivotHeaderRowWhenSingleValueColumn(
+            Boolean removePivotHeaderRowWhenSingleValueColumn) {
         this.removePivotHeaderRowWhenSingleValueColumn = removePivotHeaderRowWhenSingleValueColumn;
         return (J) this;
     }
 
-    public String getPivotFieldSeparator() {return pivotFieldSeparator;}
+    public String getPivotFieldSeparator() {
+        return pivotFieldSeparator;
+    }
 
-    public @org.jspecify.annotations.NonNull J setPivotFieldSeparator(String pivotFieldSeparator)
-    {
+    public @org.jspecify.annotations.NonNull J setPivotFieldSeparator(String pivotFieldSeparator) {
         this.pivotFieldSeparator = pivotFieldSeparator;
         return (J) this;
     }
@@ -4084,38 +4130,41 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonRawValue
     private String postProcessPopup;
 
-    public String getGetMainMenuItems() {return getMainMenuItems;}
+    public String getGetMainMenuItems() {
+        return getMainMenuItems;
+    }
 
-    public @org.jspecify.annotations.NonNull J setGetMainMenuItemsRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setGetMainMenuItemsRaw(String rawJs) {
         this.getMainMenuItems = rawJs;
         return (J) this;
     }
 
-    public Boolean getSuppressMenuHide() {return suppressMenuHide;}
+    public Boolean getSuppressMenuHide() {
+        return suppressMenuHide;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressMenuHide(Boolean suppressMenuHide)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressMenuHide(Boolean suppressMenuHide) {
         this.suppressMenuHide = suppressMenuHide;
         return (J) this;
     }
 
-    public Object getPopupParent() {return popupParent;}
+    public Object getPopupParent() {
+        return popupParent;
+    }
 
-    public @org.jspecify.annotations.NonNull J setPopupParent(Object popupParent)
-    {
+    public @org.jspecify.annotations.NonNull J setPopupParent(Object popupParent) {
         this.popupParent = popupParent;
         return (J) this;
     }
 
-    public String getPostProcessPopup() {return postProcessPopup;}
+    public String getPostProcessPopup() {
+        return postProcessPopup;
+    }
 
-    public @org.jspecify.annotations.NonNull J setPostProcessPopupRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setPostProcessPopupRaw(String rawJs) {
         this.postProcessPopup = rawJs;
         return (J) this;
     }
-
 
     // ===== [24] EDITING =====
     // Edit mode: type, full-row, validation, navigation, cell editing, undo/redo
@@ -4199,148 +4248,169 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     private Boolean readOnlyEdit;
 
     // ----- Editing enums -----
-    public enum EditType
-    {
+    public enum EditType {
         FULL_ROW("fullRow");
         private final String json;
 
-        EditType(String j) {this.json = j;}
+        EditType(String j) {
+            this.json = j;
+        }
 
-        public String getJson() {return json;}
+        public String getJson() {
+            return json;
+        }
 
         @Override
-        public String toString() {return json;}
+        public String toString() {
+            return json;
+        }
     }
 
-    public enum EditValidationCommitType
-    {
+    public enum EditValidationCommitType {
         BLOCK("block");
         private final String json;
 
-        EditValidationCommitType(String j) {this.json = j;}
+        EditValidationCommitType(String j) {
+            this.json = j;
+        }
 
-        public String getJson() {return json;}
+        public String getJson() {
+            return json;
+        }
 
         @Override
-        public String toString() {return json;}
+        public String toString() {
+            return json;
+        }
     }
 
     // ----- Editing getters/setters -----
-    public String getEditType() {return editType;}
+    public String getEditType() {
+        return editType;
+    }
 
-    public @org.jspecify.annotations.NonNull J setEditType(String v)
-    {
+    public @org.jspecify.annotations.NonNull J setEditType(String v) {
         this.editType = v;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setEditType(EditType v)
-    {
+    public @org.jspecify.annotations.NonNull J setEditType(EditType v) {
         this.editType = v == null ? null : v.getJson();
         return (J) this;
     }
 
-    public String getGetFullRowEditValidationErrors() {return getFullRowEditValidationErrors;}
+    public String getGetFullRowEditValidationErrors() {
+        return getFullRowEditValidationErrors;
+    }
 
     /**
      * Set raw JS: e.g., "(params) => []" returning array of validation errors.
      */
-    public @org.jspecify.annotations.NonNull J setGetFullRowEditValidationErrorsRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setGetFullRowEditValidationErrorsRaw(String rawJs) {
         this.getFullRowEditValidationErrors = rawJs;
         return (J) this;
     }
 
-    public String getInvalidEditValueMode() {return invalidEditValueMode;}
+    public String getInvalidEditValueMode() {
+        return invalidEditValueMode;
+    }
 
-    public @org.jspecify.annotations.NonNull J setInvalidEditValueMode(String v)
-    {
+    public @org.jspecify.annotations.NonNull J setInvalidEditValueMode(String v) {
         this.invalidEditValueMode = v;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setInvalidEditValueMode(EditValidationCommitType v)
-    {
+    public @org.jspecify.annotations.NonNull J setInvalidEditValueMode(EditValidationCommitType v) {
         this.invalidEditValueMode = v == null ? null : v.getJson();
         return (J) this;
     }
 
-    public Boolean getSingleClickEdit() {return singleClickEdit;}
+    public Boolean getSingleClickEdit() {
+        return singleClickEdit;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSingleClickEdit(Boolean v)
-    {
+    public @org.jspecify.annotations.NonNull J setSingleClickEdit(Boolean v) {
         this.singleClickEdit = v;
         return (J) this;
     }
 
-    public Boolean getSuppressClickEdit() {return suppressClickEdit;}
+    public Boolean getSuppressClickEdit() {
+        return suppressClickEdit;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressClickEdit(Boolean v)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressClickEdit(Boolean v) {
         this.suppressClickEdit = v;
         return (J) this;
     }
 
-    public Boolean getStopEditingWhenCellsLoseFocus() {return stopEditingWhenCellsLoseFocus;}
+    public Boolean getStopEditingWhenCellsLoseFocus() {
+        return stopEditingWhenCellsLoseFocus;
+    }
 
-    public @org.jspecify.annotations.NonNull J setStopEditingWhenCellsLoseFocus(Boolean v)
-    {
+    public @org.jspecify.annotations.NonNull J setStopEditingWhenCellsLoseFocus(Boolean v) {
         this.stopEditingWhenCellsLoseFocus = v;
         return (J) this;
     }
 
-    public Boolean getSuppressStartEditOnTab() {return suppressStartEditOnTab;}
+    public Boolean getSuppressStartEditOnTab() {
+        return suppressStartEditOnTab;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressStartEditOnTab(Boolean v)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressStartEditOnTab(Boolean v) {
         this.suppressStartEditOnTab = v;
         return (J) this;
     }
 
-    public Boolean getEnterNavigatesVertically() {return enterNavigatesVertically;}
+    public Boolean getEnterNavigatesVertically() {
+        return enterNavigatesVertically;
+    }
 
-    public @org.jspecify.annotations.NonNull J setEnterNavigatesVertically(Boolean v)
-    {
+    public @org.jspecify.annotations.NonNull J setEnterNavigatesVertically(Boolean v) {
         this.enterNavigatesVertically = v;
         return (J) this;
     }
 
-    public Boolean getEnterNavigatesVerticallyAfterEdit() {return enterNavigatesVerticallyAfterEdit;}
+    public Boolean getEnterNavigatesVerticallyAfterEdit() {
+        return enterNavigatesVerticallyAfterEdit;
+    }
 
-    public @org.jspecify.annotations.NonNull J setEnterNavigatesVerticallyAfterEdit(Boolean v)
-    {
+    public @org.jspecify.annotations.NonNull J setEnterNavigatesVerticallyAfterEdit(Boolean v) {
         this.enterNavigatesVerticallyAfterEdit = v;
         return (J) this;
     }
 
-    public Boolean getEnableCellEditingOnBackspace() {return enableCellEditingOnBackspace;}
+    public Boolean getEnableCellEditingOnBackspace() {
+        return enableCellEditingOnBackspace;
+    }
 
-    public @org.jspecify.annotations.NonNull J setEnableCellEditingOnBackspace(Boolean v)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableCellEditingOnBackspace(Boolean v) {
         this.enableCellEditingOnBackspace = v;
         return (J) this;
     }
 
-    public Boolean getUndoRedoCellEditing() {return undoRedoCellEditing;}
+    public Boolean getUndoRedoCellEditing() {
+        return undoRedoCellEditing;
+    }
 
-    public @org.jspecify.annotations.NonNull J setUndoRedoCellEditing(Boolean v)
-    {
+    public @org.jspecify.annotations.NonNull J setUndoRedoCellEditing(Boolean v) {
         this.undoRedoCellEditing = v;
         return (J) this;
     }
 
-    public Integer getUndoRedoCellEditingLimit() {return undoRedoCellEditingLimit;}
+    public Integer getUndoRedoCellEditingLimit() {
+        return undoRedoCellEditingLimit;
+    }
 
-    public @org.jspecify.annotations.NonNull J setUndoRedoCellEditingLimit(Integer v)
-    {
+    public @org.jspecify.annotations.NonNull J setUndoRedoCellEditingLimit(Integer v) {
         this.undoRedoCellEditingLimit = v;
         return (J) this;
     }
 
-    public Boolean getReadOnlyEdit() {return readOnlyEdit;}
+    public Boolean getReadOnlyEdit() {
+        return readOnlyEdit;
+    }
 
-    public @org.jspecify.annotations.NonNull J setReadOnlyEdit(Boolean v)
-    {
+    public @org.jspecify.annotations.NonNull J setReadOnlyEdit(Boolean v) {
         this.readOnlyEdit = v;
         return (J) this;
     }
@@ -4377,42 +4447,47 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonProperty("excelStyles")
     private java.util.List<Object> excelStyles;
 
-    public Object getDefaultCsvExportParams() {return defaultCsvExportParams;}
+    public Object getDefaultCsvExportParams() {
+        return defaultCsvExportParams;
+    }
 
-    public @org.jspecify.annotations.NonNull J setDefaultCsvExportParams(Object defaultCsvExportParams)
-    {
+    public @org.jspecify.annotations.NonNull J setDefaultCsvExportParams(Object defaultCsvExportParams) {
         this.defaultCsvExportParams = defaultCsvExportParams;
         return (J) this;
     }
 
-    public Boolean getSuppressCsvExport() {return suppressCsvExport;}
+    public Boolean getSuppressCsvExport() {
+        return suppressCsvExport;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressCsvExport(Boolean suppressCsvExport)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressCsvExport(Boolean suppressCsvExport) {
         this.suppressCsvExport = suppressCsvExport;
         return (J) this;
     }
 
-    public Object getDefaultExcelExportParams() {return defaultExcelExportParams;}
+    public Object getDefaultExcelExportParams() {
+        return defaultExcelExportParams;
+    }
 
-    public @org.jspecify.annotations.NonNull J setDefaultExcelExportParams(Object defaultExcelExportParams)
-    {
+    public @org.jspecify.annotations.NonNull J setDefaultExcelExportParams(Object defaultExcelExportParams) {
         this.defaultExcelExportParams = defaultExcelExportParams;
         return (J) this;
     }
 
-    public Boolean getSuppressExcelExport() {return suppressExcelExport;}
+    public Boolean getSuppressExcelExport() {
+        return suppressExcelExport;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressExcelExport(Boolean suppressExcelExport)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressExcelExport(Boolean suppressExcelExport) {
         this.suppressExcelExport = suppressExcelExport;
         return (J) this;
     }
 
-    public java.util.List<Object> getExcelStyles() {return excelStyles;}
+    public java.util.List<Object> getExcelStyles() {
+        return excelStyles;
+    }
 
-    public @org.jspecify.annotations.NonNull J setExcelStyles(java.util.List<Object> excelStyles)
-    {
+    public @org.jspecify.annotations.NonNull J setExcelStyles(java.util.List<Object> excelStyles) {
         this.excelStyles = excelStyles;
         return (J) this;
     }
@@ -4490,99 +4565,113 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonProperty("filterHandlers")
     private Object filterHandlers;
 
-    public String getQuickFilterText() {return quickFilterText;}
+    public String getQuickFilterText() {
+        return quickFilterText;
+    }
 
-    public @org.jspecify.annotations.NonNull J setQuickFilterText(String quickFilterText)
-    {
+    public @org.jspecify.annotations.NonNull J setQuickFilterText(String quickFilterText) {
         this.quickFilterText = quickFilterText;
         return (J) this;
     }
 
-    public Boolean getCacheQuickFilter() {return cacheQuickFilter;}
+    public Boolean getCacheQuickFilter() {
+        return cacheQuickFilter;
+    }
 
-    public @org.jspecify.annotations.NonNull J setCacheQuickFilter(Boolean cacheQuickFilter)
-    {
+    public @org.jspecify.annotations.NonNull J setCacheQuickFilter(Boolean cacheQuickFilter) {
         this.cacheQuickFilter = cacheQuickFilter;
         return (J) this;
     }
 
-    public Boolean getIncludeHiddenColumnsInQuickFilter() {return includeHiddenColumnsInQuickFilter;}
+    public Boolean getIncludeHiddenColumnsInQuickFilter() {
+        return includeHiddenColumnsInQuickFilter;
+    }
 
-    public @org.jspecify.annotations.NonNull J setIncludeHiddenColumnsInQuickFilter(Boolean includeHiddenColumnsInQuickFilter)
-    {
+    public @org.jspecify.annotations.NonNull J setIncludeHiddenColumnsInQuickFilter(
+            Boolean includeHiddenColumnsInQuickFilter) {
         this.includeHiddenColumnsInQuickFilter = includeHiddenColumnsInQuickFilter;
         return (J) this;
     }
 
-    public String getQuickFilterParser() {return quickFilterParser;}
+    public String getQuickFilterParser() {
+        return quickFilterParser;
+    }
 
-    public @org.jspecify.annotations.NonNull J setQuickFilterParserRaw(String quickFilterParser)
-    {
+    public @org.jspecify.annotations.NonNull J setQuickFilterParserRaw(String quickFilterParser) {
         this.quickFilterParser = quickFilterParser;
         return (J) this;
     }
 
-    public String getQuickFilterMatcher() {return quickFilterMatcher;}
+    public String getQuickFilterMatcher() {
+        return quickFilterMatcher;
+    }
 
-    public @org.jspecify.annotations.NonNull J setQuickFilterMatcherRaw(String quickFilterMatcher)
-    {
+    public @org.jspecify.annotations.NonNull J setQuickFilterMatcherRaw(String quickFilterMatcher) {
         this.quickFilterMatcher = quickFilterMatcher;
         return (J) this;
     }
 
-    public Boolean getApplyQuickFilterBeforePivotOrAgg() {return applyQuickFilterBeforePivotOrAgg;}
+    public Boolean getApplyQuickFilterBeforePivotOrAgg() {
+        return applyQuickFilterBeforePivotOrAgg;
+    }
 
-    public @org.jspecify.annotations.NonNull J setApplyQuickFilterBeforePivotOrAgg(Boolean applyQuickFilterBeforePivotOrAgg)
-    {
+    public @org.jspecify.annotations.NonNull J setApplyQuickFilterBeforePivotOrAgg(
+            Boolean applyQuickFilterBeforePivotOrAgg) {
         this.applyQuickFilterBeforePivotOrAgg = applyQuickFilterBeforePivotOrAgg;
         return (J) this;
     }
 
-    public String getIsExternalFilterPresent() {return isExternalFilterPresent;}
+    public String getIsExternalFilterPresent() {
+        return isExternalFilterPresent;
+    }
 
     /**
      * Set raw JS: e.g., "() => true"
      */
-    public @org.jspecify.annotations.NonNull J setIsExternalFilterPresentRaw(String isExternalFilterPresent)
-    {
+    public @org.jspecify.annotations.NonNull J setIsExternalFilterPresentRaw(String isExternalFilterPresent) {
         this.isExternalFilterPresent = isExternalFilterPresent;
         return (J) this;
     }
 
-    public String getDoesExternalFilterPass() {return doesExternalFilterPass;}
+    public String getDoesExternalFilterPass() {
+        return doesExternalFilterPass;
+    }
 
     /**
      * Set raw JS: e.g., "(node) => true"
      */
-    public @org.jspecify.annotations.NonNull J setDoesExternalFilterPassRaw(String doesExternalFilterPass)
-    {
+    public @org.jspecify.annotations.NonNull J setDoesExternalFilterPassRaw(String doesExternalFilterPass) {
         this.doesExternalFilterPass = doesExternalFilterPass;
         return (J) this;
     }
 
-    public Boolean getExcludeChildrenWhenTreeDataFiltering() {return excludeChildrenWhenTreeDataFiltering;}
+    public Boolean getExcludeChildrenWhenTreeDataFiltering() {
+        return excludeChildrenWhenTreeDataFiltering;
+    }
 
-    public @org.jspecify.annotations.NonNull J setExcludeChildrenWhenTreeDataFiltering(Boolean excludeChildrenWhenTreeDataFiltering)
-    {
+    public @org.jspecify.annotations.NonNull J setExcludeChildrenWhenTreeDataFiltering(
+            Boolean excludeChildrenWhenTreeDataFiltering) {
         this.excludeChildrenWhenTreeDataFiltering = excludeChildrenWhenTreeDataFiltering;
         return (J) this;
     }
 
-    public String getAlwaysPassFilter() {return alwaysPassFilter;}
+    public String getAlwaysPassFilter() {
+        return alwaysPassFilter;
+    }
 
     /**
      * Set raw JS: e.g., "(params) => params.data?.alwaysVisible === true"
      */
-    public @org.jspecify.annotations.NonNull J setAlwaysPassFilterRaw(String alwaysPassFilter)
-    {
+    public @org.jspecify.annotations.NonNull J setAlwaysPassFilterRaw(String alwaysPassFilter) {
         this.alwaysPassFilter = alwaysPassFilter;
         return (J) this;
     }
 
-    public Object getFilterHandlers() {return filterHandlers;}
+    public Object getFilterHandlers() {
+        return filterHandlers;
+    }
 
-    public @org.jspecify.annotations.NonNull J setFilterHandlers(Object filterHandlers)
-    {
+    public @org.jspecify.annotations.NonNull J setFilterHandlers(Object filterHandlers) {
         this.filterHandlers = filterHandlers;
         return (J) this;
     }
@@ -4604,42 +4693,48 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonProperty("advancedFilterParams")
     private Object advancedFilterParams;
 
-    public Boolean getEnableAdvancedFilter() {return enableAdvancedFilter;}
+    public Boolean getEnableAdvancedFilter() {
+        return enableAdvancedFilter;
+    }
 
-    public @org.jspecify.annotations.NonNull J setEnableAdvancedFilter(Boolean enableAdvancedFilter)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableAdvancedFilter(Boolean enableAdvancedFilter) {
         this.enableAdvancedFilter = enableAdvancedFilter;
         return (J) this;
     }
 
-    public Boolean getIncludeHiddenColumnsInAdvancedFilter() {return includeHiddenColumnsInAdvancedFilter;}
+    public Boolean getIncludeHiddenColumnsInAdvancedFilter() {
+        return includeHiddenColumnsInAdvancedFilter;
+    }
 
-    public @org.jspecify.annotations.NonNull J setIncludeHiddenColumnsInAdvancedFilter(Boolean includeHiddenColumnsInAdvancedFilter)
-    {
+    public @org.jspecify.annotations.NonNull J setIncludeHiddenColumnsInAdvancedFilter(
+            Boolean includeHiddenColumnsInAdvancedFilter) {
         this.includeHiddenColumnsInAdvancedFilter = includeHiddenColumnsInAdvancedFilter;
         return (J) this;
     }
 
-    public Object getAdvancedFilterParent() {return advancedFilterParent;}
+    public Object getAdvancedFilterParent() {
+        return advancedFilterParent;
+    }
 
-    public @org.jspecify.annotations.NonNull J setAdvancedFilterParent(Object advancedFilterParent)
-    {
+    public @org.jspecify.annotations.NonNull J setAdvancedFilterParent(Object advancedFilterParent) {
         this.advancedFilterParent = advancedFilterParent;
         return (J) this;
     }
 
-    public Object getAdvancedFilterBuilderParams() {return advancedFilterBuilderParams;}
+    public Object getAdvancedFilterBuilderParams() {
+        return advancedFilterBuilderParams;
+    }
 
-    public @org.jspecify.annotations.NonNull J setAdvancedFilterBuilderParams(Object advancedFilterBuilderParams)
-    {
+    public @org.jspecify.annotations.NonNull J setAdvancedFilterBuilderParams(Object advancedFilterBuilderParams) {
         this.advancedFilterBuilderParams = advancedFilterBuilderParams;
         return (J) this;
     }
 
-    public Object getAdvancedFilterParams() {return advancedFilterParams;}
+    public Object getAdvancedFilterParams() {
+        return advancedFilterParams;
+    }
 
-    public @org.jspecify.annotations.NonNull J setAdvancedFilterParams(Object advancedFilterParams)
-    {
+    public @org.jspecify.annotations.NonNull J setAdvancedFilterParams(Object advancedFilterParams) {
         this.advancedFilterParams = advancedFilterParams;
         return (J) this;
     }
@@ -4653,13 +4748,14 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonRawValue
     private String getLocaleText;
 
-    public String getGetLocaleText() {return getLocaleText;}
+    public String getGetLocaleText() {
+        return getLocaleText;
+    }
 
     /**
      * Set raw JS: e.g., "(key, defaultValue) => translations[key] ?? defaultValue"
      */
-    public @org.jspecify.annotations.NonNull J setGetLocaleTextRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setGetLocaleTextRaw(String rawJs) {
         this.getLocaleText = rawJs;
         return (J) this;
     }
@@ -4696,42 +4792,47 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonProperty("suppressFieldDotNotation")
     private Boolean suppressFieldDotNotation;
 
-    public Object getColumnTypes() {return columnTypes;}
+    public Object getColumnTypes() {
+        return columnTypes;
+    }
 
-    public @org.jspecify.annotations.NonNull J setColumnTypes(Object columnTypes)
-    {
+    public @org.jspecify.annotations.NonNull J setColumnTypes(Object columnTypes) {
         this.columnTypes = columnTypes;
         return (J) this;
     }
 
-    public Object getDataTypeDefinitions() {return dataTypeDefinitions;}
+    public Object getDataTypeDefinitions() {
+        return dataTypeDefinitions;
+    }
 
-    public @org.jspecify.annotations.NonNull J setDataTypeDefinitions(Object dataTypeDefinitions)
-    {
+    public @org.jspecify.annotations.NonNull J setDataTypeDefinitions(Object dataTypeDefinitions) {
         this.dataTypeDefinitions = dataTypeDefinitions;
         return (J) this;
     }
 
-    public Boolean getMaintainColumnOrder() {return maintainColumnOrder;}
+    public Boolean getMaintainColumnOrder() {
+        return maintainColumnOrder;
+    }
 
-    public @org.jspecify.annotations.NonNull J setMaintainColumnOrder(Boolean maintainColumnOrder)
-    {
+    public @org.jspecify.annotations.NonNull J setMaintainColumnOrder(Boolean maintainColumnOrder) {
         this.maintainColumnOrder = maintainColumnOrder;
         return (J) this;
     }
 
-    public Boolean getEnableStrictPivotColumnOrder() {return enableStrictPivotColumnOrder;}
+    public Boolean getEnableStrictPivotColumnOrder() {
+        return enableStrictPivotColumnOrder;
+    }
 
-    public @org.jspecify.annotations.NonNull J setEnableStrictPivotColumnOrder(Boolean enableStrictPivotColumnOrder)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableStrictPivotColumnOrder(Boolean enableStrictPivotColumnOrder) {
         this.enableStrictPivotColumnOrder = enableStrictPivotColumnOrder;
         return (J) this;
     }
 
-    public Boolean getSuppressFieldDotNotation() {return suppressFieldDotNotation;}
+    public Boolean getSuppressFieldDotNotation() {
+        return suppressFieldDotNotation;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressFieldDotNotation(Boolean suppressFieldDotNotation)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressFieldDotNotation(Boolean suppressFieldDotNotation) {
         this.suppressFieldDotNotation = suppressFieldDotNotation;
         return (J) this;
     }
@@ -4799,85 +4900,95 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonProperty("components")
     private Object components;
 
-    public Boolean getValueCache() {return valueCache;}
+    public Boolean getValueCache() {
+        return valueCache;
+    }
 
-    public @org.jspecify.annotations.NonNull J setValueCache(Boolean valueCache)
-    {
+    public @org.jspecify.annotations.NonNull J setValueCache(Boolean valueCache) {
         this.valueCache = valueCache;
         return (J) this;
     }
 
-    public Boolean getValueCacheNeverExpires() {return valueCacheNeverExpires;}
+    public Boolean getValueCacheNeverExpires() {
+        return valueCacheNeverExpires;
+    }
 
-    public @org.jspecify.annotations.NonNull J setValueCacheNeverExpires(Boolean valueCacheNeverExpires)
-    {
+    public @org.jspecify.annotations.NonNull J setValueCacheNeverExpires(Boolean valueCacheNeverExpires) {
         this.valueCacheNeverExpires = valueCacheNeverExpires;
         return (J) this;
     }
 
-    public Boolean getEnableCellExpressions() {return enableCellExpressions;}
+    public Boolean getEnableCellExpressions() {
+        return enableCellExpressions;
+    }
 
-    public @org.jspecify.annotations.NonNull J setEnableCellExpressions(Boolean enableCellExpressions)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableCellExpressions(Boolean enableCellExpressions) {
         this.enableCellExpressions = enableCellExpressions;
         return (J) this;
     }
 
-    public String getGetDocument() {return getDocument;}
+    public String getGetDocument() {
+        return getDocument;
+    }
 
     /**
      * Set raw JS: e.g., "() => document" or a custom document getter.
      */
-    public @org.jspecify.annotations.NonNull J setGetDocumentRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setGetDocumentRaw(String rawJs) {
         this.getDocument = rawJs;
         return (J) this;
     }
 
-    public Boolean getSuppressTouch() {return suppressTouch;}
+    public Boolean getSuppressTouch() {
+        return suppressTouch;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressTouch(Boolean suppressTouch)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressTouch(Boolean suppressTouch) {
         this.suppressTouch = suppressTouch;
         return (J) this;
     }
 
-    public Boolean getSuppressChangeDetection() {return suppressChangeDetection;}
+    public Boolean getSuppressChangeDetection() {
+        return suppressChangeDetection;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressChangeDetection(Boolean suppressChangeDetection)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressChangeDetection(Boolean suppressChangeDetection) {
         this.suppressChangeDetection = suppressChangeDetection;
         return (J) this;
     }
 
-    public Integer getTabIndex() {return tabIndex;}
+    public Integer getTabIndex() {
+        return tabIndex;
+    }
 
-    public @org.jspecify.annotations.NonNull J setTabIndex(Integer tabIndex)
-    {
+    public @org.jspecify.annotations.NonNull J setTabIndex(Integer tabIndex) {
         this.tabIndex = tabIndex;
         return (J) this;
     }
 
-    public Object getContext() {return context;}
+    public Object getContext() {
+        return context;
+    }
 
-    public @org.jspecify.annotations.NonNull J setContext(Object context)
-    {
+    public @org.jspecify.annotations.NonNull J setContext(Object context) {
         this.context = context;
         return (J) this;
     }
 
-    public Object getAlignedGrids() {return alignedGrids;}
+    public Object getAlignedGrids() {
+        return alignedGrids;
+    }
 
-    public @org.jspecify.annotations.NonNull J setAlignedGrids(Object alignedGrids)
-    {
+    public @org.jspecify.annotations.NonNull J setAlignedGrids(Object alignedGrids) {
         this.alignedGrids = alignedGrids;
         return (J) this;
     }
 
-    public Object getComponents() {return components;}
+    public Object getComponents() {
+        return components;
+    }
 
-    public @org.jspecify.annotations.NonNull J setComponents(Object components)
-    {
+    public @org.jspecify.annotations.NonNull J setComponents(Object components) {
         this.components = components;
         return (J) this;
     }
@@ -4922,64 +5033,69 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     private Object findOptions;
 
     // ----- Accessories getters/setters -----
-    public String getGetContextMenuItems() {return getContextMenuItems;}
+    public String getGetContextMenuItems() {
+        return getContextMenuItems;
+    }
 
     /**
      * Set raw JS: e.g., "(params) => ['copy','paste']"
      */
-    public @org.jspecify.annotations.NonNull J setGetContextMenuItemsRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setGetContextMenuItemsRaw(String rawJs) {
         this.getContextMenuItems = rawJs;
         return (J) this;
     }
 
     @Deprecated
-    public Object getStatusBar() {return statusBar;}
+    public Object getStatusBar() {
+        return statusBar;
+    }
 
     @Deprecated
-    public @org.jspecify.annotations.NonNull J setStatusBar(Object statusBar)
-    {
+    public @org.jspecify.annotations.NonNull J setStatusBar(Object statusBar) {
         this.statusBar = statusBar;
         return (J) this;
     }
 
-    public Object getSideBar() {return sideBar;}
+    public Object getSideBar() {
+        return sideBar;
+    }
 
     /**
      * Accepts Boolean (enable/disable), String preset (e.g. "columns"), string[], or full definition object.
      */
-    public @org.jspecify.annotations.NonNull J setSideBar(Object sideBar)
-    {
+    public @org.jspecify.annotations.NonNull J setSideBar(Object sideBar) {
         this.sideBar = sideBar;
         return (J) this;
     }
 
-    public Object getRowNumbers() {return rowNumbers;}
+    public Object getRowNumbers() {
+        return rowNumbers;
+    }
 
-    public @org.jspecify.annotations.NonNull J setRowNumbers(boolean enabled)
-    {
+    public @org.jspecify.annotations.NonNull J setRowNumbers(boolean enabled) {
         this.rowNumbers = enabled;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setRowNumbers(Object options)
-    {
+    public @org.jspecify.annotations.NonNull J setRowNumbers(Object options) {
         this.rowNumbers = options;
         return (J) this;
     }
 
-    public String getFindSearchValue() {return findSearchValue;}
+    public String getFindSearchValue() {
+        return findSearchValue;
+    }
 
-    public @org.jspecify.annotations.NonNull J setFindSearchValue(String findSearchValue)
-    {
+    public @org.jspecify.annotations.NonNull J setFindSearchValue(String findSearchValue) {
         this.findSearchValue = findSearchValue;
         return (J) this;
     }
 
-    public Object getFindOptions() {return findOptions;}
+    public Object getFindOptions() {
+        return findOptions;
+    }
 
-    public @org.jspecify.annotations.NonNull J setFindOptions(Object findOptions)
-    {
+    public @org.jspecify.annotations.NonNull J setFindOptions(Object findOptions) {
         this.findOptions = findOptions;
         return (J) this;
     }
@@ -4992,10 +5108,11 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonProperty("rowModelType")
     private String rowModelType;
 
-    public String getRowModelType() {return rowModelType;}
+    public String getRowModelType() {
+        return rowModelType;
+    }
 
-    public @org.jspecify.annotations.NonNull J setRowModelType(String rowModelType)
-    {
+    public @org.jspecify.annotations.NonNull J setRowModelType(String rowModelType) {
         this.rowModelType = rowModelType;
         return (J) this;
     }
@@ -5022,32 +5139,35 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonProperty("suppressAnimationFrame")
     private Boolean suppressAnimationFrame;
 
-    public String getGetRowHeight() {return getRowHeight;}
+    public String getGetRowHeight() {
+        return getRowHeight;
+    }
 
     /**
      * Set raw JS for getRowHeight, e.g. "(params) => params.data?.height || 25"
      */
-    public @org.jspecify.annotations.NonNull J setGetRowHeightRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setGetRowHeightRaw(String rawJs) {
         this.getRowHeight = rawJs;
         return (J) this;
     }
 
-    public String getGetBusinessKeyForNode() {return getBusinessKeyForNode;}
+    public String getGetBusinessKeyForNode() {
+        return getBusinessKeyForNode;
+    }
 
     /**
      * Set raw JS for getBusinessKeyForNode, e.g. "(node) => node.data?.id"
      */
-    public @org.jspecify.annotations.NonNull J setGetBusinessKeyForNodeRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setGetBusinessKeyForNodeRaw(String rawJs) {
         this.getBusinessKeyForNode = rawJs;
         return (J) this;
     }
 
-    public Boolean getSuppressAnimationFrame() {return suppressAnimationFrame;}
+    public Boolean getSuppressAnimationFrame() {
+        return suppressAnimationFrame;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressAnimationFrame(Boolean suppressAnimationFrame)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressAnimationFrame(Boolean suppressAnimationFrame) {
         this.suppressAnimationFrame = suppressAnimationFrame;
         return (J) this;
     }
@@ -5055,14 +5175,12 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * Convenience aliases for clarity with raw JS setters already present.
      */
-    public @org.jspecify.annotations.NonNull J setIsFullWidthRowRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setIsFullWidthRowRaw(String rawJs) {
         this.isFullWidthRow = rawJs;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setProcessUnpinnedColumnsRaw(String rawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setProcessUnpinnedColumnsRaw(String rawJs) {
         this.processUnpinnedColumns = rawJs;
         return (J) this;
     }
@@ -5081,18 +5199,20 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonProperty("autoSizePadding")
     private Integer autoSizePadding;
 
-    public Boolean getSuppressAutoSize() {return suppressAutoSize;}
+    public Boolean getSuppressAutoSize() {
+        return suppressAutoSize;
+    }
 
-    public @org.jspecify.annotations.NonNull J setSuppressAutoSize(Boolean suppressAutoSize)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressAutoSize(Boolean suppressAutoSize) {
         this.suppressAutoSize = suppressAutoSize;
         return (J) this;
     }
 
-    public Integer getAutoSizePadding() {return autoSizePadding;}
+    public Integer getAutoSizePadding() {
+        return autoSizePadding;
+    }
 
-    public @org.jspecify.annotations.NonNull J setAutoSizePadding(Integer autoSizePadding)
-    {
+    public @org.jspecify.annotations.NonNull J setAutoSizePadding(Integer autoSizePadding) {
         this.autoSizePadding = autoSizePadding;
         return (J) this;
     }
@@ -5105,10 +5225,11 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonProperty("initialState")
     private Object initialState;
 
-    public Object getInitialState() {return initialState;}
+    public Object getInitialState() {
+        return initialState;
+    }
 
-    public @org.jspecify.annotations.NonNull J setInitialState(Object initialState)
-    {
+    public @org.jspecify.annotations.NonNull J setInitialState(Object initialState) {
         this.initialState = initialState;
         return (J) this;
     }
@@ -5127,18 +5248,20 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonProperty("treeDataParentIdField")
     private String treeDataParentIdField;
 
-    public String getTreeDataChildrenField() {return treeDataChildrenField;}
+    public String getTreeDataChildrenField() {
+        return treeDataChildrenField;
+    }
 
-    public @org.jspecify.annotations.NonNull J setTreeDataChildrenField(String treeDataChildrenField)
-    {
+    public @org.jspecify.annotations.NonNull J setTreeDataChildrenField(String treeDataChildrenField) {
         this.treeDataChildrenField = treeDataChildrenField;
         return (J) this;
     }
 
-    public String getTreeDataParentIdField() {return treeDataParentIdField;}
+    public String getTreeDataParentIdField() {
+        return treeDataParentIdField;
+    }
 
-    public @org.jspecify.annotations.NonNull J setTreeDataParentIdField(String treeDataParentIdField)
-    {
+    public @org.jspecify.annotations.NonNull J setTreeDataParentIdField(String treeDataParentIdField) {
         this.treeDataParentIdField = treeDataParentIdField;
         return (J) this;
     }
@@ -5156,13 +5279,14 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * Get the icons configuration map or raw object.
      */
-    public Object getIcons() {return icons;}
+    public Object getIcons() {
+        return icons;
+    }
 
     /**
      * Set icons using a Java Map / object structure.
      */
-    public @org.jspecify.annotations.NonNull J setIcons(Object icons)
-    {
+    public @org.jspecify.annotations.NonNull J setIcons(Object icons) {
         this.icons = icons;
         return (J) this;
     }
@@ -5171,8 +5295,7 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
      * Provide a raw JavaScript object literal for icons.
      * Example: "{ sortAscending: 'my-asc', sortDescending: 'my-desc', checkboxChecked: params => '...'}"
      */
-    public @org.jspecify.annotations.NonNull J setIconsRaw(String rawJsObject)
-    {
+    public @org.jspecify.annotations.NonNull J setIconsRaw(String rawJsObject) {
         this.icons = rawJsObject == null ? null : new RawJsFunction(rawJsObject);
         return (J) this;
     }
@@ -5180,14 +5303,17 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * Minimal raw JS wrapper to serialize object literals without quotes.
      */
-    static class RawJsFunction extends com.jwebmp.core.htmlbuilder.javascript.JavascriptFunction<RawJsFunction>
-    {
+    static class RawJsFunction extends com.jwebmp.core.htmlbuilder.javascript.JavascriptFunction<RawJsFunction> {
         private final String raw;
 
-        RawJsFunction(String raw) {this.raw = raw;}
+        RawJsFunction(String raw) {
+            this.raw = raw;
+        }
 
         @Override
-        public String renderFunction() {return raw == null ? "null" : raw;}
+        public String renderFunction() {
+            return raw == null ? "null" : raw;
+        }
     }
 
     // ===== [38] TYPED ENUMS & OVERLOADS =====
@@ -5196,27 +5322,31 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * Row Model Type: 'clientSide' | 'serverSide' | 'viewport' | 'infinite'.
      */
-    public enum RowModelType
-    {
+    public enum RowModelType {
         CLIENT_SIDE("clientSide"),
         SERVER_SIDE("serverSide"),
         VIEWPORT("viewport"),
         INFINITE("infinite");
         private final String json;
 
-        RowModelType(String json) {this.json = json;}
+        RowModelType(String json) {
+            this.json = json;
+        }
 
-        public String getJson() {return json;}
+        public String getJson() {
+            return json;
+        }
 
         @Override
-        public String toString() {return json;}
+        public String toString() {
+            return json;
+        }
     }
 
     /**
      * Typed overload to set the row model type using enum.
      */
-    public @org.jspecify.annotations.NonNull J setRowModelType(RowModelType type)
-    {
+    public @org.jspecify.annotations.NonNull J setRowModelType(RowModelType type) {
         this.rowModelType = type == null ? null : type.getJson();
         return (J) this;
     }
@@ -5224,24 +5354,28 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * Default column resize behavior enum (currently only 'shift' supported).
      */
-    public enum ColResizeDefault
-    {
+    public enum ColResizeDefault {
         SHIFT("shift");
         private final String json;
 
-        ColResizeDefault(String json) {this.json = json;}
+        ColResizeDefault(String json) {
+            this.json = json;
+        }
 
-        public String getJson() {return json;}
+        public String getJson() {
+            return json;
+        }
 
         @Override
-        public String toString() {return json;}
+        public String toString() {
+            return json;
+        }
     }
 
     /**
      * Typed overload to set the default column resize behavior using enum.
      */
-    public @org.jspecify.annotations.NonNull J setColResizeDefault(ColResizeDefault value)
-    {
+    public @org.jspecify.annotations.NonNull J setColResizeDefault(ColResizeDefault value) {
         this.colResizeDefault = value == null ? null : value.getJson();
         return (J) this;
     }
@@ -5249,27 +5383,31 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     /**
      * Cell Selection mode enum for NEW v34.2.0 feature.
      */
-    public enum CellSelectionMode
-    {
+    public enum CellSelectionMode {
         NONE("none"),
         SINGLE("single"),
         SINGLE_ROW("singleRow"),
         MULTIPLE("multiple");
         private final String json;
 
-        CellSelectionMode(String json) {this.json = json;}
+        CellSelectionMode(String json) {
+            this.json = json;
+        }
 
-        public String getJson() {return json;}
+        public String getJson() {
+            return json;
+        }
 
         @Override
-        public String toString() {return json;}
+        public String toString() {
+            return json;
+        }
     }
 
     /**
      * Typed overload to set cell selection mode using enum.
      */
-    public @org.jspecify.annotations.NonNull J setCellSelection(CellSelectionMode mode)
-    {
+    public @org.jspecify.annotations.NonNull J setCellSelection(CellSelectionMode mode) {
         this.cellSelection = mode == null ? null : mode.getJson();
         return (J) this;
     }

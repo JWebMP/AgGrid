@@ -8,10 +8,12 @@ import com.jwebmp.plugins.aggrid.headers.DefaultInnerHeaderComponent;
 /**
  * Represents headerComponentParams for AG Grid headers, allowing template overrides and inner header components.
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class HeaderComponentParams
-{
+public class HeaderComponentParams {
     /**
      * Custom HTML template for the Provided Header Component. Should re-use the same data-ref attributes.
      */
@@ -30,35 +32,29 @@ public class HeaderComponentParams
     @JsonProperty("innerHeaderComponentParams")
     private Object innerHeaderComponentParams;
 
-    public String getTemplate()
-    {
+    public String getTemplate() {
         return template;
     }
 
-    public HeaderComponentParams setTemplate(String template)
-    {
+    public HeaderComponentParams setTemplate(String template) {
         this.template = template;
         return this;
     }
 
-    public DefaultInnerHeaderComponent<?> getInnerHeaderComponent()
-    {
+    public DefaultInnerHeaderComponent<?> getInnerHeaderComponent() {
         return innerHeaderComponent;
     }
 
-    public HeaderComponentParams setInnerHeaderComponent(DefaultInnerHeaderComponent<?> innerHeaderComponent)
-    {
+    public HeaderComponentParams setInnerHeaderComponent(DefaultInnerHeaderComponent<?> innerHeaderComponent) {
         this.innerHeaderComponent = innerHeaderComponent;
         return this;
     }
 
-    public Object getInnerHeaderComponentParams()
-    {
+    public Object getInnerHeaderComponentParams() {
         return innerHeaderComponentParams;
     }
 
-    public HeaderComponentParams setInnerHeaderComponentParams(Object innerHeaderComponentParams)
-    {
+    public HeaderComponentParams setInnerHeaderComponentParams(Object innerHeaderComponentParams) {
         this.innerHeaderComponentParams = innerHeaderComponentParams;
         return this;
     }

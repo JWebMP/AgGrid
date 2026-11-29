@@ -9,13 +9,11 @@ import com.jwebmp.plugins.aggrid.options.enums.PivotPanelShowType;
  * Demonstrates how to configure AG Grid with grouping and pivoting features.
  * Community Edition Feature
  */
-public class AgGridGroupingPivotingExample
-{
+public class AgGridGroupingPivotingExample {
     /**
      * Example 1: Basic Row Grouping
      */
-    public static AgGridOptions<?> basicRowGrouping()
-    {
+    public static AgGridOptions<?> basicRowGrouping() {
         var options = new AgGridOptions<>();
         options.configureRowGrouping()
                 .setGroupDisplayType(GroupDisplayType.SINGLE_COLUMN.getJson())
@@ -28,8 +26,7 @@ public class AgGridGroupingPivotingExample
     /**
      * Example 2: Advanced Row Grouping with Aggregation
      */
-    public static AgGridOptions<?> advancedRowGrouping()
-    {
+    public static AgGridOptions<?> advancedRowGrouping() {
         var options = new AgGridOptions<>();
         options.configureRowGrouping()
                 .setGroupDisplayType(GroupDisplayType.GROUP_ROWS.getJson())
@@ -42,8 +39,7 @@ public class AgGridGroupingPivotingExample
     /**
      * Example 3: Basic Pivot Mode
      */
-    public static AgGridOptions<?> basicPivotMode()
-    {
+    public static AgGridOptions<?> basicPivotMode() {
         var options = new AgGridOptions<>();
         options.configureRowPivoting()
                 .setPivotMode(true)
@@ -55,23 +51,19 @@ public class AgGridGroupingPivotingExample
     /**
      * Example 4: Combined Grouping and Pivoting
      */
-    public static AgGridOptions<?> combinedGroupingAndPivoting()
-    {
+    public static AgGridOptions<?> combinedGroupingAndPivoting() {
         var options = new AgGridOptions<>();
         options.configureRowGrouping()
                 .setGroupDisplayType(GroupDisplayType.MULTIPLE_COLUMNS.getJson())
                 .setGroupDefaultExpanded(1);
-        options.configureRowPivoting()
-                .setPivotMode(true)
-                .setPivotPanelShow(PivotPanelShowType.ALWAYS.getJson());
+        options.configureRowPivoting().setPivotMode(true).setPivotPanelShow(PivotPanelShowType.ALWAYS.getJson());
         return options;
     }
 
     /**
      * Example 5: Grouping with Aggregation
      */
-    public static AgGridOptions<?> groupingWithAggregation()
-    {
+    public static AgGridOptions<?> groupingWithAggregation() {
         var options = new AgGridOptions<>();
         options.configureRowGrouping()
                 .setGroupDisplayType(GroupDisplayType.SINGLE_COLUMN.getJson())
@@ -83,19 +75,16 @@ public class AgGridGroupingPivotingExample
     /**
      * Example 6: Type-Safe Configuration
      */
-    public static AgGridOptions<?> typeSafeConfig()
-    {
+    public static AgGridOptions<?> typeSafeConfig() {
         var options = new AgGridOptions<>();
-        options.configureRowGrouping()
-                .setGroupDisplayType(GroupDisplayType.GROUP_ROWS.getJson());
+        options.configureRowGrouping().setGroupDisplayType(GroupDisplayType.GROUP_ROWS.getJson());
         return options;
     }
 
     /**
      * Example 7: Minimal Grouping
      */
-    public static AgGridOptions<?> minimalGrouping()
-    {
+    public static AgGridOptions<?> minimalGrouping() {
         var options = new AgGridOptions<>();
         options.configureRowGrouping()
                 .setGroupDefaultExpanded(0)
@@ -106,8 +95,7 @@ public class AgGridGroupingPivotingExample
     /**
      * Example 8: Minimal Pivot
      */
-    public static AgGridOptions<?> minimalPivot()
-    {
+    public static AgGridOptions<?> minimalPivot() {
         var options = new AgGridOptions<>();
         options.configureRowPivoting()
                 .setPivotMode(true)
@@ -118,8 +106,7 @@ public class AgGridGroupingPivotingExample
     /**
      * Example 9: Production Configuration
      */
-    public static AgGridOptions<?> productionConfig()
-    {
+    public static AgGridOptions<?> productionConfig() {
         var options = new AgGridOptions<>();
         options.configureRowGrouping()
                 .setGroupDisplayType(GroupDisplayType.SINGLE_COLUMN.getJson())

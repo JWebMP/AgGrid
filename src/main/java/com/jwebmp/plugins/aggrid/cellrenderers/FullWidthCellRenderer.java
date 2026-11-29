@@ -15,7 +15,8 @@ import com.jwebmp.core.plugins.ComponentInformation;
  * @version 1.0.0
  * @since 2025-08-09
  */
-@ComponentInformation(name = "Full Width Cell Renderer",
+@ComponentInformation(
+        name = "Full Width Cell Renderer",
         description = "A cell renderer for AG Grid that spans the entire width of the grid",
         url = "https://www.ag-grid.com/angular-data-grid/full-width-rows/",
         wikiUrl = "https://github.com/JWebMP/JWebMP-AgGrid/wiki")
@@ -45,23 +46,18 @@ import com.jwebmp.core.plugins.ComponentInformation;
                 return true;
             }
         """)
-
-public class FullWidthCellRenderer<J extends FullWidthCellRenderer<J>> extends DivSimple<J> implements INgComponent<J>
-{
+public class FullWidthCellRenderer<J extends FullWidthCellRenderer<J>> extends DivSimple<J> implements INgComponent<J> {
     /**
      * Constructor for the full width cell renderer
      */
-    public FullWidthCellRenderer()
-    {
+    public FullWidthCellRenderer() {
         setTag("div");
         addClass("ag-full-width-row");
     }
 
     @Override
-    public void init()
-    {
-        if (!isInitialized())
-        {
+    public void init() {
+        if (!isInitialized()) {
             // Add some basic styling
             addStyle("padding", "10px");
             addStyle("background-color", "#f5f5f5");
@@ -71,8 +67,7 @@ public class FullWidthCellRenderer<J extends FullWidthCellRenderer<J>> extends D
     }
 
     @Override
-    public Boolean standaloneOverride()
-    {
+    public Boolean standaloneOverride() {
         return true; // This component will be generated as a standalone component
     }
 }

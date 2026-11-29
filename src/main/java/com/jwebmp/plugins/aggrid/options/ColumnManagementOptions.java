@@ -12,10 +12,12 @@ import org.jspecify.annotations.Nullable;
  * @author DevSuite
  * @since 2025
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class ColumnManagementOptions<J extends ColumnManagementOptions<J>>
-{
+public class ColumnManagementOptions<J extends ColumnManagementOptions<J>> {
     @JsonProperty("suppressColumnMoveAnimation")
     private @Nullable Boolean suppressColumnMoveAnimation;
 
@@ -48,124 +50,104 @@ public class ColumnManagementOptions<J extends ColumnManagementOptions<J>>
 
     // Getters
 
-    public @Nullable Boolean getSuppressColumnMoveAnimation()
-    {
+    public @Nullable Boolean getSuppressColumnMoveAnimation() {
         return suppressColumnMoveAnimation;
     }
 
-    public @Nullable Boolean getSuppressMoveWhenColumnDragging()
-    {
+    public @Nullable Boolean getSuppressMoveWhenColumnDragging() {
         return suppressMoveWhenColumnDragging;
     }
 
-    public @Nullable Boolean getSuppressDragColumnIntoGroup()
-    {
+    public @Nullable Boolean getSuppressDragColumnIntoGroup() {
         return suppressDragColumnIntoGroup;
     }
 
-    public @Nullable Boolean getSuppressCutOnKey()
-    {
+    public @Nullable Boolean getSuppressCutOnKey() {
         return suppressCutOnKey;
     }
 
-    public @Nullable Boolean getSuppressClipboardPaste()
-    {
+    public @Nullable Boolean getSuppressClipboardPaste() {
         return suppressClipboardPaste;
     }
 
-    public @Nullable Boolean getSuppressLastEmptyLinePeristance()
-    {
+    public @Nullable Boolean getSuppressLastEmptyLinePeristance() {
         return suppressLastEmptyLinePeristance;
     }
 
-    public @Nullable Boolean getSuppressFocusAfterFilterChanged()
-    {
+    public @Nullable Boolean getSuppressFocusAfterFilterChanged() {
         return suppressFocusAfterFilterChanged;
     }
 
-    public @Nullable Boolean getSuppressRowClickSelection()
-    {
+    public @Nullable Boolean getSuppressRowClickSelection() {
         return suppressRowClickSelection;
     }
 
-    public @Nullable Boolean getSuppressCellClickSelection()
-    {
+    public @Nullable Boolean getSuppressCellClickSelection() {
         return suppressCellClickSelection;
     }
 
-    public @Nullable Boolean getSuppressMenuHide()
-    {
+    public @Nullable Boolean getSuppressMenuHide() {
         return suppressMenuHide;
     }
 
     // Setters with CRTP return type
 
     @SuppressWarnings("unchecked")
-    public J setSuppressColumnMoveAnimation(@Nullable Boolean suppressColumnMoveAnimation)
-    {
+    public J setSuppressColumnMoveAnimation(@Nullable Boolean suppressColumnMoveAnimation) {
         this.suppressColumnMoveAnimation = suppressColumnMoveAnimation;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSuppressMoveWhenColumnDragging(@Nullable Boolean suppressMoveWhenColumnDragging)
-    {
+    public J setSuppressMoveWhenColumnDragging(@Nullable Boolean suppressMoveWhenColumnDragging) {
         this.suppressMoveWhenColumnDragging = suppressMoveWhenColumnDragging;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSuppressDragColumnIntoGroup(@Nullable Boolean suppressDragColumnIntoGroup)
-    {
+    public J setSuppressDragColumnIntoGroup(@Nullable Boolean suppressDragColumnIntoGroup) {
         this.suppressDragColumnIntoGroup = suppressDragColumnIntoGroup;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSuppressCutOnKey(@Nullable Boolean suppressCutOnKey)
-    {
+    public J setSuppressCutOnKey(@Nullable Boolean suppressCutOnKey) {
         this.suppressCutOnKey = suppressCutOnKey;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSuppressClipboardPaste(@Nullable Boolean suppressClipboardPaste)
-    {
+    public J setSuppressClipboardPaste(@Nullable Boolean suppressClipboardPaste) {
         this.suppressClipboardPaste = suppressClipboardPaste;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSuppressLastEmptyLinePeristance(@Nullable Boolean suppressLastEmptyLinePeristance)
-    {
+    public J setSuppressLastEmptyLinePeristance(@Nullable Boolean suppressLastEmptyLinePeristance) {
         this.suppressLastEmptyLinePeristance = suppressLastEmptyLinePeristance;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSuppressFocusAfterFilterChanged(@Nullable Boolean suppressFocusAfterFilterChanged)
-    {
+    public J setSuppressFocusAfterFilterChanged(@Nullable Boolean suppressFocusAfterFilterChanged) {
         this.suppressFocusAfterFilterChanged = suppressFocusAfterFilterChanged;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSuppressRowClickSelection(@Nullable Boolean suppressRowClickSelection)
-    {
+    public J setSuppressRowClickSelection(@Nullable Boolean suppressRowClickSelection) {
         this.suppressRowClickSelection = suppressRowClickSelection;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSuppressCellClickSelection(@Nullable Boolean suppressCellClickSelection)
-    {
+    public J setSuppressCellClickSelection(@Nullable Boolean suppressCellClickSelection) {
         this.suppressCellClickSelection = suppressCellClickSelection;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSuppressMenuHide(@Nullable Boolean suppressMenuHide)
-    {
+    public J setSuppressMenuHide(@Nullable Boolean suppressMenuHide) {
         this.suppressMenuHide = suppressMenuHide;
         return (J) this;
     }

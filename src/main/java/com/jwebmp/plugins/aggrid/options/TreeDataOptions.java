@@ -13,10 +13,12 @@ import org.jspecify.annotations.Nullable;
  *
  * @param <J> The type of the class extending these options
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class TreeDataOptions<J extends TreeDataOptions<J>>
-{
+public class TreeDataOptions<J extends TreeDataOptions<J>> {
     /**
      * Set to true to enable Tree Data.
      */
@@ -35,8 +37,7 @@ public class TreeDataOptions<J extends TreeDataOptions<J>>
      * Set the getDataPath callback using a raw JavaScript function or arrow function.
      * Example: "(data) => data.path"
      */
-    public @NonNull J setGetDataPathRaw(String getDataPathRawJs)
-    {
+    public @NonNull J setGetDataPathRaw(String getDataPathRawJs) {
         this.getDataPath = getDataPathRawJs;
         return (J) this;
     }
@@ -59,57 +60,47 @@ public class TreeDataOptions<J extends TreeDataOptions<J>>
     @JsonProperty("excludeChildrenWhenTreeDataFiltering")
     private @Nullable Boolean excludeChildrenWhenTreeDataFiltering;
 
-    public @Nullable Boolean getTreeData()
-    {
+    public @Nullable Boolean getTreeData() {
         return treeData;
     }
 
-    public @NonNull J setTreeData(@Nullable Boolean treeData)
-    {
+    public @NonNull J setTreeData(@Nullable Boolean treeData) {
         this.treeData = treeData;
         return (J) this;
     }
 
-    public @Nullable String getGetDataPath()
-    {
+    public @Nullable String getGetDataPath() {
         return getDataPath;
     }
 
-    public @NonNull J setGetDataPath(@Nullable String getDataPath)
-    {
+    public @NonNull J setGetDataPath(@Nullable String getDataPath) {
         this.getDataPath = getDataPath;
         return (J) this;
     }
 
-    public @Nullable String getTreeDataChildrenField()
-    {
+    public @Nullable String getTreeDataChildrenField() {
         return treeDataChildrenField;
     }
 
-    public @NonNull J setTreeDataChildrenField(@Nullable String treeDataChildrenField)
-    {
+    public @NonNull J setTreeDataChildrenField(@Nullable String treeDataChildrenField) {
         this.treeDataChildrenField = treeDataChildrenField;
         return (J) this;
     }
 
-    public @Nullable String getTreeDataParentIdField()
-    {
+    public @Nullable String getTreeDataParentIdField() {
         return treeDataParentIdField;
     }
 
-    public @NonNull J setTreeDataParentIdField(@Nullable String treeDataParentIdField)
-    {
+    public @NonNull J setTreeDataParentIdField(@Nullable String treeDataParentIdField) {
         this.treeDataParentIdField = treeDataParentIdField;
         return (J) this;
     }
 
-    public @Nullable Boolean getExcludeChildrenWhenTreeDataFiltering()
-    {
+    public @Nullable Boolean getExcludeChildrenWhenTreeDataFiltering() {
         return excludeChildrenWhenTreeDataFiltering;
     }
 
-    public @NonNull J setExcludeChildrenWhenTreeDataFiltering(@Nullable Boolean excludeChildrenWhenTreeDataFiltering)
-    {
+    public @NonNull J setExcludeChildrenWhenTreeDataFiltering(@Nullable Boolean excludeChildrenWhenTreeDataFiltering) {
         this.excludeChildrenWhenTreeDataFiltering = excludeChildrenWhenTreeDataFiltering;
         return (J) this;
     }

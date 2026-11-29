@@ -14,10 +14,12 @@ import com.fasterxml.jackson.annotation.JsonRawValue;
  * @author YourName
  * @since 2025
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class RowPivotingOptions<J extends RowPivotingOptions<J>>
-{
+public class RowPivotingOptions<J extends RowPivotingOptions<J>> {
     // ===== [1] PIVOT MODE & PANEL =====
 
     /**
@@ -94,123 +96,103 @@ public class RowPivotingOptions<J extends RowPivotingOptions<J>>
 
     // ===== GETTERS & SETTERS =====
 
-    public Boolean getPivotMode()
-    {
+    public Boolean getPivotMode() {
         return pivotMode;
     }
 
-    public @org.jspecify.annotations.NonNull J setPivotMode(Boolean pivotMode)
-    {
+    public @org.jspecify.annotations.NonNull J setPivotMode(Boolean pivotMode) {
         this.pivotMode = pivotMode;
         return (J) this;
     }
 
-    public String getPivotPanelShow()
-    {
+    public String getPivotPanelShow() {
         return pivotPanelShow;
     }
 
-    public @org.jspecify.annotations.NonNull J setPivotPanelShow(String pivotPanelShow)
-    {
+    public @org.jspecify.annotations.NonNull J setPivotPanelShow(String pivotPanelShow) {
         this.pivotPanelShow = pivotPanelShow;
         return (J) this;
     }
 
-    public Integer getPivotDefaultExpanded()
-    {
+    public Integer getPivotDefaultExpanded() {
         return pivotDefaultExpanded;
     }
 
-    public @org.jspecify.annotations.NonNull J setPivotDefaultExpanded(Integer pivotDefaultExpanded)
-    {
+    public @org.jspecify.annotations.NonNull J setPivotDefaultExpanded(Integer pivotDefaultExpanded) {
         this.pivotDefaultExpanded = pivotDefaultExpanded;
         return (J) this;
     }
 
-    public String getPivotRowTotals()
-    {
+    public String getPivotRowTotals() {
         return pivotRowTotals;
     }
 
-    public @org.jspecify.annotations.NonNull J setPivotRowTotals(String pivotRowTotals)
-    {
+    public @org.jspecify.annotations.NonNull J setPivotRowTotals(String pivotRowTotals) {
         this.pivotRowTotals = pivotRowTotals;
         return (J) this;
     }
 
-    public Boolean getPivotSuppressAutoColumn()
-    {
+    public Boolean getPivotSuppressAutoColumn() {
         return pivotSuppressAutoColumn;
     }
 
-    public @org.jspecify.annotations.NonNull J setPivotSuppressAutoColumn(Boolean pivotSuppressAutoColumn)
-    {
+    public @org.jspecify.annotations.NonNull J setPivotSuppressAutoColumn(Boolean pivotSuppressAutoColumn) {
         this.pivotSuppressAutoColumn = pivotSuppressAutoColumn;
         return (J) this;
     }
 
-    public Integer getPivotMaxGeneratedColumns()
-    {
+    public Integer getPivotMaxGeneratedColumns() {
         return pivotMaxGeneratedColumns;
     }
 
-    public @org.jspecify.annotations.NonNull J setPivotMaxGeneratedColumns(Integer pivotMaxGeneratedColumns)
-    {
+    public @org.jspecify.annotations.NonNull J setPivotMaxGeneratedColumns(Integer pivotMaxGeneratedColumns) {
         this.pivotMaxGeneratedColumns = pivotMaxGeneratedColumns;
         return (J) this;
     }
 
-    public String getProcessPivotResultColDef()
-    {
+    public String getProcessPivotResultColDef() {
         return processPivotResultColDef;
     }
 
-    public @org.jspecify.annotations.NonNull J setProcessPivotResultColDefRaw(String processPivotResultColDefRawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setProcessPivotResultColDefRaw(String processPivotResultColDefRawJs) {
         this.processPivotResultColDef = processPivotResultColDefRawJs;
         return (J) this;
     }
 
-    public String getProcessPivotResultColGroupDef()
-    {
+    public String getProcessPivotResultColGroupDef() {
         return processPivotResultColGroupDef;
     }
 
-    public @org.jspecify.annotations.NonNull J setProcessPivotResultColGroupDefRaw(String processPivotResultColGroupDefRawJs)
-    {
+    public @org.jspecify.annotations.NonNull J setProcessPivotResultColGroupDefRaw(
+            String processPivotResultColGroupDefRawJs) {
         this.processPivotResultColGroupDef = processPivotResultColGroupDefRawJs;
         return (J) this;
     }
 
-    public Boolean getSuppressExpandablePivotGroups()
-    {
+    public Boolean getSuppressExpandablePivotGroups() {
         return suppressExpandablePivotGroups;
     }
 
-    public @org.jspecify.annotations.NonNull J setSuppressExpandablePivotGroups(Boolean suppressExpandablePivotGroups)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressExpandablePivotGroups(Boolean suppressExpandablePivotGroups) {
         this.suppressExpandablePivotGroups = suppressExpandablePivotGroups;
         return (J) this;
     }
 
-    public Boolean getRemovePivotHeaderRowWhenSingleValueColumn()
-    {
+    public Boolean getRemovePivotHeaderRowWhenSingleValueColumn() {
         return removePivotHeaderRowWhenSingleValueColumn;
     }
 
-    public @org.jspecify.annotations.NonNull J setRemovePivotHeaderRowWhenSingleValueColumn(Boolean removePivotHeaderRowWhenSingleValueColumn)
-    {
+    public @org.jspecify.annotations.NonNull J setRemovePivotHeaderRowWhenSingleValueColumn(
+            Boolean removePivotHeaderRowWhenSingleValueColumn) {
         this.removePivotHeaderRowWhenSingleValueColumn = removePivotHeaderRowWhenSingleValueColumn;
         return (J) this;
     }
 
-    public String getPivotFieldSeparator()
-    {
+    public String getPivotFieldSeparator() {
         return pivotFieldSeparator;
     }
 
-    public @org.jspecify.annotations.NonNull J setPivotFieldSeparator(String pivotFieldSeparator)
-    {
+    public @org.jspecify.annotations.NonNull J setPivotFieldSeparator(String pivotFieldSeparator) {
         this.pivotFieldSeparator = pivotFieldSeparator;
         return (J) this;
     }

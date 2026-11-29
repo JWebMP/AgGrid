@@ -10,33 +10,33 @@ import java.util.ArrayList;
 
 /**
  * AG Grid Options - MODULAR COMPOSITION PATTERN
- * 
+ *
  * Composes multiple specialized option classes via @JsonUnwrapped annotations
  * to keep options modularized while maintaining identical JSON output to the
  * previous monolithic approach.
- * 
+ *
  * ADVANTAGES:
  * - Cleaner code organization (one class per feature)
  * - Type-safe enums for selectable options
  * - Easier maintenance and testing
  * - Self-documenting class names
  * - Better scalability for future options
- * 
+ *
  * JSON OUTPUT BEHAVIOR:
  * - All nested properties are flattened into the parent JSON object
  * - No additional nesting introduced
  * - Maintains backward compatibility with existing JSON schemas
- * 
+ *
  * Example:
  * ```
  * AgGridOptions options = new AgGridOptions()
  *     .configureRendering().setAnimateRows(true);
  * options.configurePagination().setPaginationPageSize(50);
- * 
+ *
  * // Serializes to:
  * // { "animateRows": true, "paginationPageSize": 50, ... }
  * ```
- * 
+ *
  * MODULAR COMPONENTS:
  * - RenderingOptions: animation, flashing, performance
  * - ServerSideRowModelOptions: server-side data loading
@@ -50,14 +50,16 @@ import java.util.ArrayList;
  * - FilteringOptions: quick filter and external filter
  * - ExportOptions: CSV/Excel/PDF export
  * - SelectionOptionsExpanded: row and cell selection
- * 
+ *
  * @author DevSuite
  * @since 2025
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
-{
+public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J> {
     /**
      * Rendering options - animation, flashing, performance settings.
      * Properties are unwrapped into parent JSON.
@@ -169,225 +171,187 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
 
     // Getters
 
-    public RenderingOptions<?> getRendering()
-    {
+    public RenderingOptions<?> getRendering() {
         return rendering;
     }
 
-    public ServerSideRowModelOptions<?> getServerSideRowModel()
-    {
+    public ServerSideRowModelOptions<?> getServerSideRowModel() {
         return serverSideRowModel;
     }
 
-    public AdvancedFilterOptions<?> getAdvancedFilter()
-    {
+    public AdvancedFilterOptions<?> getAdvancedFilter() {
         return advancedFilter;
     }
 
-    public RowGroupingOptions<?> getRowGrouping()
-    {
+    public RowGroupingOptions<?> getRowGrouping() {
         return rowGrouping;
     }
 
-    public RowPivotingOptions<?> getRowPivoting()
-    {
+    public RowPivotingOptions<?> getRowPivoting() {
         return rowPivoting;
     }
 
-    public PaginationOptions<?> getPaginationOptions()
-    {
+    public PaginationOptions<?> getPaginationOptions() {
         return pagination;
     }
 
-    public ColumnManagementOptions<?> getColumnManagement()
-    {
+    public ColumnManagementOptions<?> getColumnManagement() {
         return columnManagement;
     }
 
-    public HeaderSizingOptions<?> getHeaderSizing()
-    {
+    public HeaderSizingOptions<?> getHeaderSizing() {
         return headerSizing;
     }
 
-    public EditingOptions<?> getEditing()
-    {
+    public EditingOptions<?> getEditing() {
         return editing;
     }
 
-    public FilteringOptions<?> getFiltering()
-    {
+    public FilteringOptions<?> getFiltering() {
         return filtering;
     }
 
-    public ExportOptions<?> getExport()
-    {
+    public ExportOptions<?> getExport() {
         return export;
     }
 
-    public SelectionOptionsExpanded<?> getSelectionExpanded()
-    {
+    public SelectionOptionsExpanded<?> getSelectionExpanded() {
         return selectionExpanded;
     }
 
-    public RowSelectionOptions<?> getRowSelectionOptions()
-    {
+    public RowSelectionOptions<?> getRowSelectionOptions() {
         return rowSelectionOptions;
     }
 
-    public TreeDataOptions<?> getTreeDataOptions()
-    {
+    public TreeDataOptions<?> getTreeDataOptions() {
         return treeDataOptions;
     }
 
-    public GridStateOptions<?> getGridState()
-    {
+    public GridStateOptions<?> getGridState() {
         return gridState;
     }
 
-    public @Nullable CellSelectionMode getCellSelection()
-    {
+    public @Nullable CellSelectionMode getCellSelection() {
         return selectionExpanded == null ? null : CellSelectionMode.fromString(selectionExpanded.getCellSelection());
     }
 
-    public @Nullable DomLayoutType getDomLayout()
-    {
+    public @Nullable DomLayoutType getDomLayout() {
         return domLayout;
     }
 
-    public @Nullable EditType getEditType()
-    {
+    public @Nullable EditType getEditType() {
         return editing == null ? null : EditType.fromString(editing.getEditType());
     }
 
     // Setters with CRTP return type
 
     @SuppressWarnings("unchecked")
-    public J setRendering(RenderingOptions<?> rendering)
-    {
+    public J setRendering(RenderingOptions<?> rendering) {
         this.rendering = rendering;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setServerSideRowModel(ServerSideRowModelOptions<?> serverSideRowModel)
-    {
+    public J setServerSideRowModel(ServerSideRowModelOptions<?> serverSideRowModel) {
         this.serverSideRowModel = serverSideRowModel;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setAdvancedFilter(AdvancedFilterOptions<?> advancedFilter)
-    {
+    public J setAdvancedFilter(AdvancedFilterOptions<?> advancedFilter) {
         this.advancedFilter = advancedFilter;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setRowGrouping(RowGroupingOptions<?> rowGrouping)
-    {
+    public J setRowGrouping(RowGroupingOptions<?> rowGrouping) {
         this.rowGrouping = rowGrouping;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setRowPivoting(RowPivotingOptions<?> rowPivoting)
-    {
+    public J setRowPivoting(RowPivotingOptions<?> rowPivoting) {
         this.rowPivoting = rowPivoting;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setPaginationOptions(PaginationOptions<?> pagination)
-    {
+    public J setPaginationOptions(PaginationOptions<?> pagination) {
         this.pagination = pagination;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setColumnManagement(ColumnManagementOptions<?> columnManagement)
-    {
+    public J setColumnManagement(ColumnManagementOptions<?> columnManagement) {
         this.columnManagement = columnManagement;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setHeaderSizing(HeaderSizingOptions<?> headerSizing)
-    {
+    public J setHeaderSizing(HeaderSizingOptions<?> headerSizing) {
         this.headerSizing = headerSizing;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setEditing(EditingOptions<?> editing)
-    {
+    public J setEditing(EditingOptions<?> editing) {
         this.editing = editing;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setFiltering(FilteringOptions<?> filtering)
-    {
+    public J setFiltering(FilteringOptions<?> filtering) {
         this.filtering = filtering;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setExport(ExportOptions<?> export)
-    {
+    public J setExport(ExportOptions<?> export) {
         this.export = export;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSelectionExpanded(SelectionOptionsExpanded<?> selectionExpanded)
-    {
+    public J setSelectionExpanded(SelectionOptionsExpanded<?> selectionExpanded) {
         this.selectionExpanded = selectionExpanded;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setRowSelectionOptions(RowSelectionOptions<?> rowSelectionOptions)
-    {
+    public J setRowSelectionOptions(RowSelectionOptions<?> rowSelectionOptions) {
         this.rowSelectionOptions = rowSelectionOptions;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setTreeDataOptions(TreeDataOptions<?> treeDataOptions)
-    {
+    public J setTreeDataOptions(TreeDataOptions<?> treeDataOptions) {
         this.treeDataOptions = treeDataOptions;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setGridState(GridStateOptions<?> gridState)
-    {
+    public J setGridState(GridStateOptions<?> gridState) {
         this.gridState = gridState;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setCellSelection(@Nullable CellSelectionMode cellSelection)
-    {
-        if (selectionExpanded != null)
-        {
+    public J setCellSelection(@Nullable CellSelectionMode cellSelection) {
+        if (selectionExpanded != null) {
             selectionExpanded.setCellSelection(cellSelection != null ? cellSelection.toString() : null);
         }
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setDomLayout(@Nullable DomLayoutType domLayout)
-    {
+    public J setDomLayout(@Nullable DomLayoutType domLayout) {
         this.domLayout = domLayout;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setEditType(@Nullable EditType editType)
-    {
-        if (editing != null)
-        {
+    public J setEditType(@Nullable EditType editType) {
+        if (editing != null) {
             editing.setEditType(editType != null ? editType.toString() : null);
         }
         return (J) this;
@@ -400,8 +364,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Returns the rendering options object for chaining.
      */
     @SuppressWarnings("unchecked")
-    public <R extends RenderingOptions<R>> R configureRendering()
-    {
+    public <R extends RenderingOptions<R>> R configureRendering() {
         return (R) rendering;
     }
 
@@ -410,8 +373,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Returns the server-side row model options object for chaining.
      */
     @SuppressWarnings("unchecked")
-    public <S extends ServerSideRowModelOptions<S>> S configureServerSideRowModel()
-    {
+    public <S extends ServerSideRowModelOptions<S>> S configureServerSideRowModel() {
         return (S) serverSideRowModel;
     }
 
@@ -420,8 +382,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Returns the advanced filter options object for chaining.
      */
     @SuppressWarnings("unchecked")
-    public <A extends AdvancedFilterOptions<A>> A configureAdvancedFilter()
-    {
+    public <A extends AdvancedFilterOptions<A>> A configureAdvancedFilter() {
         return (A) advancedFilter;
     }
 
@@ -431,8 +392,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * NEW Phase C: Row Grouping &amp; Aggregation support.
      */
     @SuppressWarnings("unchecked")
-    public <G extends RowGroupingOptions<G>> G configureRowGrouping()
-    {
+    public <G extends RowGroupingOptions<G>> G configureRowGrouping() {
         return (G) rowGrouping;
     }
 
@@ -442,8 +402,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * NEW Phase C: Row Pivoting &amp; Cross-tabulation support.
      */
     @SuppressWarnings("unchecked")
-    public <P extends RowPivotingOptions<P>> P configureRowPivoting()
-    {
+    public <P extends RowPivotingOptions<P>> P configureRowPivoting() {
         return (P) rowPivoting;
     }
 
@@ -452,8 +411,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Returns the pagination options object for chaining.
      */
     @SuppressWarnings("unchecked")
-    public <PA extends PaginationOptions<PA>> PA configurePagination()
-    {
+    public <PA extends PaginationOptions<PA>> PA configurePagination() {
         return (PA) pagination;
     }
 
@@ -462,8 +420,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Returns the column management options object for chaining.
      */
     @SuppressWarnings("unchecked")
-    public <C extends ColumnManagementOptions<C>> C configureColumnManagement()
-    {
+    public <C extends ColumnManagementOptions<C>> C configureColumnManagement() {
         return (C) columnManagement;
     }
 
@@ -472,8 +429,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Returns the header sizing options object for chaining.
      */
     @SuppressWarnings("unchecked")
-    public <H extends HeaderSizingOptions<H>> H configureHeaderSizing()
-    {
+    public <H extends HeaderSizingOptions<H>> H configureHeaderSizing() {
         return (H) headerSizing;
     }
 
@@ -482,8 +438,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Returns the editing options object for chaining.
      */
     @SuppressWarnings("unchecked")
-    public <E extends EditingOptions<E>> E configureEditing()
-    {
+    public <E extends EditingOptions<E>> E configureEditing() {
         return (E) editing;
     }
 
@@ -492,8 +447,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Returns the filtering options object for chaining.
      */
     @SuppressWarnings("unchecked")
-    public <F extends FilteringOptions<F>> F configureFiltering()
-    {
+    public <F extends FilteringOptions<F>> F configureFiltering() {
         return (F) filtering;
     }
 
@@ -502,8 +456,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Returns the export options object for chaining.
      */
     @SuppressWarnings("unchecked")
-    public <EX extends ExportOptions<EX>> EX configureExport()
-    {
+    public <EX extends ExportOptions<EX>> EX configureExport() {
         return (EX) export;
     }
 
@@ -512,14 +465,12 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Returns the selection options object for chaining.
      */
     @SuppressWarnings("unchecked")
-    public <S extends SelectionOptionsExpanded<S>> S configureSelection()
-    {
+    public <S extends SelectionOptionsExpanded<S>> S configureSelection() {
         return (S) selectionExpanded;
     }
 
     @SuppressWarnings("unchecked")
-    public <T extends TreeDataOptions<T>> T configureTreeData()
-    {
+    public <T extends TreeDataOptions<T>> T configureTreeData() {
         return (T) treeDataOptions;
     }
 
@@ -529,16 +480,14 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * @return The GridStateOptions instance.
      */
     @SuppressWarnings("unchecked")
-    public <GS extends GridStateOptions<GS>> GS configureGridState()
-    {
+    public <GS extends GridStateOptions<GS>> GS configureGridState() {
         return (GS) gridState;
     }
 
     /**
      * Get whether Tree Data mode is enabled.
      */
-    public Boolean getTreeData()
-    {
+    public Boolean getTreeData() {
         return treeDataOptions.getTreeData();
     }
 
@@ -546,8 +495,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Enable/disable Tree Data mode.
      */
     @SuppressWarnings("unchecked")
-    public @NonNull J setTreeData(Boolean treeData)
-    {
+    public @NonNull J setTreeData(Boolean treeData) {
         treeDataOptions.setTreeData(treeData);
         return (J) this;
     }
@@ -557,8 +505,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Example: "(data) => data.path"
      */
     @SuppressWarnings("unchecked")
-    public @NonNull J setGetDataPathRaw(String getDataPathRawJs)
-    {
+    public @NonNull J setGetDataPathRaw(String getDataPathRawJs) {
         treeDataOptions.setGetDataPathRaw(getDataPathRawJs);
         return (J) this;
     }
@@ -571,8 +518,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * @return This options instance.
      */
     @SuppressWarnings("unchecked")
-    public J setInitialFilterModel(java.util.Map<String, Object> filterModel)
-    {
+    public J setInitialFilterModel(java.util.Map<String, Object> filterModel) {
         configureGridState()
                 .getInitialState()
                 .setFilter(new com.jwebmp.plugins.aggrid.options.state.FilterState<>().setFilterModel(filterModel));
@@ -582,8 +528,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to false to disable row animation which is enabled by default.
      */
-    public @Nullable Boolean getAnimateRows()
-    {
+    public @Nullable Boolean getAnimateRows() {
         return rendering.getAnimateRows();
     }
 
@@ -591,8 +536,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to false to disable row animation which is enabled by default.
      */
     @SuppressWarnings("unchecked")
-    public J setAnimateRows(@Nullable Boolean animateRows)
-    {
+    public J setAnimateRows(@Nullable Boolean animateRows) {
         rendering.setAnimateRows(animateRows);
         return (J) this;
     }
@@ -600,8 +544,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Duration in milliseconds that a cell remains in the flashed state after changes.
      */
-    public @Nullable Integer getCellFlashDuration()
-    {
+    public @Nullable Integer getCellFlashDuration() {
         return rendering.getCellFlashDuration();
     }
 
@@ -609,8 +552,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Duration in milliseconds that a cell remains in the flashed state after changes.
      */
     @SuppressWarnings("unchecked")
-    public J setCellFlashDuration(@Nullable Integer cellFlashDuration)
-    {
+    public J setCellFlashDuration(@Nullable Integer cellFlashDuration) {
         rendering.setCellFlashDuration(cellFlashDuration);
         return (J) this;
     }
@@ -618,8 +560,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Duration in milliseconds for the fade-out of the flashed state.
      */
-    public @Nullable Integer getCellFadeDuration()
-    {
+    public @Nullable Integer getCellFadeDuration() {
         return rendering.getCellFadeDuration();
     }
 
@@ -627,8 +568,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Duration in milliseconds for the fade-out of the flashed state.
      */
     @SuppressWarnings("unchecked")
-    public J setCellFadeDuration(@Nullable Integer cellFadeDuration)
-    {
+    public J setCellFadeDuration(@Nullable Integer cellFadeDuration) {
         rendering.setCellFadeDuration(cellFadeDuration);
         return (J) this;
     }
@@ -636,8 +576,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * When true, allow cells to flash even when the change was caused by filtering.
      */
-    public @Nullable Boolean getAllowShowChangeAfterFilter()
-    {
+    public @Nullable Boolean getAllowShowChangeAfterFilter() {
         return rendering.getAllowShowChangeAfterFilter();
     }
 
@@ -645,8 +584,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * When true, allow cells to flash even when the change was caused by filtering.
      */
     @SuppressWarnings("unchecked")
-    public J setAllowShowChangeAfterFilter(@Nullable Boolean allowShowChangeAfterFilter)
-    {
+    public J setAllowShowChangeAfterFilter(@Nullable Boolean allowShowChangeAfterFilter) {
         rendering.setAllowShowChangeAfterFilter(allowShowChangeAfterFilter);
         return (J) this;
     }
@@ -654,8 +592,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to disable column virtualization.
      */
-    public @Nullable Boolean getSuppressColumnVirtualisation()
-    {
+    public @Nullable Boolean getSuppressColumnVirtualisation() {
         return rendering.getSuppressColumnVirtualisation();
     }
 
@@ -663,8 +600,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to disable column virtualization.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressColumnVirtualisation(@Nullable Boolean suppressColumnVirtualisation)
-    {
+    public J setSuppressColumnVirtualisation(@Nullable Boolean suppressColumnVirtualisation) {
         rendering.setSuppressColumnVirtualisation(suppressColumnVirtualisation);
         return (J) this;
     }
@@ -672,8 +608,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to disable row virtualization.
      */
-    public @Nullable Boolean getSuppressRowVirtualisation()
-    {
+    public @Nullable Boolean getSuppressRowVirtualisation() {
         return rendering.getSuppressRowVirtualisation();
     }
 
@@ -681,8 +616,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to disable row virtualization.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressRowVirtualisation(@Nullable Boolean suppressRowVirtualisation)
-    {
+    public J setSuppressRowVirtualisation(@Nullable Boolean suppressRowVirtualisation) {
         rendering.setSuppressRowVirtualisation(suppressRowVirtualisation);
         return (J) this;
     }
@@ -690,8 +624,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to suppress row hover highlight.
      */
-    public @Nullable Boolean getSuppressRowHoverHighlight()
-    {
+    public @Nullable Boolean getSuppressRowHoverHighlight() {
         return rendering.getSuppressRowHoverHighlight();
     }
 
@@ -699,8 +632,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to suppress row hover highlight.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressRowHoverHighlight(@Nullable Boolean suppressRowHoverHighlight)
-    {
+    public J setSuppressRowHoverHighlight(@Nullable Boolean suppressRowHoverHighlight) {
         rendering.setSuppressRowHoverHighlight(suppressRowHoverHighlight);
         return (J) this;
     }
@@ -708,8 +640,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to suppress horizontal scroll.
      */
-    public @Nullable Boolean getSuppressHorizontalScroll()
-    {
+    public @Nullable Boolean getSuppressHorizontalScroll() {
         return rendering.getSuppressHorizontalScroll();
     }
 
@@ -717,8 +648,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to suppress horizontal scroll.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressHorizontalScroll(@Nullable Boolean suppressHorizontalScroll)
-    {
+    public J setSuppressHorizontalScroll(@Nullable Boolean suppressHorizontalScroll) {
         rendering.setSuppressHorizontalScroll(suppressHorizontalScroll);
         return (J) this;
     }
@@ -726,8 +656,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to suppress tabbing.
      */
-    public @Nullable Boolean getSuppressTabbing()
-    {
+    public @Nullable Boolean getSuppressTabbing() {
         return rendering.getSuppressTabbing();
     }
 
@@ -735,8 +664,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to suppress tabbing.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressTabbing(@Nullable Boolean suppressTabbing)
-    {
+    public J setSuppressTabbing(@Nullable Boolean suppressTabbing) {
         rendering.setSuppressTabbing(suppressTabbing);
         return (J) this;
     }
@@ -744,8 +672,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to suppress scroll on new data.
      */
-    public @Nullable Boolean getSuppressScrollOnNewData()
-    {
+    public @Nullable Boolean getSuppressScrollOnNewData() {
         return rendering.getSuppressScrollOnNewData();
     }
 
@@ -753,8 +680,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to suppress scroll on new data.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressScrollOnNewData(@Nullable Boolean suppressScrollOnNewData)
-    {
+    public J setSuppressScrollOnNewData(@Nullable Boolean suppressScrollOnNewData) {
         rendering.setSuppressScrollOnNewData(suppressScrollOnNewData);
         return (J) this;
     }
@@ -762,8 +688,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * When true, the grid will not use animation frames when drawing rows while scrolling.
      */
-    public @Nullable Boolean getSuppressAnimationFrame()
-    {
+    public @Nullable Boolean getSuppressAnimationFrame() {
         return rendering.getSuppressAnimationFrame();
     }
 
@@ -771,8 +696,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * When true, the grid will not use animation frames when drawing rows while scrolling.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressAnimationFrame(@Nullable Boolean suppressAnimationFrame)
-    {
+    public J setSuppressAnimationFrame(@Nullable Boolean suppressAnimationFrame) {
         rendering.setSuppressAnimationFrame(suppressAnimationFrame);
         return (J) this;
     }
@@ -780,8 +704,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to enable pagination.
      */
-    public @Nullable Boolean getPagination()
-    {
+    public @Nullable Boolean getPagination() {
         return pagination.getPagination();
     }
 
@@ -789,8 +712,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to enable pagination.
      */
     @SuppressWarnings("unchecked")
-    public J setPagination(@Nullable Boolean pagination)
-    {
+    public J setPagination(@Nullable Boolean pagination) {
         this.pagination.setPagination(pagination);
         return (J) this;
     }
@@ -799,8 +721,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the pagination page size.
      */
     @SuppressWarnings("unchecked")
-    public J setPaginationPageSize(@Nullable Integer paginationPageSize)
-    {
+    public J setPaginationPageSize(@Nullable Integer paginationPageSize) {
         this.pagination.setPaginationPageSize(paginationPageSize);
         return (J) this;
     }
@@ -808,8 +729,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the pagination page size selector.
      */
-    public @Nullable Object getPaginationPageSizeSelector()
-    {
+    public @Nullable Object getPaginationPageSizeSelector() {
         return pagination.getPaginationPageSizeSelector();
     }
 
@@ -817,8 +737,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the pagination page size selector.
      */
     @SuppressWarnings("unchecked")
-    public J setPaginationPageSizeSelector(@Nullable Object paginationPageSizeSelector)
-    {
+    public J setPaginationPageSizeSelector(@Nullable Object paginationPageSizeSelector) {
         this.pagination.setPaginationPageSizeSelector(paginationPageSizeSelector);
         return (J) this;
     }
@@ -826,8 +745,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to suppress the pagination panel.
      */
-    public @Nullable Boolean getSuppressPaginationPanel()
-    {
+    public @Nullable Boolean getSuppressPaginationPanel() {
         return pagination.getSuppressPaginationPanel();
     }
 
@@ -835,8 +753,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to suppress the pagination panel.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressPaginationPanel(@Nullable Boolean suppressPaginationPanel)
-    {
+    public J setSuppressPaginationPanel(@Nullable Boolean suppressPaginationPanel) {
         this.pagination.setSuppressPaginationPanel(suppressPaginationPanel);
         return (J) this;
     }
@@ -844,8 +761,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to suppress pagination get rows.
      */
-    public @Nullable Boolean getSuppressPaginationGetRows()
-    {
+    public @Nullable Boolean getSuppressPaginationGetRows() {
         return pagination.getSuppressPaginationGetRows();
     }
 
@@ -853,8 +769,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to suppress pagination get rows.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressPaginationGetRows(@Nullable Boolean suppressPaginationGetRows)
-    {
+    public J setSuppressPaginationGetRows(@Nullable Boolean suppressPaginationGetRows) {
         this.pagination.setSuppressPaginationGetRows(suppressPaginationGetRows);
         return (J) this;
     }
@@ -862,8 +777,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to suppress the column move animation.
      */
-    public @Nullable Boolean getSuppressColumnMoveAnimation()
-    {
+    public @Nullable Boolean getSuppressColumnMoveAnimation() {
         return columnManagement.getSuppressColumnMoveAnimation();
     }
 
@@ -871,8 +785,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to suppress the column move animation.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressColumnMoveAnimation(@Nullable Boolean suppressColumnMoveAnimation)
-    {
+    public J setSuppressColumnMoveAnimation(@Nullable Boolean suppressColumnMoveAnimation) {
         this.columnManagement.setSuppressColumnMoveAnimation(suppressColumnMoveAnimation);
         return (J) this;
     }
@@ -880,8 +793,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to suppress the column menu button when the mouse is over the header.
      */
-    public @Nullable Boolean getSuppressMenuHide()
-    {
+    public @Nullable Boolean getSuppressMenuHide() {
         return columnManagement.getSuppressMenuHide();
     }
 
@@ -889,8 +801,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to suppress the column menu button when the mouse is over the header.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressMenuHide(@Nullable Boolean suppressMenuHide)
-    {
+    public J setSuppressMenuHide(@Nullable Boolean suppressMenuHide) {
         this.columnManagement.setSuppressMenuHide(suppressMenuHide);
         return (J) this;
     }
@@ -898,8 +809,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to suppress move when column dragging.
      */
-    public @Nullable Boolean getSuppressMoveWhenColumnDragging()
-    {
+    public @Nullable Boolean getSuppressMoveWhenColumnDragging() {
         return columnManagement.getSuppressMoveWhenColumnDragging();
     }
 
@@ -907,8 +817,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to suppress move when column dragging.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressMoveWhenColumnDragging(@Nullable Boolean suppressMoveWhenColumnDragging)
-    {
+    public J setSuppressMoveWhenColumnDragging(@Nullable Boolean suppressMoveWhenColumnDragging) {
         this.columnManagement.setSuppressMoveWhenColumnDragging(suppressMoveWhenColumnDragging);
         return (J) this;
     }
@@ -916,8 +825,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to suppress drag column into group.
      */
-    public @Nullable Boolean getSuppressDragColumnIntoGroup()
-    {
+    public @Nullable Boolean getSuppressDragColumnIntoGroup() {
         return columnManagement.getSuppressDragColumnIntoGroup();
     }
 
@@ -925,8 +833,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to suppress drag column into group.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressDragColumnIntoGroup(@Nullable Boolean suppressDragColumnIntoGroup)
-    {
+    public J setSuppressDragColumnIntoGroup(@Nullable Boolean suppressDragColumnIntoGroup) {
         this.columnManagement.setSuppressDragColumnIntoGroup(suppressDragColumnIntoGroup);
         return (J) this;
     }
@@ -934,8 +841,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to suppress cut on key.
      */
-    public @Nullable Boolean getSuppressCutOnKey()
-    {
+    public @Nullable Boolean getSuppressCutOnKey() {
         return columnManagement.getSuppressCutOnKey();
     }
 
@@ -943,8 +849,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to suppress cut on key.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressCutOnKey(@Nullable Boolean suppressCutOnKey)
-    {
+    public J setSuppressCutOnKey(@Nullable Boolean suppressCutOnKey) {
         this.columnManagement.setSuppressCutOnKey(suppressCutOnKey);
         return (J) this;
     }
@@ -952,8 +857,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to suppress clipboard paste.
      */
-    public @Nullable Boolean getSuppressClipboardPaste()
-    {
+    public @Nullable Boolean getSuppressClipboardPaste() {
         return columnManagement.getSuppressClipboardPaste();
     }
 
@@ -961,8 +865,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to suppress clipboard paste.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressClipboardPaste(@Nullable Boolean suppressClipboardPaste)
-    {
+    public J setSuppressClipboardPaste(@Nullable Boolean suppressClipboardPaste) {
         this.columnManagement.setSuppressClipboardPaste(suppressClipboardPaste);
         return (J) this;
     }
@@ -970,8 +873,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to suppress last empty line persistence.
      */
-    public @Nullable Boolean getSuppressLastEmptyLinePeristance()
-    {
+    public @Nullable Boolean getSuppressLastEmptyLinePeristance() {
         return columnManagement.getSuppressLastEmptyLinePeristance();
     }
 
@@ -979,8 +881,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to suppress last empty line persistence.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressLastEmptyLinePeristance(@Nullable Boolean suppressLastEmptyLinePeristance)
-    {
+    public J setSuppressLastEmptyLinePeristance(@Nullable Boolean suppressLastEmptyLinePeristance) {
         this.columnManagement.setSuppressLastEmptyLinePeristance(suppressLastEmptyLinePeristance);
         return (J) this;
     }
@@ -988,8 +889,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to suppress focus after filter changed.
      */
-    public @Nullable Boolean getSuppressFocusAfterFilterChanged()
-    {
+    public @Nullable Boolean getSuppressFocusAfterFilterChanged() {
         return columnManagement.getSuppressFocusAfterFilterChanged();
     }
 
@@ -997,8 +897,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to suppress focus after filter changed.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressFocusAfterFilterChanged(@Nullable Boolean suppressFocusAfterFilterChanged)
-    {
+    public J setSuppressFocusAfterFilterChanged(@Nullable Boolean suppressFocusAfterFilterChanged) {
         this.columnManagement.setSuppressFocusAfterFilterChanged(suppressFocusAfterFilterChanged);
         return (J) this;
     }
@@ -1006,8 +905,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to suppress row click selection.
      */
-    public @Nullable Boolean getSuppressRowClickSelection()
-    {
+    public @Nullable Boolean getSuppressRowClickSelection() {
         return columnManagement.getSuppressRowClickSelection();
     }
 
@@ -1015,8 +913,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to suppress row click selection.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressRowClickSelection(@Nullable Boolean suppressRowClickSelection)
-    {
+    public J setSuppressRowClickSelection(@Nullable Boolean suppressRowClickSelection) {
         this.columnManagement.setSuppressRowClickSelection(suppressRowClickSelection);
         return (J) this;
     }
@@ -1024,8 +921,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to suppress cell click selection.
      */
-    public @Nullable Boolean getSuppressCellClickSelection()
-    {
+    public @Nullable Boolean getSuppressCellClickSelection() {
         return columnManagement.getSuppressCellClickSelection();
     }
 
@@ -1033,8 +929,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to suppress cell click selection.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressCellClickSelection(@Nullable Boolean suppressCellClickSelection)
-    {
+    public J setSuppressCellClickSelection(@Nullable Boolean suppressCellClickSelection) {
         this.columnManagement.setSuppressCellClickSelection(suppressCellClickSelection);
         return (J) this;
     }
@@ -1042,8 +937,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the header height.
      */
-    public @Nullable Integer getHeaderHeight()
-    {
+    public @Nullable Integer getHeaderHeight() {
         return headerSizing.getHeaderHeight();
     }
 
@@ -1051,8 +945,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the header height.
      */
     @SuppressWarnings("unchecked")
-    public J setHeaderHeight(@Nullable Integer headerHeight)
-    {
+    public J setHeaderHeight(@Nullable Integer headerHeight) {
         this.headerSizing.setHeaderHeight(headerHeight);
         return (J) this;
     }
@@ -1060,8 +953,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the group header height.
      */
-    public @Nullable Integer getGroupHeaderHeight()
-    {
+    public @Nullable Integer getGroupHeaderHeight() {
         return headerSizing.getGroupHeaderHeight();
     }
 
@@ -1069,8 +961,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the group header height.
      */
     @SuppressWarnings("unchecked")
-    public J setGroupHeaderHeight(@Nullable Integer groupHeaderHeight)
-    {
+    public J setGroupHeaderHeight(@Nullable Integer groupHeaderHeight) {
         this.headerSizing.setGroupHeaderHeight(groupHeaderHeight);
         return (J) this;
     }
@@ -1078,8 +969,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the floating filters height.
      */
-    public @Nullable Integer getFloatingFiltersHeight()
-    {
+    public @Nullable Integer getFloatingFiltersHeight() {
         return headerSizing.getFloatingFiltersHeight();
     }
 
@@ -1087,8 +977,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the floating filters height.
      */
     @SuppressWarnings("unchecked")
-    public J setFloatingFiltersHeight(@Nullable Integer floatingFiltersHeight)
-    {
+    public J setFloatingFiltersHeight(@Nullable Integer floatingFiltersHeight) {
         this.headerSizing.setFloatingFiltersHeight(floatingFiltersHeight);
         return (J) this;
     }
@@ -1096,8 +985,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the pivot header height.
      */
-    public @Nullable Integer getPivotHeaderHeight()
-    {
+    public @Nullable Integer getPivotHeaderHeight() {
         return headerSizing.getPivotHeaderHeight();
     }
 
@@ -1105,8 +993,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the pivot header height.
      */
     @SuppressWarnings("unchecked")
-    public J setPivotHeaderHeight(@Nullable Integer pivotHeaderHeight)
-    {
+    public J setPivotHeaderHeight(@Nullable Integer pivotHeaderHeight) {
         this.headerSizing.setPivotHeaderHeight(pivotHeaderHeight);
         return (J) this;
     }
@@ -1114,8 +1001,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the pivot group header height.
      */
-    public @Nullable Integer getPivotGroupHeaderHeight()
-    {
+    public @Nullable Integer getPivotGroupHeaderHeight() {
         return headerSizing.getPivotGroupHeaderHeight();
     }
 
@@ -1123,8 +1009,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the pivot group header height.
      */
     @SuppressWarnings("unchecked")
-    public J setPivotGroupHeaderHeight(@Nullable Integer pivotGroupHeaderHeight)
-    {
+    public J setPivotGroupHeaderHeight(@Nullable Integer pivotGroupHeaderHeight) {
         this.headerSizing.setPivotGroupHeaderHeight(pivotGroupHeaderHeight);
         return (J) this;
     }
@@ -1132,8 +1017,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to enable auto header height.
      */
-    public @Nullable Boolean getAutoHeaderHeight()
-    {
+    public @Nullable Boolean getAutoHeaderHeight() {
         return headerSizing.getAutoHeaderHeight();
     }
 
@@ -1141,8 +1025,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to enable auto header height.
      */
     @SuppressWarnings("unchecked")
-    public J setAutoHeaderHeight(@Nullable Boolean autoHeaderHeight)
-    {
+    public J setAutoHeaderHeight(@Nullable Boolean autoHeaderHeight) {
         this.headerSizing.setAutoHeaderHeight(autoHeaderHeight);
         return (J) this;
     }
@@ -1150,8 +1033,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to hide padded header rows.
      */
-    public @Nullable Boolean getHidePaddedHeaderRows()
-    {
+    public @Nullable Boolean getHidePaddedHeaderRows() {
         return headerSizing.getHidePaddedHeaderRows();
     }
 
@@ -1159,8 +1041,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to hide padded header rows.
      */
     @SuppressWarnings("unchecked")
-    public J setHidePaddedHeaderRows(@Nullable Boolean hidePaddedHeaderRows)
-    {
+    public J setHidePaddedHeaderRows(@Nullable Boolean hidePaddedHeaderRows) {
         this.headerSizing.setHidePaddedHeaderRows(hidePaddedHeaderRows);
         return (J) this;
     }
@@ -1168,8 +1049,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the single click edit behavior.
      */
-    public @Nullable Boolean getSingleClickEdit()
-    {
+    public @Nullable Boolean getSingleClickEdit() {
         return editing.getSingleClickEdit();
     }
 
@@ -1177,8 +1057,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the single click edit behavior.
      */
     @SuppressWarnings("unchecked")
-    public J setSingleClickEdit(@Nullable Boolean singleClickEdit)
-    {
+    public J setSingleClickEdit(@Nullable Boolean singleClickEdit) {
         this.editing.setSingleClickEdit(singleClickEdit);
         return (J) this;
     }
@@ -1186,8 +1065,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to suppress click edit.
      */
-    public @Nullable Boolean getSuppressClickEdit()
-    {
+    public @Nullable Boolean getSuppressClickEdit() {
         return editing.getSuppressClickEdit();
     }
 
@@ -1195,8 +1073,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to suppress click edit.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressClickEdit(@Nullable Boolean suppressClickEdit)
-    {
+    public J setSuppressClickEdit(@Nullable Boolean suppressClickEdit) {
         this.editing.setSuppressClickEdit(suppressClickEdit);
         return (J) this;
     }
@@ -1204,8 +1081,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to stop editing when cells lose focus.
      */
-    public @Nullable Boolean getStopEditingWhenCellsLoseFocus()
-    {
+    public @Nullable Boolean getStopEditingWhenCellsLoseFocus() {
         return editing.getStopEditingWhenCellsLoseFocus();
     }
 
@@ -1213,8 +1089,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to stop editing when cells lose focus.
      */
     @SuppressWarnings("unchecked")
-    public J setStopEditingWhenCellsLoseFocus(@Nullable Boolean stopEditingWhenCellsLoseFocus)
-    {
+    public J setStopEditingWhenCellsLoseFocus(@Nullable Boolean stopEditingWhenCellsLoseFocus) {
         this.editing.setStopEditingWhenCellsLoseFocus(stopEditingWhenCellsLoseFocus);
         return (J) this;
     }
@@ -1222,8 +1097,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to stop editing when grid loses focus.
      */
-    public @Nullable Boolean getStopEditingWhenGridLosesFocus()
-    {
+    public @Nullable Boolean getStopEditingWhenGridLosesFocus() {
         return editing.getStopEditingWhenGridLosesFocus();
     }
 
@@ -1231,8 +1105,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to stop editing when grid loses focus.
      */
     @SuppressWarnings("unchecked")
-    public J setStopEditingWhenGridLosesFocus(@Nullable Boolean stopEditingWhenGridLosesFocus)
-    {
+    public J setStopEditingWhenGridLosesFocus(@Nullable Boolean stopEditingWhenGridLosesFocus) {
         this.editing.setStopEditingWhenGridLosesFocus(stopEditingWhenGridLosesFocus);
         return (J) this;
     }
@@ -1240,8 +1113,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true if enter moves focus down.
      */
-    public @Nullable Boolean getEnterMovesDown()
-    {
+    public @Nullable Boolean getEnterMovesDown() {
         return editing.getEnterMovesDown();
     }
 
@@ -1249,8 +1121,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true if enter moves focus down.
      */
     @SuppressWarnings("unchecked")
-    public J setEnterMovesDown(@Nullable Boolean enterMovesDown)
-    {
+    public J setEnterMovesDown(@Nullable Boolean enterMovesDown) {
         this.editing.setEnterMovesDown(enterMovesDown);
         return (J) this;
     }
@@ -1258,8 +1129,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true if enter moves focus down after edit.
      */
-    public @Nullable Boolean getEnterMovesDownAfterEdit()
-    {
+    public @Nullable Boolean getEnterMovesDownAfterEdit() {
         return editing.getEnterMovesDownAfterEdit();
     }
 
@@ -1267,8 +1137,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true if enter moves focus down after edit.
      */
     @SuppressWarnings("unchecked")
-    public J setEnterMovesDownAfterEdit(@Nullable Boolean enterMovesDownAfterEdit)
-    {
+    public J setEnterMovesDownAfterEdit(@Nullable Boolean enterMovesDownAfterEdit) {
         this.editing.setEnterMovesDownAfterEdit(enterMovesDownAfterEdit);
         return (J) this;
     }
@@ -1276,8 +1145,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the suppress keyboard event callback.
      */
-    public @Nullable String getSuppressKeyboardEvent()
-    {
+    public @Nullable String getSuppressKeyboardEvent() {
         return editing.getSuppressKeyboardEvent();
     }
 
@@ -1285,8 +1153,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the suppress keyboard event callback.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressKeyboardEvent(@Nullable String suppressKeyboardEvent)
-    {
+    public J setSuppressKeyboardEvent(@Nullable String suppressKeyboardEvent) {
         this.editing.setSuppressKeyboardEvent(suppressKeyboardEvent);
         return (J) this;
     }
@@ -1294,8 +1161,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the quick filter text.
      */
-    public @Nullable String getQuickFilterText()
-    {
+    public @Nullable String getQuickFilterText() {
         return filtering.getQuickFilterText();
     }
 
@@ -1303,8 +1169,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the quick filter text.
      */
     @SuppressWarnings("unchecked")
-    public J setQuickFilterText(@Nullable String quickFilterText)
-    {
+    public J setQuickFilterText(@Nullable String quickFilterText) {
         this.filtering.setQuickFilterText(quickFilterText);
         return (J) this;
     }
@@ -1312,8 +1177,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to enable case insensitive sort.
      */
-    public @Nullable Boolean getCaseInsensitiveSort()
-    {
+    public @Nullable Boolean getCaseInsensitiveSort() {
         return filtering.getCaseInsensitiveSort();
     }
 
@@ -1321,8 +1185,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to enable case insensitive sort.
      */
     @SuppressWarnings("unchecked")
-    public J setCaseInsensitiveSort(@Nullable Boolean caseInsensitiveSort)
-    {
+    public J setCaseInsensitiveSort(@Nullable Boolean caseInsensitiveSort) {
         this.filtering.setCaseInsensitiveSort(caseInsensitiveSort);
         return (J) this;
     }
@@ -1330,8 +1193,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to enable floating filter.
      */
-    public @Nullable Boolean getFloatingFilter()
-    {
+    public @Nullable Boolean getFloatingFilter() {
         return filtering.getFloatingFilter();
     }
 
@@ -1339,8 +1201,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to enable floating filter.
      */
     @SuppressWarnings("unchecked")
-    public J setFloatingFilter(@Nullable Boolean floatingFilter)
-    {
+    public J setFloatingFilter(@Nullable Boolean floatingFilter) {
         this.filtering.setFloatingFilter(floatingFilter);
         return (J) this;
     }
@@ -1348,8 +1209,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to enable RTL.
      */
-    public @Nullable Boolean getEnableRtl()
-    {
+    public @Nullable Boolean getEnableRtl() {
         return filtering.getEnableRtl();
     }
 
@@ -1357,8 +1217,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to enable RTL.
      */
     @SuppressWarnings("unchecked")
-    public J setEnableRtl(@Nullable Boolean enableRtl)
-    {
+    public J setEnableRtl(@Nullable Boolean enableRtl) {
         this.filtering.setEnableRtl(enableRtl);
         return (J) this;
     }
@@ -1366,8 +1225,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the external filter changed callback.
      */
-    public @Nullable String getExternalFilterChanged()
-    {
+    public @Nullable String getExternalFilterChanged() {
         return filtering.getExternalFilterChanged();
     }
 
@@ -1375,8 +1233,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the external filter changed callback.
      */
     @SuppressWarnings("unchecked")
-    public J setExternalFilterChanged(@Nullable String externalFilterChanged)
-    {
+    public J setExternalFilterChanged(@Nullable String externalFilterChanged) {
         this.filtering.setExternalFilterChanged(externalFilterChanged);
         return (J) this;
     }
@@ -1384,8 +1241,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the is external filter present callback.
      */
-    public @Nullable String getIsExternalFilterPresent()
-    {
+    public @Nullable String getIsExternalFilterPresent() {
         return filtering.getIsExternalFilterPresent();
     }
 
@@ -1393,8 +1249,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the is external filter present callback.
      */
     @SuppressWarnings("unchecked")
-    public J setIsExternalFilterPresent(@Nullable String isExternalFilterPresent)
-    {
+    public J setIsExternalFilterPresent(@Nullable String isExternalFilterPresent) {
         this.filtering.setIsExternalFilterPresent(isExternalFilterPresent);
         return (J) this;
     }
@@ -1402,8 +1257,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the does external filter pass callback.
      */
-    public @Nullable String getDoesExternalFilterPass()
-    {
+    public @Nullable String getDoesExternalFilterPass() {
         return filtering.getDoesExternalFilterPass();
     }
 
@@ -1411,8 +1265,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the does external filter pass callback.
      */
     @SuppressWarnings("unchecked")
-    public J setDoesExternalFilterPass(@Nullable String doesExternalFilterPass)
-    {
+    public J setDoesExternalFilterPass(@Nullable String doesExternalFilterPass) {
         this.filtering.setDoesExternalFilterPass(doesExternalFilterPass);
         return (J) this;
     }
@@ -1420,8 +1273,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the on filter changed callback.
      */
-    public @Nullable String getOnFilterChanged()
-    {
+    public @Nullable String getOnFilterChanged() {
         return filtering.getOnFilterChanged();
     }
 
@@ -1429,8 +1281,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the on filter changed callback.
      */
     @SuppressWarnings("unchecked")
-    public J setOnFilterChanged(@Nullable String onFilterChanged)
-    {
+    public J setOnFilterChanged(@Nullable String onFilterChanged) {
         this.filtering.setOnFilterChanged(onFilterChanged);
         return (J) this;
     }
@@ -1438,8 +1289,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to suppress Excel export.
      */
-    public @Nullable Boolean getSuppressExcelExport()
-    {
+    public @Nullable Boolean getSuppressExcelExport() {
         return export.getSuppressExcelExport();
     }
 
@@ -1447,8 +1297,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to suppress Excel export.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressExcelExport(@Nullable Boolean suppressExcelExport)
-    {
+    public J setSuppressExcelExport(@Nullable Boolean suppressExcelExport) {
         this.export.setSuppressExcelExport(suppressExcelExport);
         return (J) this;
     }
@@ -1456,8 +1305,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to suppress CSV export.
      */
-    public @Nullable Boolean getSuppressCsvExport()
-    {
+    public @Nullable Boolean getSuppressCsvExport() {
         return export.getSuppressCsvExport();
     }
 
@@ -1465,8 +1313,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to suppress CSV export.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressCsvExport(@Nullable Boolean suppressCsvExport)
-    {
+    public J setSuppressCsvExport(@Nullable Boolean suppressCsvExport) {
         this.export.setSuppressCsvExport(suppressCsvExport);
         return (J) this;
     }
@@ -1474,8 +1321,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to suppress PDF export.
      */
-    public @Nullable Boolean getSuppressPdfExport()
-    {
+    public @Nullable Boolean getSuppressPdfExport() {
         return export.getSuppressPdfExport();
     }
 
@@ -1483,8 +1329,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to suppress PDF export.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressPdfExport(@Nullable Boolean suppressPdfExport)
-    {
+    public J setSuppressPdfExport(@Nullable Boolean suppressPdfExport) {
         this.export.setSuppressPdfExport(suppressPdfExport);
         return (J) this;
     }
@@ -1492,8 +1337,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the column separator for export.
      */
-    public @Nullable String getColumnSeparator()
-    {
+    public @Nullable String getColumnSeparator() {
         return export.getColumnSeparator();
     }
 
@@ -1501,8 +1345,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the column separator for export.
      */
     @SuppressWarnings("unchecked")
-    public J setColumnSeparator(@Nullable String columnSeparator)
-    {
+    public J setColumnSeparator(@Nullable String columnSeparator) {
         this.export.setColumnSeparator(columnSeparator);
         return (J) this;
     }
@@ -1510,8 +1353,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the row selection mode.
      */
-    public @Nullable RowSelectionMode getRowSelection()
-    {
+    public @Nullable RowSelectionMode getRowSelection() {
         return selectionExpanded.getRowSelection();
     }
 
@@ -1519,8 +1361,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the row selection mode.
      */
     @SuppressWarnings("unchecked")
-    public J setRowSelection(@Nullable RowSelectionMode rowSelection)
-    {
+    public J setRowSelection(@Nullable RowSelectionMode rowSelection) {
         this.selectionExpanded.setRowSelection(rowSelection);
         return (J) this;
     }
@@ -1528,8 +1369,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to enable row multi select with click.
      */
-    public @Nullable Boolean getRowMultiSelectWithClick()
-    {
+    public @Nullable Boolean getRowMultiSelectWithClick() {
         return selectionExpanded.getRowMultiSelectWithClick();
     }
 
@@ -1537,8 +1377,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to enable row multi select with click.
      */
     @SuppressWarnings("unchecked")
-    public J setRowMultiSelectWithClick(@Nullable Boolean rowMultiSelectWithClick)
-    {
+    public J setRowMultiSelectWithClick(@Nullable Boolean rowMultiSelectWithClick) {
         this.selectionExpanded.setRowMultiSelectWithClick(rowMultiSelectWithClick);
         return (J) this;
     }
@@ -1546,8 +1385,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to suppress row deselection.
      */
-    public @Nullable Boolean getSuppressRowDeselection()
-    {
+    public @Nullable Boolean getSuppressRowDeselection() {
         return selectionExpanded.getSuppressRowDeselection();
     }
 
@@ -1555,8 +1393,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to suppress row deselection.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressRowDeselection(@Nullable Boolean suppressRowDeselection)
-    {
+    public J setSuppressRowDeselection(@Nullable Boolean suppressRowDeselection) {
         this.selectionExpanded.setSuppressRowDeselection(suppressRowDeselection);
         return (J) this;
     }
@@ -1564,8 +1401,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to suppress cell selection.
      */
-    public @Nullable Boolean getSuppressCellSelection()
-    {
+    public @Nullable Boolean getSuppressCellSelection() {
         return selectionExpanded.getSuppressCellSelection();
     }
 
@@ -1573,8 +1409,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to suppress cell selection.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressCellSelection(@Nullable Boolean suppressCellSelection)
-    {
+    public J setSuppressCellSelection(@Nullable Boolean suppressCellSelection) {
         this.selectionExpanded.setSuppressCellSelection(suppressCellSelection);
         return (J) this;
     }
@@ -1582,8 +1417,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to suppress multi range selection.
      */
-    public @Nullable Boolean getSuppressMultiRangeSelection()
-    {
+    public @Nullable Boolean getSuppressMultiRangeSelection() {
         return selectionExpanded.getSuppressMultiRangeSelection();
     }
 
@@ -1591,8 +1425,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to suppress multi range selection.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressMultiRangeSelection(@Nullable Boolean suppressMultiRangeSelection)
-    {
+    public J setSuppressMultiRangeSelection(@Nullable Boolean suppressMultiRangeSelection) {
         this.selectionExpanded.setSuppressMultiRangeSelection(suppressMultiRangeSelection);
         return (J) this;
     }
@@ -1600,8 +1433,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to suppress multi sort.
      */
-    public @Nullable Boolean getSuppressMultiSort()
-    {
+    public @Nullable Boolean getSuppressMultiSort() {
         return selectionExpanded.getSuppressMultiSort();
     }
 
@@ -1609,8 +1441,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to suppress multi sort.
      */
     @SuppressWarnings("unchecked")
-    public J setSuppressMultiSort(@Nullable Boolean suppressMultiSort)
-    {
+    public J setSuppressMultiSort(@Nullable Boolean suppressMultiSort) {
         this.selectionExpanded.setSuppressMultiSort(suppressMultiSort);
         return (J) this;
     }
@@ -1618,8 +1449,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set to true to enable advanced filter.
      */
-    public @Nullable Boolean getEnableAdvancedFilter()
-    {
+    public @Nullable Boolean getEnableAdvancedFilter() {
         return advancedFilter.getEnableAdvancedFilter();
     }
 
@@ -1627,18 +1457,15 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set to true to enable advanced filter.
      */
     @SuppressWarnings("unchecked")
-    public J setEnableAdvancedFilter(@Nullable Boolean enableAdvancedFilter)
-    {
+    public J setEnableAdvancedFilter(@Nullable Boolean enableAdvancedFilter) {
         this.advancedFilter.setEnableAdvancedFilter(enableAdvancedFilter);
         return (J) this;
     }
 
-
     /**
      * Set the advanced filter parent element.
      */
-    public @Nullable String getAdvancedFilterParentElement()
-    {
+    public @Nullable String getAdvancedFilterParentElement() {
         return advancedFilter.getAdvancedFilterParentElement();
     }
 
@@ -1646,8 +1473,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the advanced filter parent element.
      */
     @SuppressWarnings("unchecked")
-    public J setAdvancedFilterParentElement(@Nullable String advancedFilterParentElement)
-    {
+    public J setAdvancedFilterParentElement(@Nullable String advancedFilterParentElement) {
         this.advancedFilter.setAdvancedFilterParentElement(advancedFilterParentElement);
         return (J) this;
     }
@@ -1655,8 +1481,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the advanced filter class name.
      */
-    public @Nullable String getAdvancedFilterClassName()
-    {
+    public @Nullable String getAdvancedFilterClassName() {
         return advancedFilter.getAdvancedFilterClassName();
     }
 
@@ -1664,8 +1489,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the advanced filter class name.
      */
     @SuppressWarnings("unchecked")
-    public J setAdvancedFilterClassName(@Nullable String advancedFilterClassName)
-    {
+    public J setAdvancedFilterClassName(@Nullable String advancedFilterClassName) {
         this.advancedFilter.setAdvancedFilterClassName(advancedFilterClassName);
         return (J) this;
     }
@@ -1673,8 +1497,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the on advanced filter changed callback.
      */
-    public @Nullable String getOnAdvancedFilterChanged()
-    {
+    public @Nullable String getOnAdvancedFilterChanged() {
         return advancedFilter.getOnAdvancedFilterChanged();
     }
 
@@ -1682,8 +1505,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the on advanced filter changed callback.
      */
     @SuppressWarnings("unchecked")
-    public J setOnAdvancedFilterChanged(@Nullable String onAdvancedFilterChanged)
-    {
+    public J setOnAdvancedFilterChanged(@Nullable String onAdvancedFilterChanged) {
         this.advancedFilter.setOnAdvancedFilterChanged(onAdvancedFilterChanged);
         return (J) this;
     }
@@ -1691,8 +1513,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the row group panel show behavior.
      */
-    public @Nullable String getRowGroupPanelShow()
-    {
+    public @Nullable String getRowGroupPanelShow() {
         return rowGrouping.getRowGroupPanelShow();
     }
 
@@ -1700,8 +1521,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the row group panel show behavior.
      */
     @SuppressWarnings("unchecked")
-    public J setRowGroupPanelShow(@Nullable String rowGroupPanelShow)
-    {
+    public J setRowGroupPanelShow(@Nullable String rowGroupPanelShow) {
         this.rowGrouping.setRowGroupPanelShow(rowGroupPanelShow);
         return (J) this;
     }
@@ -1709,8 +1529,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the pivot mode.
      */
-    public @Nullable Boolean getPivotMode()
-    {
+    public @Nullable Boolean getPivotMode() {
         return rowPivoting.getPivotMode();
     }
 
@@ -1718,8 +1537,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the pivot mode.
      */
     @SuppressWarnings("unchecked")
-    public J setPivotMode(@Nullable Boolean pivotMode)
-    {
+    public J setPivotMode(@Nullable Boolean pivotMode) {
         this.rowPivoting.setPivotMode(pivotMode);
         return (J) this;
     }
@@ -1727,8 +1545,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the pivot panel show behavior.
      */
-    public @Nullable String getPivotPanelShow()
-    {
+    public @Nullable String getPivotPanelShow() {
         return rowPivoting.getPivotPanelShow();
     }
 
@@ -1736,8 +1553,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the pivot panel show behavior.
      */
     @SuppressWarnings("unchecked")
-    public J setPivotPanelShow(@Nullable String pivotPanelShow)
-    {
+    public J setPivotPanelShow(@Nullable String pivotPanelShow) {
         this.rowPivoting.setPivotPanelShow(pivotPanelShow);
         return (J) this;
     }
@@ -1745,8 +1561,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the server side datasource.
      */
-    public @Nullable String getServerSideDatasource()
-    {
+    public @Nullable String getServerSideDatasource() {
         return serverSideRowModel.getServerSideDatasource();
     }
 
@@ -1754,8 +1569,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the server side datasource.
      */
     @SuppressWarnings("unchecked")
-    public J setServerSideDatasource(@Nullable String serverSideDatasource)
-    {
+    public J setServerSideDatasource(@Nullable String serverSideDatasource) {
         this.serverSideRowModel.setServerSideDatasource(serverSideDatasource);
         return (J) this;
     }
@@ -1763,8 +1577,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the cache block size.
      */
-    public @Nullable Integer getCacheBlockSize()
-    {
+    public @Nullable Integer getCacheBlockSize() {
         return serverSideRowModel.getCacheBlockSize();
     }
 
@@ -1772,8 +1585,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the cache block size.
      */
     @SuppressWarnings("unchecked")
-    public J setCacheBlockSize(@Nullable Integer cacheBlockSize)
-    {
+    public J setCacheBlockSize(@Nullable Integer cacheBlockSize) {
         this.serverSideRowModel.setCacheBlockSize(cacheBlockSize);
         return (J) this;
     }
@@ -1781,8 +1593,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the max blocks in cache.
      */
-    public @Nullable Integer getMaxBlocksInCache()
-    {
+    public @Nullable Integer getMaxBlocksInCache() {
         return serverSideRowModel.getMaxBlocksInCache();
     }
 
@@ -1790,8 +1601,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the max blocks in cache.
      */
     @SuppressWarnings("unchecked")
-    public J setMaxBlocksInCache(@Nullable Integer maxBlocksInCache)
-    {
+    public J setMaxBlocksInCache(@Nullable Integer maxBlocksInCache) {
         this.serverSideRowModel.setMaxBlocksInCache(maxBlocksInCache);
         return (J) this;
     }
@@ -1799,8 +1609,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the group display type.
      */
-    public @Nullable String getGroupDisplayType()
-    {
+    public @Nullable String getGroupDisplayType() {
         return rowGrouping.getGroupDisplayType();
     }
 
@@ -1808,8 +1617,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the group display type.
      */
     @SuppressWarnings("unchecked")
-    public J setGroupDisplayType(@Nullable String groupDisplayType)
-    {
+    public J setGroupDisplayType(@Nullable String groupDisplayType) {
         this.rowGrouping.setGroupDisplayType(groupDisplayType);
         return (J) this;
     }
@@ -1817,8 +1625,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Set the group row renderer.
      */
-    public @Nullable String getGroupRowRenderer()
-    {
+    public @Nullable String getGroupRowRenderer() {
         return rowGrouping.getGroupRowRenderer();
     }
 
@@ -1826,8 +1633,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Set the group row renderer.
      */
     @SuppressWarnings("unchecked")
-    public J setGroupRowRenderer(@Nullable String groupRowRenderer)
-    {
+    public J setGroupRowRenderer(@Nullable String groupRowRenderer) {
         this.rowGrouping.setGroupRowRenderer(groupRowRenderer);
         return (J) this;
     }
@@ -1849,7 +1655,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Default Column Definition applied to all columns unless overridden per-column.
      */
     @JsonProperty("defaultColDef")
-				@JsonIgnore
+    @JsonIgnore
     private com.jwebmp.plugins.aggrid.options.AgGridColumnDef<?> defaultColDef;
 
     /**
@@ -1870,44 +1676,37 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
 
     // Getters for component template binding
 
-    public java.util.List<com.jwebmp.plugins.aggrid.options.AgGridColumnDef<?>> getColumnDefs()
-    {
-						if (columnDefs == null)
-						{
-								this.columnDefs = new ArrayList<>();
-						}
-						return columnDefs;
+    public java.util.List<com.jwebmp.plugins.aggrid.options.AgGridColumnDef<?>> getColumnDefs() {
+        if (columnDefs == null) {
+            this.columnDefs = new ArrayList<>();
+        }
+        return columnDefs;
     }
 
-    public Object getRowData()
-    {
+    public Object getRowData() {
         return rowData;
     }
 
-    public String getRowDataRaw()
-    {
+    public String getRowDataRaw() {
         return rowDataRaw;
     }
 
     // Setters for component template binding
 
     @SuppressWarnings("unchecked")
-    public J setColumnDefs(java.util.List<com.jwebmp.plugins.aggrid.options.AgGridColumnDef<?>> columnDefs)
-    {
+    public J setColumnDefs(java.util.List<com.jwebmp.plugins.aggrid.options.AgGridColumnDef<?>> columnDefs) {
         this.columnDefs = columnDefs;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setRowData(Object rowData)
-    {
+    public J setRowData(Object rowData) {
         this.rowData = rowData;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setRowDataRaw(String rowDataRaw)
-    {
+    public J setRowDataRaw(String rowDataRaw) {
         this.rowDataRaw = rowDataRaw;
         return (J) this;
     }
@@ -1918,8 +1717,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Convenience method for setting default column definition
      */
     @SuppressWarnings("unchecked")
-    public J setDefaultColDef(com.jwebmp.plugins.aggrid.options.AgGridColumnDef<?> defaultColDef)
-    {
+    public J setDefaultColDef(com.jwebmp.plugins.aggrid.options.AgGridColumnDef<?> defaultColDef) {
         this.defaultColDef = defaultColDef;
         return (J) this;
     }
@@ -1927,22 +1725,17 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Convenience method for getting default column definition
      */
-    public com.jwebmp.plugins.aggrid.options.AgGridColumnDef<?> getDefaultColDef()
-    {
-        if (defaultColDef == null)
-        {
+    public com.jwebmp.plugins.aggrid.options.AgGridColumnDef<?> getDefaultColDef() {
+        if (defaultColDef == null) {
             return null;
         }
-        try
-        {
+        try {
             // Defensive copy: return a new instance so callers cannot mutate internal state
             tools.jackson.databind.ObjectMapper mapper = new tools.jackson.databind.ObjectMapper();
             byte[] json = mapper.writeValueAsBytes(defaultColDef);
             Object copy = mapper.readValue(json, (Class<?>) defaultColDef.getClass());
             return (com.jwebmp.plugins.aggrid.options.AgGridColumnDef<?>) copy;
-        }
-        catch (Exception e)
-        {
+        } catch (Exception e) {
             // Fallback: return a fresh instance to avoid leaking internals
             return new com.jwebmp.plugins.aggrid.options.AgGridColumnDef<>();
         }
@@ -1951,16 +1744,14 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Convenience method for getting pagination page size
      */
-    public Integer getPaginationPageSize()
-    {
+    public Integer getPaginationPageSize() {
         return pagination != null ? pagination.getPaginationPageSize() : null;
     }
 
     /**
      * Convenience method for getting row height
      */
-    public Integer getRowHeight()
-    {
+    public Integer getRowHeight() {
         return headerSizing != null ? headerSizing.getRowHeight() : null;
     }
 
@@ -1970,10 +1761,8 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * [rowHeight] to it so the runtime grid receives the correct value.
      */
     @SuppressWarnings("unchecked")
-    public J setRowHeight(Integer rowHeight)
-    {
-        if (this.headerSizing == null)
-        {
+    public J setRowHeight(Integer rowHeight) {
+        if (this.headerSizing == null) {
             this.headerSizing = new HeaderSizingOptions<>();
         }
         this.headerSizing.setRowHeight(rowHeight);
@@ -1983,8 +1772,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Gets the auto-size strategy for columns
      */
-    public @Nullable AutoSizeStrategy getAutoSizeStrategy()
-    {
+    public @Nullable AutoSizeStrategy getAutoSizeStrategy() {
         return headerSizing.getAutoSizeStrategy();
     }
 
@@ -1992,8 +1780,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Sets the auto-size strategy for columns
      */
     @SuppressWarnings("unchecked")
-    public J setAutoSizeStrategy(@Nullable AutoSizeStrategy autoSizeStrategy)
-    {
+    public J setAutoSizeStrategy(@Nullable AutoSizeStrategy autoSizeStrategy) {
         headerSizing.setAutoSizeStrategy(autoSizeStrategy);
         return (J) this;
     }
@@ -2001,8 +1788,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Gets the default column resize behavior
      */
-    public @Nullable String getColResizeDefault()
-    {
+    public @Nullable String getColResizeDefault() {
         return headerSizing.getColResizeDefault();
     }
 
@@ -2010,8 +1796,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Sets the default column resize behavior
      */
     @SuppressWarnings("unchecked")
-    public J setColResizeDefault(@Nullable String colResizeDefault)
-    {
+    public J setColResizeDefault(@Nullable String colResizeDefault) {
         headerSizing.setColResizeDefault(colResizeDefault);
         return (J) this;
     }
@@ -2019,8 +1804,7 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
     /**
      * Gets whether to skip the header when auto-sizing columns
      */
-    public @Nullable Boolean getSkipHeaderOnAutoSize()
-    {
+    public @Nullable Boolean getSkipHeaderOnAutoSize() {
         return headerSizing.getSkipHeaderOnAutoSize();
     }
 
@@ -2028,12 +1812,11 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      * Sets whether to skip the header when auto-sizing columns
      */
     @SuppressWarnings("unchecked")
-    public J setSkipHeaderOnAutoSize(@Nullable Boolean skipHeaderOnAutoSize)
-    {
+    public J setSkipHeaderOnAutoSize(@Nullable Boolean skipHeaderOnAutoSize) {
         headerSizing.setSkipHeaderOnAutoSize(skipHeaderOnAutoSize);
         return (J) this;
     }
-				
+
     /**
      * Enable classic checkbox selection using the Auto Group Column with new modular options.
      * - Sets rowSelection to MULTIPLE
@@ -2044,13 +1827,13 @@ public class AgGridOptions<J extends AgGridOptions<J>> extends JavaScriptPart<J>
      *   options.enableGroupCheckboxSelection(true, true, true, true);
      */
     @SuppressWarnings("unchecked")
-    public J enableGroupCheckboxSelection(boolean headerCheckbox, boolean rowCheckbox, boolean selectChildren, boolean selectFiltered)
-    {
+    public J enableGroupCheckboxSelection(
+            boolean headerCheckbox, boolean rowCheckbox, boolean selectChildren, boolean selectFiltered) {
         // Configure auto group column definition
-        RowGroupingOptions<?> rg = this.rowGrouping != null ? this.rowGrouping : (this.rowGrouping = new RowGroupingOptions<>());
+        RowGroupingOptions<?> rg =
+                this.rowGrouping != null ? this.rowGrouping : (this.rowGrouping = new RowGroupingOptions<>());
         AgGridColumnDef<?> auto = rg.getAutoGroupColumnDef();
-        if (auto == null)
-        {
+        if (auto == null) {
             auto = new AgGridColumnDef<>();
             rg.setAutoGroupColumnDef(auto);
         }

@@ -9,7 +9,6 @@ import com.jwebmp.core.base.interfaces.IComponentHierarchyBase;
  *
  * @param <J> CRTP self type
  */
-public interface ICellRenderer<J extends ICellRenderer<J> & IComponentHierarchyBase<?, J>> extends INgComponent<J>
-{
+public interface ICellRenderer<J extends ICellRenderer<J> & IComponentHierarchyBase<?, J>> extends INgComponent<J> {
     // Marker interface to allow AgGrid APIs to accept any supported cell renderer
 }

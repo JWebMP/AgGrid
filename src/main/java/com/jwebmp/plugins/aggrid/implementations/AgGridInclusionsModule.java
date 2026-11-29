@@ -9,12 +9,9 @@ import java.util.Set;
 /**
  * Module inclusions for AG Grid
  */
-public class AgGridInclusionsModule
-        implements IGuiceScanModuleInclusions<AgGridInclusionsModule>
-{
+public class AgGridInclusionsModule implements IGuiceScanModuleInclusions<AgGridInclusionsModule> {
     @Override
-    public @NotNull Set<String> includeModules()
-    {
+    public @NotNull Set<String> includeModules() {
         Set<String> strings = new HashSet<>();
         strings.add("com.jwebmp.plugins.aggrid");
         return strings;

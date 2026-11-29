@@ -8,8 +8,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * @author Junie
  * @since 2025-08-09
  */
-public enum RowSelectionMode
-{
+public enum RowSelectionMode {
     /**
      * Single row selection mode
      */
@@ -22,8 +21,7 @@ public enum RowSelectionMode
 
     private final String value;
 
-    RowSelectionMode(String value)
-    {
+    RowSelectionMode(String value) {
         this.value = value;
     }
 
@@ -33,8 +31,7 @@ public enum RowSelectionMode
      * @return The string value
      */
     @JsonValue
-    public String getValue()
-    {
+    public String getValue() {
         return value;
     }
 
@@ -44,12 +41,9 @@ public enum RowSelectionMode
      * @param value The string value
      * @return The enum value, or null if not found
      */
-    public static RowSelectionMode fromString(String value)
-    {
-        for (RowSelectionMode mode : RowSelectionMode.values())
-        {
-            if (mode.value.equalsIgnoreCase(value))
-            {
+    public static RowSelectionMode fromString(String value) {
+        for (RowSelectionMode mode : RowSelectionMode.values()) {
+            if (mode.value.equalsIgnoreCase(value)) {
                 return mode;
             }
         }
@@ -57,8 +51,7 @@ public enum RowSelectionMode
     }
 
     @Override
-    public String toString()
-    {
+    public String toString() {
         return value;
     }
 }

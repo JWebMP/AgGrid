@@ -15,27 +15,25 @@ import com.jwebmp.core.plugins.ComponentInformation;
  * Base custom header component for AG Grid headers. Implements IHeaderAngularComp contract.
  * Use this to fully replace the header content when needed.
  */
-@ComponentInformation(name = "Default Header Component",
-        description = "A default custom header component for AG Grid that can be extended to fully control header rendering.",
+@ComponentInformation(
+        name = "Default Header Component",
+        description =
+                "A default custom header component for AG Grid that can be extended to fully control header rendering.",
         url = "https://www.ag-grid.com/angular-data-grid/column-headers/",
         wikiUrl = "https://github.com/JWebMP/JWebMP-AgGrid/wiki")
 
 // Angular references
 @NgImportReference(value = "IHeaderAngularComp", reference = "ag-grid-angular")
 @NgImportReference(value = "IHeaderParams", reference = "ag-grid-community")
-
 @NgField("displayName: string = '';")
 @NgField("params?: IHeaderParams")
-
 @NgInterface("IHeaderAngularComp")
-
 @NgMethod("""
         agInit(params: IHeaderParams): void {
             this.displayName = params.displayName;
             this.params = params;
         }
         """)
-
 @NgMethod("""
         refresh(params: IHeaderParams): boolean {
             this.displayName = params.displayName;
@@ -43,33 +41,26 @@ import com.jwebmp.core.plugins.ComponentInformation;
             return true;
         }
         """)
-public class DefaultHeaderComponent<J extends DefaultHeaderComponent<J>> extends DivSimple<J> implements INgComponent<J>
-{
-    public DefaultHeaderComponent()
-    {
+public class DefaultHeaderComponent<J extends DefaultHeaderComponent<J>> extends DivSimple<J>
+        implements INgComponent<J> {
+    public DefaultHeaderComponent() {
         setTag("div");
     }
 
     @Override
-    protected void init()
-    {
-        if (!isInitialized())
-        {
-            
-        }
+    protected void init() {
+        if (!isInitialized()) {}
         super.init();
     }
 
     @Override
-    public Boolean standaloneOverride()
-    {
+    public Boolean standaloneOverride() {
         return true;
     }
 
     @JsonRawValue
     @JsonValue
-    public String jsonRenderValue()
-    {
+    public String jsonRenderValue() {
         return AnnotationUtils.getTsFilename(getClass());
     }
 }

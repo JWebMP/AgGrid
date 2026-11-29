@@ -19,7 +19,8 @@ import com.jwebmp.core.plugins.ComponentInformation;
  * @version 1.0.0
  * @since 2025
  */
-@ComponentInformation(name = "Value Cell Renderer",
+@ComponentInformation(
+        name = "Value Cell Renderer",
         description = "A value cell renderer for AG Grid that can be extended by other cell renderers",
         url = "https://www.ag-grid.com/angular-data-grid/component-cell-renderer/",
         wikiUrl = "https://github.com/JWebMP/JWebMP-AgGrid/wiki")
@@ -31,7 +32,6 @@ import com.jwebmp.core.plugins.ComponentInformation;
 // Field for the cell value
 @NgField("value: any = '';")
 @NgField("params :any;")
-
 @NgInterface("ICellRendererAngularComp")
 
 // Method to initialize the cell renderer
@@ -50,38 +50,31 @@ import com.jwebmp.core.plugins.ComponentInformation;
                 return false;
             }
         """)
-
-public class ValueCellRenderer<J extends ValueCellRenderer<J>> extends DivSimple<J> implements ICellRenderer<J>
-{
+public class ValueCellRenderer<J extends ValueCellRenderer<J>> extends DivSimple<J> implements ICellRenderer<J> {
     /**
      * Constructor for the default cell renderer
      */
-    public ValueCellRenderer()
-    {
+    public ValueCellRenderer() {
         setTag("span");
     }
 
     @Override
-    public void init()
-    {
-        if (!isInitialized())
-        {
+    public void init() {
+        if (!isInitialized()) {
             // Default initialization - can be overridden by subclasses
-            //add("{{ value }}");
+            // add("{{ value }}");
         }
         super.init();
     }
 
     @Override
-    public Boolean standaloneOverride()
-    {
+    public Boolean standaloneOverride() {
         return true; // This component will be generated as a standalone component
     }
 
     @JsonRawValue
     @JsonValue
-    public String jsonRenderValue()
-    {
+    public String jsonRenderValue() {
         return AnnotationUtils.getTsFilename(getClass());
     }
 }

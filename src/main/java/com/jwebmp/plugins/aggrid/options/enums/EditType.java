@@ -9,8 +9,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * @author DevSuite
  * @since 2025
  */
-public enum EditType
-{
+public enum EditType {
     /**
      * Cell editing triggered by API call.
      */
@@ -23,23 +22,18 @@ public enum EditType
 
     private final String value;
 
-    EditType(String value)
-    {
+    EditType(String value) {
         this.value = value;
     }
 
     @JsonValue
-    public String getValue()
-    {
+    public String getValue() {
         return value;
     }
 
-    public static EditType fromString(String value)
-    {
-        for (EditType type : EditType.values())
-        {
-            if (type.value.equalsIgnoreCase(value))
-            {
+    public static EditType fromString(String value) {
+        for (EditType type : EditType.values()) {
+            if (type.value.equalsIgnoreCase(value)) {
                 return type;
             }
         }
@@ -47,8 +41,7 @@ public enum EditType
     }
 
     @Override
-    public String toString()
-    {
+    public String toString() {
         return value;
     }
 }

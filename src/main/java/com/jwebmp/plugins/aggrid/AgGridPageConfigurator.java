@@ -17,7 +17,8 @@ import jakarta.validation.constraints.NotNull;
  * @author GedMarc
  * @since 2026
  */
-@PluginInformation(pluginName = "AG Grid",
+@PluginInformation(
+        pluginName = "AG Grid",
         pluginDescription = "AG Grid is a feature-rich data grid supporting multiple frameworks",
         pluginUniqueName = "ag-grid",
         pluginVersion = "34.2.0",
@@ -34,24 +35,20 @@ import jakarta.validation.constraints.NotNull;
         pluginArtifactId = "ag-grid",
         pluginModuleName = "com.jwebmp.plugins.aggrid",
         pluginLastUpdatedDate = "2023-01-01",
-        pluginStatus = PluginStatus.Released
-)
-
+        pluginStatus = PluginStatus.Released)
 @TsDependency(value = "ag-grid-community", version = "^35.0.0")
 @TsDependency(value = "ag-grid-angular", version = "^35.0.0")
 
-
 /*@NgScript(name = "AG Grid", value = "node_modules/ag-grid-community/dist/ag-grid-community.min.js")*/
-//@NgStyleSheet(name = "AG Grid", value = "node_modules/ag-grid-community/styles/ag-grid.css")
-//@NgStyleSheet(name = "AG Grid Theme", value = "node_modules/ag-grid-community/dist/styles/ag-theme-alpine.css")
+// @NgStyleSheet(name = "AG Grid", value = "node_modules/ag-grid-community/styles/ag-grid.css")
+// @NgStyleSheet(name = "AG Grid Theme", value = "node_modules/ag-grid-community/dist/styles/ag-theme-alpine.css")
 
 @NgBootImportReference(value = "AllCommunityModule", reference = "ag-grid-community")
 @NgBootImportReference(value = "ModuleRegistry", reference = "ag-grid-community")
 @NgBootConstructorBody("ModuleRegistry.registerModules([AllCommunityModule]);")
-
 public class AgGridPageConfigurator
-        implements IPageConfigurator<AgGridPageConfigurator>, com.jwebmp.core.base.angular.client.services.TypescriptIndexPageConfigurator<AgGridPageConfigurator>
-{
+        implements IPageConfigurator<AgGridPageConfigurator>,
+                com.jwebmp.core.base.angular.client.services.TypescriptIndexPageConfigurator<AgGridPageConfigurator> {
     /**
      * If this configurator is enabled
      */
@@ -60,9 +57,8 @@ public class AgGridPageConfigurator
     /**
      * Constructs a new AgGridPageConfigurator
      */
-    public AgGridPageConfigurator()
-    {
-        //Nothing needed
+    public AgGridPageConfigurator() {
+        // Nothing needed
     }
 
     /**
@@ -72,8 +68,7 @@ public class AgGridPageConfigurator
      *
      * @return the enabled (type boolean) of this AgGridPageConfigurator object.
      */
-    public static boolean isEnabled()
-    {
+    public static boolean isEnabled() {
         return AgGridPageConfigurator.enabled;
     }
 
@@ -84,23 +79,20 @@ public class AgGridPageConfigurator
      *
      * @param mustEnable the enabled of this AgGridPageConfigurator object.
      */
-    public static void setEnabled(boolean mustEnable)
-    {
+    public static void setEnabled(boolean mustEnable) {
         AgGridPageConfigurator.enabled = mustEnable;
     }
 
     @NotNull
     @Override
-    public IPage<?> configure(IPage<?> page)
-    {
+    public IPage<?> configure(IPage<?> page) {
         // Angular will handle the resource loading
 
         return page;
     }
 
     @Override
-    public boolean enabled()
-    {
+    public boolean enabled() {
         return AgGridPageConfigurator.enabled;
     }
 }

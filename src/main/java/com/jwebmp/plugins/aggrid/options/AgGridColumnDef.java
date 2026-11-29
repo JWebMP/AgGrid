@@ -25,10 +25,12 @@ import java.util.List;
  * @author YourName
  * @since 2023
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPart<J>
-{
+public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPart<J> {
     /**
      * The field name
      */
@@ -99,8 +101,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The unique ID
      */
-    public String getColId()
-    {
+    public String getColId() {
         return colId;
     }
 
@@ -110,8 +111,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param colId The unique ID
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setColId(String colId)
-    {
+    public @org.jspecify.annotations.NonNull J setColId(String colId) {
         this.colId = colId;
         return (J) this;
     }
@@ -122,8 +122,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The type
      */
-    public Object getType()
-    {
+    public Object getType() {
         return type;
     }
 
@@ -134,8 +133,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param type The type
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setType(Object type)
-    {
+    public @org.jspecify.annotations.NonNull J setType(Object type) {
         this.type = type;
         return (J) this;
     }
@@ -146,8 +144,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param type The type string
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setType(String type)
-    {
+    public @org.jspecify.annotations.NonNull J setType(String type) {
         this.type = type;
         return (J) this;
     }
@@ -158,8 +155,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param types The list of type strings
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setType(List<String> types)
-    {
+    public @org.jspecify.annotations.NonNull J setType(List<String> types) {
         this.type = types;
         return (J) this;
     }
@@ -170,8 +166,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The editable value or function
      */
-    public Object getEditable()
-    {
+    public Object getEditable() {
         return editable;
     }
 
@@ -182,8 +177,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param editable The editable value or function
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setEditable(Object editable)
-    {
+    public @org.jspecify.annotations.NonNull J setEditable(Object editable) {
         this.editable = editable;
         return (J) this;
     }
@@ -194,8 +188,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param editable Whether the column is editable
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setEditable(Boolean editable)
-    {
+    public @org.jspecify.annotations.NonNull J setEditable(Boolean editable) {
         this.editable = editable;
         return (J) this;
     }
@@ -206,8 +199,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param editableRaw The raw JavaScript function string
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setEditableRaw(String editableRaw)
-    {
+    public @org.jspecify.annotations.NonNull J setEditableRaw(String editableRaw) {
         this.editable = new RawJsFunction(editableRaw);
         return (J) this;
     }
@@ -218,8 +210,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The cell style
      */
-    public Object getCellStyle()
-    {
+    public Object getCellStyle() {
         return cellStyle;
     }
 
@@ -230,8 +221,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param cellStyle The cell style
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setCellStyle(Object cellStyle)
-    {
+    public @org.jspecify.annotations.NonNull J setCellStyle(Object cellStyle) {
         this.cellStyle = cellStyle;
         return (J) this;
     }
@@ -242,8 +232,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param cellStyle The cell style map
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setCellStyle(java.util.Map<String, String> cellStyle)
-    {
+    public @org.jspecify.annotations.NonNull J setCellStyle(java.util.Map<String, String> cellStyle) {
         this.cellStyle = cellStyle;
         return (J) this;
     }
@@ -254,8 +243,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param cellStyleRaw The raw JavaScript function string
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setCellStyleRaw(String cellStyleRaw)
-    {
+    public @org.jspecify.annotations.NonNull J setCellStyleRaw(String cellStyleRaw) {
         this.cellStyle = new RawJsFunction(cellStyleRaw);
         return (J) this;
     }
@@ -266,8 +254,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The value parser function
      */
-    public String getValueParser()
-    {
+    public String getValueParser() {
         return valueParser;
     }
 
@@ -277,8 +264,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param valueParserRaw The raw JavaScript function string
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setValueParserRaw(String valueParserRaw)
-    {
+    public @org.jspecify.annotations.NonNull J setValueParserRaw(String valueParserRaw) {
         this.valueParser = valueParserRaw;
         return (J) this;
     }
@@ -289,8 +275,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The value setter function
      */
-    public String getValueSetter()
-    {
+    public String getValueSetter() {
         return valueSetter;
     }
 
@@ -300,8 +285,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param valueSetterRaw The raw JavaScript function string
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setValueSetterRaw(String valueSetterRaw)
-    {
+    public @org.jspecify.annotations.NonNull J setValueSetterRaw(String valueSetterRaw) {
         this.valueSetter = valueSetterRaw;
         return (J) this;
     }
@@ -312,8 +296,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The row span
      */
-    public Object getRowSpan()
-    {
+    public Object getRowSpan() {
         return rowSpan;
     }
 
@@ -324,8 +307,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param rowSpan The row span
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setRowSpan(Object rowSpan)
-    {
+    public @org.jspecify.annotations.NonNull J setRowSpan(Object rowSpan) {
         this.rowSpan = rowSpan;
         return (J) this;
     }
@@ -336,8 +318,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param rowSpan The row span number
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setRowSpan(Integer rowSpan)
-    {
+    public @org.jspecify.annotations.NonNull J setRowSpan(Integer rowSpan) {
         this.rowSpan = rowSpan;
         return (J) this;
     }
@@ -348,8 +329,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param rowSpanRaw The raw JavaScript function string
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setRowSpanRaw(String rowSpanRaw)
-    {
+    public @org.jspecify.annotations.NonNull J setRowSpanRaw(String rowSpanRaw) {
         this.rowSpan = new RawJsFunction(rowSpanRaw);
         return (J) this;
     }
@@ -360,8 +340,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The aggregation function
      */
-    public Object getAggFunc()
-    {
+    public Object getAggFunc() {
         return aggFunc;
     }
 
@@ -378,14 +357,12 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param aggFunc The aggregation function
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setAggFunc(Object aggFunc)
-    {
+    public @org.jspecify.annotations.NonNull J setAggFunc(Object aggFunc) {
         this.aggFunc = aggFunc;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setAggFunc(String aggFunc)
-    {
+    public @org.jspecify.annotations.NonNull J setAggFunc(String aggFunc) {
         this.aggFunc = aggFunc;
         return (J) this;
     }
@@ -396,8 +373,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param aggFuncRaw The raw JavaScript function string
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setAggFuncRaw(String aggFuncRaw)
-    {
+    public @org.jspecify.annotations.NonNull J setAggFuncRaw(String aggFuncRaw) {
         this.aggFunc = new RawJsFunction(aggFuncRaw);
         return (J) this;
     }
@@ -409,8 +385,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     @Getter
     protected Boolean pivot;
 
-    public J setPivot(Boolean pivot)
-    {
+    public J setPivot(Boolean pivot) {
         this.pivot = pivot;
         return (J) this;
     }
@@ -422,8 +397,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     @Getter
     protected Integer pivotIndex;
 
-    public J setPivotIndex(Integer pivotIndex)
-    {
+    public J setPivotIndex(Integer pivotIndex) {
         this.pivotIndex = pivotIndex;
         return (J) this;
     }
@@ -435,8 +409,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     @Getter
     protected Boolean enablePivot;
 
-    public J setEnablePivot(Boolean enablePivot)
-    {
+    public J setEnablePivot(Boolean enablePivot) {
         this.enablePivot = enablePivot;
         return (J) this;
     }
@@ -448,8 +421,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     @Getter
     protected Object rowDrag;
 
-    public J setRowDrag(Object rowDrag)
-    {
+    public J setRowDrag(Object rowDrag) {
         this.rowDrag = rowDrag;
         return (J) this;
     }
@@ -461,8 +433,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     @Getter
     protected Object dndSource;
 
-    public J setDndSource(Object dndSource)
-    {
+    public J setDndSource(Object dndSource) {
         this.dndSource = dndSource;
         return (J) this;
     }
@@ -474,8 +445,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     @Getter
     protected Object toolPanelClass;
 
-    public J setToolPanelClass(Object toolPanelClass)
-    {
+    public J setToolPanelClass(Object toolPanelClass) {
         this.toolPanelClass = toolPanelClass;
         return (J) this;
     }
@@ -496,8 +466,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     @Getter
     private String sort;
 
-    public @org.jspecify.annotations.NonNull J setSort(String sort)
-    {
+    public @org.jspecify.annotations.NonNull J setSort(String sort) {
         this.sort = sort;
         return (J) this;
     }
@@ -531,8 +500,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     @Getter
     private Boolean hide;
 
-    public @org.jspecify.annotations.NonNull J setHide(Boolean hide)
-    {
+    public @org.jspecify.annotations.NonNull J setHide(Boolean hide) {
         this.hide = hide;
         return (J) this;
     }
@@ -576,8 +544,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     @JsonProperty("chartDataType")
     private String chartDataType;
 
-    public @org.jspecify.annotations.NonNull J setChartDataType(String chartDataType)
-    {
+    public @org.jspecify.annotations.NonNull J setChartDataType(String chartDataType) {
         this.chartDataType = chartDataType;
         return (J) this;
     }
@@ -587,8 +554,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * Accepts CATEGORY, SERIES, TIME, or EXCLUDED and serialises to the
      * lowercase string values expected by AG Grid.
      */
-    public @org.jspecify.annotations.NonNull J setChartDataType(ChartDataType chartDataType)
-    {
+    public @org.jspecify.annotations.NonNull J setChartDataType(ChartDataType chartDataType) {
         this.chartDataType = chartDataType == null ? null : chartDataType.toString();
         return (J) this;
     }
@@ -597,8 +563,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * Supported chart data types for AG Grid Integrated Charts. Values render to
      * 'category' | 'series' | 'time' | 'excluded'.
      */
-    public enum ChartDataType
-    {
+    public enum ChartDataType {
         CATEGORY("category"),
         SERIES("series"),
         TIME("time"),
@@ -606,14 +571,12 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
 
         private final String json;
 
-        ChartDataType(String json)
-        {
+        ChartDataType(String json) {
             this.json = json;
         }
 
         @Override
-        public String toString()
-        {
+        public String toString() {
             return json;
         }
     }
@@ -831,8 +794,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     /**
      * Default constructor
      */
-    public AgGridColumnDef()
-    {
+    public AgGridColumnDef() {
         // Default constructor
     }
 
@@ -841,8 +803,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @param field The field name
      */
-    public AgGridColumnDef(String field)
-    {
+    public AgGridColumnDef(String field) {
         this.field = field;
         this.headerName = field;
     }
@@ -853,8 +814,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param field      The field name
      * @param headerName The column header
      */
-    public AgGridColumnDef(String field, String headerName)
-    {
+    public AgGridColumnDef(String field, String headerName) {
         this.field = field;
         this.headerName = headerName;
     }
@@ -864,8 +824,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The field name
      */
-    public String getField()
-    {
+    public String getField() {
         return field;
     }
 
@@ -875,8 +834,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param field The field name
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setField(String field)
-    {
+    public @org.jspecify.annotations.NonNull J setField(String field) {
         this.field = field;
         return (J) this;
     }
@@ -886,8 +844,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The column header
      */
-    public String getHeaderName()
-    {
+    public String getHeaderName() {
         return headerName;
     }
 
@@ -897,8 +854,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param headerName The column header
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setHeaderName(String headerName)
-    {
+    public @org.jspecify.annotations.NonNull J setHeaderName(String headerName) {
         this.headerName = headerName;
         return (J) this;
     }
@@ -908,8 +864,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return Whether the column is sortable
      */
-    public Boolean getSortable()
-    {
+    public Boolean getSortable() {
         return sortable;
     }
 
@@ -919,8 +874,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param sortable Whether the column is sortable
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setSortable(Boolean sortable)
-    {
+    public @org.jspecify.annotations.NonNull J setSortable(Boolean sortable) {
         this.sortable = sortable;
         return (J) this;
     }
@@ -930,8 +884,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return Whether the column is filterable
      */
-    public Boolean getFilter()
-    {
+    public Boolean getFilter() {
         return (filter instanceof Boolean) ? (Boolean) filter : null;
     }
 
@@ -941,8 +894,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param filter The filter value
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setFilter(Object filter)
-    {
+    public @org.jspecify.annotations.NonNull J setFilter(Object filter) {
         this.filter = filter;
         return (J) this;
     }
@@ -953,8 +905,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param filter Whether the column is filterable
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setFilter(Boolean filter)
-    {
+    public @org.jspecify.annotations.NonNull J setFilter(Boolean filter) {
         this.filter = filter;
         return (J) this;
     }
@@ -962,8 +913,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     /**
      * Sets the filter type by key (e.g., "agTextColumnFilter", "agSetColumnFilter", "agMultiColumnFilter").
      */
-    public @org.jspecify.annotations.NonNull J setFilter(String filterKey)
-    {
+    public @org.jspecify.annotations.NonNull J setFilter(String filterKey) {
         this.filter = filterKey;
         return (J) this;
     }
@@ -971,8 +921,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     /**
      * Convenience: use the Multi Filter on this column.
      */
-    public J useMultiFilter()
-    {
+    public J useMultiFilter() {
         this.filter = "agMultiColumnFilter";
         return (J) this;
     }
@@ -980,8 +929,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     /**
      * @return filter params for this column's filter
      */
-    public com.jwebmp.plugins.aggrid.options.filters.IFilterParams<?> getFilterParams()
-    {
+    public com.jwebmp.plugins.aggrid.options.filters.IFilterParams<?> getFilterParams() {
         return filterParams;
     }
 
@@ -989,8 +937,8 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * Set filter params (typed CRTP interface). Use Set Filter params from the Enterprise module or appropriate
      * params for other filter types.
      */
-    public @org.jspecify.annotations.NonNull J setFilterParams(com.jwebmp.plugins.aggrid.options.filters.IFilterParams<?> filterParams)
-    {
+    public @org.jspecify.annotations.NonNull J setFilterParams(
+            com.jwebmp.plugins.aggrid.options.filters.IFilterParams<?> filterParams) {
         this.filterParams = filterParams;
         return (J) this;
     }
@@ -1000,8 +948,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return Whether the column is resizable
      */
-    public Boolean getResizable()
-    {
+    public Boolean getResizable() {
         return resizable;
     }
 
@@ -1011,8 +958,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param resizable Whether the column is resizable
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setResizable(Boolean resizable)
-    {
+    public @org.jspecify.annotations.NonNull J setResizable(Boolean resizable) {
         this.resizable = resizable;
         return (J) this;
     }
@@ -1022,8 +968,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The width of the column
      */
-    public Integer getWidth()
-    {
+    public Integer getWidth() {
         return width;
     }
 
@@ -1033,8 +978,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param width The width of the column
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setWidth(Integer width)
-    {
+    public @org.jspecify.annotations.NonNull J setWidth(Integer width) {
         this.width = width;
         return (J) this;
     }
@@ -1044,8 +988,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return Whether the column is pinned
      */
-    public String getPinned()
-    {
+    public String getPinned() {
         return pinned;
     }
 
@@ -1055,8 +998,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param pinned Whether the column is pinned (e.g., "left", "right")
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setPinned(String pinned)
-    {
+    public @org.jspecify.annotations.NonNull J setPinned(String pinned) {
         this.pinned = pinned;
         return (J) this;
     }
@@ -1066,10 +1008,8 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The cell renderer component
      */
-    public String getCellRenderer()
-    {
-        if (cellRenderer == null)
-        {
+    public String getCellRenderer() {
+        if (cellRenderer == null) {
             return null;
         }
         return cellRenderer.toString();
@@ -1080,8 +1020,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The cell renderer component
      */
-    public ICellRenderer<?> getCellRenderer(boolean raw)
-    {
+    public ICellRenderer<?> getCellRenderer(boolean raw) {
         return cellRenderer;
     }
 
@@ -1091,8 +1030,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param cellRenderer The cell renderer component
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setCellRenderer(ICellRenderer<?> cellRenderer)
-    {
+    public @org.jspecify.annotations.NonNull J setCellRenderer(ICellRenderer<?> cellRenderer) {
         this.cellRenderer = cellRenderer;
         return (J) this;
     }
@@ -1100,16 +1038,14 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     /**
      * @return whether this column renders selection checkboxes.
      */
-    public Boolean getCheckboxSelection()
-    {
+    public Boolean getCheckboxSelection() {
         return checkboxSelection;
     }
 
     /**
      * Enable/disable selection checkboxes on this column.
      */
-    public @org.jspecify.annotations.NonNull J setCheckboxSelection(Boolean checkboxSelection)
-    {
+    public @org.jspecify.annotations.NonNull J setCheckboxSelection(Boolean checkboxSelection) {
         this.checkboxSelection = checkboxSelection;
         return (J) this;
     }
@@ -1117,16 +1053,14 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     /**
      * @return whether the header contains a master selection checkbox.
      */
-    public Boolean getHeaderCheckboxSelection()
-    {
+    public Boolean getHeaderCheckboxSelection() {
         return headerCheckboxSelection;
     }
 
     /**
      * Enable/disable the master selection checkbox in the header for this column.
      */
-    public @org.jspecify.annotations.NonNull J setHeaderCheckboxSelection(Boolean headerCheckboxSelection)
-    {
+    public @org.jspecify.annotations.NonNull J setHeaderCheckboxSelection(Boolean headerCheckboxSelection) {
         this.headerCheckboxSelection = headerCheckboxSelection;
         return (J) this;
     }
@@ -1136,8 +1070,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The cell renderer params
      */
-    public Object getCellRendererParams()
-    {
+    public Object getCellRendererParams() {
         return cellRendererParams;
     }
 
@@ -1147,8 +1080,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param cellRendererParams The cell renderer params
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setCellRendererParams(Object cellRendererParams)
-    {
+    public @org.jspecify.annotations.NonNull J setCellRendererParams(Object cellRendererParams) {
         this.cellRendererParams = cellRendererParams;
         return (J) this;
     }
@@ -1158,8 +1090,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The CSS styles for the header
      */
-    public Object getHeaderStyle()
-    {
+    public Object getHeaderStyle() {
         return headerStyle;
     }
 
@@ -1169,8 +1100,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param headerStyle The CSS styles for the header
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setHeaderStyle(Object headerStyle)
-    {
+    public @org.jspecify.annotations.NonNull J setHeaderStyle(Object headerStyle) {
         this.headerStyle = headerStyle;
         return (J) this;
     }
@@ -1180,8 +1110,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The CSS classes for the header
      */
-    public Object getHeaderClass()
-    {
+    public Object getHeaderClass() {
         return headerClass;
     }
 
@@ -1191,8 +1120,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param headerClass The CSS classes for the header
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setHeaderClass(Object headerClass)
-    {
+    public @org.jspecify.annotations.NonNull J setHeaderClass(Object headerClass) {
         this.headerClass = headerClass;
         return (J) this;
     }
@@ -1202,8 +1130,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The tooltip for the header
      */
-    public String getHeaderTooltip()
-    {
+    public String getHeaderTooltip() {
         return headerTooltip;
     }
 
@@ -1212,10 +1139,8 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The custom header component
      */
-    public String getHeaderComponent()
-    {
-        if (headerComponent == null)
-        {
+    public String getHeaderComponent() {
+        if (headerComponent == null) {
             return null;
         }
         return headerComponent.toString();
@@ -1226,8 +1151,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The custom header component instance
      */
-    public DefaultHeaderComponent<?> getHeaderComponent(boolean raw)
-    {
+    public DefaultHeaderComponent<?> getHeaderComponent(boolean raw) {
         return headerComponent;
     }
 
@@ -1237,8 +1161,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param headerComponent The custom header component
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setHeaderComponent(DefaultHeaderComponent<?> headerComponent)
-    {
+    public @org.jspecify.annotations.NonNull J setHeaderComponent(DefaultHeaderComponent<?> headerComponent) {
         this.headerComponent = headerComponent;
         return (J) this;
     }
@@ -1248,8 +1171,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The headerComponentParams
      */
-    public HeaderComponentParams getHeaderComponentParams()
-    {
+    public HeaderComponentParams getHeaderComponentParams() {
         return headerComponentParams;
     }
 
@@ -1259,8 +1181,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param headerComponentParams The params object
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setHeaderComponentParams(HeaderComponentParams headerComponentParams)
-    {
+    public @org.jspecify.annotations.NonNull J setHeaderComponentParams(HeaderComponentParams headerComponentParams) {
         this.headerComponentParams = headerComponentParams;
         return (J) this;
     }
@@ -1271,8 +1192,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param headerTooltip The tooltip for the header
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setHeaderTooltip(String headerTooltip)
-    {
+    public @org.jspecify.annotations.NonNull J setHeaderTooltip(String headerTooltip) {
         this.headerTooltip = headerTooltip;
         return (J) this;
     }
@@ -1282,8 +1202,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return Whether to automatically adjust header height
      */
-    public Boolean getAutoHeaderHeight()
-    {
+    public Boolean getAutoHeaderHeight() {
         return autoHeaderHeight;
     }
 
@@ -1293,8 +1212,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param autoHeaderHeight Whether to automatically adjust header height
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setAutoHeaderHeight(Boolean autoHeaderHeight)
-    {
+    public @org.jspecify.annotations.NonNull J setAutoHeaderHeight(Boolean autoHeaderHeight) {
         this.autoHeaderHeight = autoHeaderHeight;
         return (J) this;
     }
@@ -1304,8 +1222,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return Whether to wrap header text
      */
-    public Boolean getWrapHeaderText()
-    {
+    public Boolean getWrapHeaderText() {
         return wrapHeaderText;
     }
 
@@ -1315,8 +1232,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param wrapHeaderText Whether to wrap header text
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setWrapHeaderText(Boolean wrapHeaderText)
-    {
+    public @org.jspecify.annotations.NonNull J setWrapHeaderText(Boolean wrapHeaderText) {
         this.wrapHeaderText = wrapHeaderText;
         return (J) this;
     }
@@ -1326,8 +1242,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The child columns
      */
-    public List<AgGridColumnDef<?>> getChildren()
-    {
+    public List<AgGridColumnDef<?>> getChildren() {
         return children;
     }
 
@@ -1337,8 +1252,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param children The child columns
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setChildren(List<AgGridColumnDef<?>> children)
-    {
+    public @org.jspecify.annotations.NonNull J setChildren(List<AgGridColumnDef<?>> children) {
         this.children = children;
         return (J) this;
     }
@@ -1348,8 +1262,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return When to show the column ('open', 'closed', or null)
      */
-    public String getColumnGroupShow()
-    {
+    public String getColumnGroupShow() {
         return columnGroupShow;
     }
 
@@ -1359,8 +1272,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param columnGroupShow When to show the column ('open', 'closed', or null)
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setColumnGroupShow(String columnGroupShow)
-    {
+    public @org.jspecify.annotations.NonNull J setColumnGroupShow(String columnGroupShow) {
         this.columnGroupShow = columnGroupShow;
         return (J) this;
     }
@@ -1370,8 +1282,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return Whether child columns will always move together
      */
-    public Boolean getMarryChildren()
-    {
+    public Boolean getMarryChildren() {
         return marryChildren;
     }
 
@@ -1381,8 +1292,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param marryChildren Whether child columns will always move together
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setMarryChildren(Boolean marryChildren)
-    {
+    public @org.jspecify.annotations.NonNull J setMarryChildren(Boolean marryChildren) {
         this.marryChildren = marryChildren;
         return (J) this;
     }
@@ -1392,8 +1302,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return Whether the column group is open by default
      */
-    public Boolean getOpenByDefault()
-    {
+    public Boolean getOpenByDefault() {
         return openByDefault;
     }
 
@@ -1403,8 +1312,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param openByDefault Whether the column group is open by default
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setOpenByDefault(Boolean openByDefault)
-    {
+    public @org.jspecify.annotations.NonNull J setOpenByDefault(Boolean openByDefault) {
         this.openByDefault = openByDefault;
         return (J) this;
     }
@@ -1414,8 +1322,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return Whether the column group header label will not remain visible when scrolling
      */
-    public Boolean getSuppressStickyLabel()
-    {
+    public Boolean getSuppressStickyLabel() {
         return suppressStickyLabel;
     }
 
@@ -1425,8 +1332,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param suppressStickyLabel Whether the column group header label will not remain visible when scrolling
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setSuppressStickyLabel(Boolean suppressStickyLabel)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressStickyLabel(Boolean suppressStickyLabel) {
         this.suppressStickyLabel = suppressStickyLabel;
         return (J) this;
     }
@@ -1436,8 +1342,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return Whether the column will not span the entire header height
      */
-    public Boolean getSuppressSpanHeaderHeight()
-    {
+    public Boolean getSuppressSpanHeaderHeight() {
         return suppressSpanHeaderHeight;
     }
 
@@ -1447,8 +1352,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param suppressSpanHeaderHeight Whether the column will not span the entire header height
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setSuppressSpanHeaderHeight(Boolean suppressSpanHeaderHeight)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressSpanHeaderHeight(Boolean suppressSpanHeaderHeight) {
         this.suppressSpanHeaderHeight = suppressSpanHeaderHeight;
         return (J) this;
     }
@@ -1458,8 +1362,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return Whether the column cannot be moved by dragging
      */
-    public Boolean getSuppressMovable()
-    {
+    public Boolean getSuppressMovable() {
         return suppressMovable;
     }
 
@@ -1469,8 +1372,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param suppressMovable Whether the column cannot be moved by dragging
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setSuppressMovable(Boolean suppressMovable)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressMovable(Boolean suppressMovable) {
         this.suppressMovable = suppressMovable;
         return (J) this;
     }
@@ -1480,8 +1382,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The locked position of the column ("left" or "right")
      */
-    public String getLockPosition()
-    {
+    public String getLockPosition() {
         return lockPosition;
     }
 
@@ -1491,8 +1392,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param lockPosition The locked position of the column ("left" or "right")
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setLockPosition(String lockPosition)
-    {
+    public @org.jspecify.annotations.NonNull J setLockPosition(String lockPosition) {
         this.lockPosition = lockPosition;
         return (J) this;
     }
@@ -1502,8 +1402,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return Whether the column's visibility cannot be changed via the UI
      */
-    public Boolean getLockVisible()
-    {
+    public Boolean getLockVisible() {
         return lockVisible;
     }
 
@@ -1513,8 +1412,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param lockVisible Whether the column's visibility cannot be changed via the UI
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setLockVisible(Boolean lockVisible)
-    {
+    public @org.jspecify.annotations.NonNull J setLockVisible(Boolean lockVisible) {
         this.lockVisible = lockVisible;
         return (J) this;
     }
@@ -1524,8 +1422,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return Whether the column cannot be pinned or unpinned via the UI
      */
-    public Boolean getLockPinned()
-    {
+    public Boolean getLockPinned() {
         return lockPinned;
     }
 
@@ -1535,8 +1432,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param lockPinned Whether the column cannot be pinned or unpinned via the UI
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setLockPinned(Boolean lockPinned)
-    {
+    public @org.jspecify.annotations.NonNull J setLockPinned(Boolean lockPinned) {
         this.lockPinned = lockPinned;
         return (J) this;
     }
@@ -1546,8 +1442,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The flex value for the column
      */
-    public Integer getFlex()
-    {
+    public Integer getFlex() {
         return flex;
     }
 
@@ -1557,8 +1452,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param flex The flex value for the column
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setFlex(Integer flex)
-    {
+    public @org.jspecify.annotations.NonNull J setFlex(Integer flex) {
         this.flex = flex;
         return (J) this;
     }
@@ -1568,8 +1462,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The minimum width for the column
      */
-    public Integer getMinWidth()
-    {
+    public Integer getMinWidth() {
         return minWidth;
     }
 
@@ -1579,8 +1472,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param minWidth The minimum width for the column
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setMinWidth(Integer minWidth)
-    {
+    public @org.jspecify.annotations.NonNull J setMinWidth(Integer minWidth) {
         this.minWidth = minWidth;
         return (J) this;
     }
@@ -1590,8 +1482,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The maximum width for the column
      */
-    public Integer getMaxWidth()
-    {
+    public Integer getMaxWidth() {
         return maxWidth;
     }
 
@@ -1601,8 +1492,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param maxWidth The maximum width for the column
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setMaxWidth(Integer maxWidth)
-    {
+    public @org.jspecify.annotations.NonNull J setMaxWidth(Integer maxWidth) {
         this.maxWidth = maxWidth;
         return (J) this;
     }
@@ -1612,8 +1502,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return Whether the column will not be included when sizing columns to fit the grid
      */
-    public Boolean getSuppressSizeToFit()
-    {
+    public Boolean getSuppressSizeToFit() {
         return suppressSizeToFit;
     }
 
@@ -1623,8 +1512,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param suppressSizeToFit Whether the column will not be included when sizing columns to fit the grid
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setSuppressSizeToFit(Boolean suppressSizeToFit)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressSizeToFit(Boolean suppressSizeToFit) {
         this.suppressSizeToFit = suppressSizeToFit;
         return (J) this;
     }
@@ -1634,8 +1522,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The column span function or value
      */
-    public Object getColSpan()
-    {
+    public Object getColSpan() {
         return colSpan;
     }
 
@@ -1646,14 +1533,12 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param colSpan The column span function or value
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setColSpan(Object colSpan)
-    {
+    public @org.jspecify.annotations.NonNull J setColSpan(Object colSpan) {
         this.colSpan = colSpan;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setCellClass(String cellClass)
-    {
+    public @org.jspecify.annotations.NonNull J setCellClass(String cellClass) {
         this.cellClass = cellClass;
         return (J) this;
     }
@@ -1663,16 +1548,14 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     /**
      * @return whether this column is a row group
      */
-    public Boolean getRowGroup()
-    {
+    public Boolean getRowGroup() {
         return rowGroup;
     }
 
     /**
      * Enable/disable grouping by this column.
      */
-    public @org.jspecify.annotations.NonNull J setRowGroup(Boolean rowGroup)
-    {
+    public @org.jspecify.annotations.NonNull J setRowGroup(Boolean rowGroup) {
         this.rowGroup = rowGroup;
         return (J) this;
     }
@@ -1680,16 +1563,14 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     /**
      * @return the index used when grouping by multiple columns
      */
-    public Integer getRowGroupIndex()
-    {
+    public Integer getRowGroupIndex() {
         return rowGroupIndex;
     }
 
     /**
      * Set the order to group by when grouping by multiple columns.
      */
-    public @org.jspecify.annotations.NonNull J setRowGroupIndex(Integer rowGroupIndex)
-    {
+    public @org.jspecify.annotations.NonNull J setRowGroupIndex(Integer rowGroupIndex) {
         this.rowGroupIndex = rowGroupIndex;
         return (J) this;
     }
@@ -1697,8 +1578,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     /**
      * @return raw JavaScript function used to compute the grouping key
      */
-    public String getKeyCreator()
-    {
+    public String getKeyCreator() {
         return keyCreator;
     }
 
@@ -1706,8 +1586,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * Set a raw JavaScript function for keyCreator, e.g. "params => params.value.id".
      * The value is serialized without quotes.
      */
-    public @org.jspecify.annotations.NonNull J setKeyCreator(String keyCreatorRaw)
-    {
+    public @org.jspecify.annotations.NonNull J setKeyCreator(String keyCreatorRaw) {
         this.keyCreator = keyCreatorRaw;
         return (J) this;
     }
@@ -1715,8 +1594,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     /**
      * @return raw JavaScript function used to format values
      */
-    public String getValueFormatter()
-    {
+    public String getValueFormatter() {
         return valueFormatter;
     }
 
@@ -1724,8 +1602,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * Set a raw JavaScript function for valueFormatter, e.g. "params => params.value.name".
      * The value is serialized without quotes.
      */
-    public @org.jspecify.annotations.NonNull J setValueFormatter(String valueFormatterRaw)
-    {
+    public @org.jspecify.annotations.NonNull J setValueFormatter(String valueFormatterRaw) {
         this.valueFormatter = valueFormatterRaw;
         return (J) this;
     }
@@ -1733,8 +1610,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     /**
      * @return raw JavaScript callback for getFindText
      */
-    public String getFindTextFunc()
-    {
+    public String getFindTextFunc() {
         return findTextFunc;
     }
 
@@ -1742,8 +1618,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * Set a raw JavaScript function for getFindText, e.g. "params => `Year is ${params.value}`".
      * The value is serialized without quotes.
      */
-    public @org.jspecify.annotations.NonNull J setGetFindText(String getFindTextRaw)
-    {
+    public @org.jspecify.annotations.NonNull J setGetFindText(String getFindTextRaw) {
         this.findTextFunc = getFindTextRaw;
         return (J) this;
     }
@@ -1751,16 +1626,14 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     /**
      * @return row grouping hierarchy parts
      */
-    public List<Object> getRowGroupingHierarchy()
-    {
+    public List<Object> getRowGroupingHierarchy() {
         return rowGroupingHierarchy;
     }
 
     /**
      * Define grouping by parts for date/time or custom hierarchy.
      */
-    public @org.jspecify.annotations.NonNull J setRowGroupingHierarchy(List<Object> rowGroupingHierarchy)
-    {
+    public @org.jspecify.annotations.NonNull J setRowGroupingHierarchy(List<Object> rowGroupingHierarchy) {
         this.rowGroupingHierarchy = rowGroupingHierarchy;
         return (J) this;
     }
@@ -1768,16 +1641,14 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     /**
      * @return whether Fill Handle is suppressed for this column
      */
-    public Boolean getSuppressFillHandle()
-    {
+    public Boolean getSuppressFillHandle() {
         return suppressFillHandle;
     }
 
     /**
      * Set to true to disable the Fill Handle for this column.
      */
-    public @org.jspecify.annotations.NonNull J setSuppressFillHandle(Boolean suppressFillHandle)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressFillHandle(Boolean suppressFillHandle) {
         this.suppressFillHandle = suppressFillHandle;
         return (J) this;
     }
@@ -1785,16 +1656,14 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     /**
      * @return whether this column flashes on value changes
      */
-    public Boolean getEnableCellChangeFlash()
-    {
+    public Boolean getEnableCellChangeFlash() {
         return enableCellChangeFlash;
     }
 
     /**
      * Enable/disable flashing for this column's cells when values change.
      */
-    public @org.jspecify.annotations.NonNull J setEnableCellChangeFlash(Boolean enableCellChangeFlash)
-    {
+    public @org.jspecify.annotations.NonNull J setEnableCellChangeFlash(Boolean enableCellChangeFlash) {
         this.enableCellChangeFlash = enableCellChangeFlash;
         return (J) this;
     }
@@ -1805,16 +1674,15 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     @JsonProperty("valueGetter")
     private com.jwebmp.plugins.aggrid.options.selectors.FieldSelector valueGetter;
 
-    public com.jwebmp.plugins.aggrid.options.selectors.FieldSelector getValueGetter()
-    {
+    public com.jwebmp.plugins.aggrid.options.selectors.FieldSelector getValueGetter() {
         return valueGetter;
     }
 
     /**
      * Sets the valueGetter using a typed FieldSelector implementation.
      */
-    public @org.jspecify.annotations.NonNull J setValueGetter(com.jwebmp.plugins.aggrid.options.selectors.FieldSelector valueGetter)
-    {
+    public @org.jspecify.annotations.NonNull J setValueGetter(
+            com.jwebmp.plugins.aggrid.options.selectors.FieldSelector valueGetter) {
         this.valueGetter = valueGetter;
         return (J) this;
     }
@@ -1824,23 +1692,17 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * Deprecated: prefer {@link #setValueGetter(com.jwebmp.plugins.aggrid.options.selectors.FieldSelector)}.
      */
     @Deprecated
-    public @org.jspecify.annotations.NonNull J setValueGetter(Object valueGetter)
-    {
-        if (valueGetter == null)
-        {
+    public @org.jspecify.annotations.NonNull J setValueGetter(Object valueGetter) {
+        if (valueGetter == null) {
             this.valueGetter = null;
-        }
-        else if (valueGetter instanceof com.jwebmp.plugins.aggrid.options.selectors.FieldSelector)
-        {
+        } else if (valueGetter instanceof com.jwebmp.plugins.aggrid.options.selectors.FieldSelector) {
             this.valueGetter = (com.jwebmp.plugins.aggrid.options.selectors.FieldSelector) valueGetter;
-        }
-        else if (valueGetter instanceof String)
-        {
-            this.valueGetter = new com.jwebmp.plugins.aggrid.options.selectors.FieldSelectorExpression((String) valueGetter);
-        }
-        else
-        {
-            this.valueGetter = new com.jwebmp.plugins.aggrid.options.selectors.FieldSelectorExpression(String.valueOf(valueGetter));
+        } else if (valueGetter instanceof String) {
+            this.valueGetter =
+                    new com.jwebmp.plugins.aggrid.options.selectors.FieldSelectorExpression((String) valueGetter);
+        } else {
+            this.valueGetter = new com.jwebmp.plugins.aggrid.options.selectors.FieldSelectorExpression(
+                    String.valueOf(valueGetter));
         }
         return (J) this;
     }
@@ -1848,18 +1710,20 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     /**
      * Convenience setter for string expressions, e.g. "node.rowIndex + 1"
      */
-    public @org.jspecify.annotations.NonNull J setValueGetterExpression(String expression)
-    {
-        this.valueGetter = expression == null ? null : new com.jwebmp.plugins.aggrid.options.selectors.FieldSelectorExpression(expression);
+    public @org.jspecify.annotations.NonNull J setValueGetterExpression(String expression) {
+        this.valueGetter = expression == null
+                ? null
+                : new com.jwebmp.plugins.aggrid.options.selectors.FieldSelectorExpression(expression);
         return (J) this;
     }
 
     /**
      * Convenience setter for raw JavaScript (function or arrow function). Will be serialized without quotes.
      */
-    public @org.jspecify.annotations.NonNull J setValueGetterRaw(String rawJsFunction)
-    {
-        this.valueGetter = rawJsFunction == null ? null : new com.jwebmp.plugins.aggrid.options.selectors.FieldSelectorRaw(rawJsFunction);
+    public @org.jspecify.annotations.NonNull J setValueGetterRaw(String rawJsFunction) {
+        this.valueGetter = rawJsFunction == null
+                ? null
+                : new com.jwebmp.plugins.aggrid.options.selectors.FieldSelectorRaw(rawJsFunction);
         return (J) this;
     }
 
@@ -1869,34 +1733,34 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     @JsonProperty("filterValueGetter")
     private com.jwebmp.plugins.aggrid.options.selectors.FieldSelector filterValueGetter;
 
-    public com.jwebmp.plugins.aggrid.options.selectors.FieldSelector getFilterValueGetter()
-    {
+    public com.jwebmp.plugins.aggrid.options.selectors.FieldSelector getFilterValueGetter() {
         return filterValueGetter;
     }
 
-    public @org.jspecify.annotations.NonNull J setFilterValueGetter(com.jwebmp.plugins.aggrid.options.selectors.FieldSelector filterValueGetter)
-    {
+    public @org.jspecify.annotations.NonNull J setFilterValueGetter(
+            com.jwebmp.plugins.aggrid.options.selectors.FieldSelector filterValueGetter) {
         this.filterValueGetter = filterValueGetter;
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setFilterValueGetterExpression(String expression)
-    {
-        this.filterValueGetter = expression == null ? null : new com.jwebmp.plugins.aggrid.options.selectors.FieldSelectorExpression(expression);
+    public @org.jspecify.annotations.NonNull J setFilterValueGetterExpression(String expression) {
+        this.filterValueGetter = expression == null
+                ? null
+                : new com.jwebmp.plugins.aggrid.options.selectors.FieldSelectorExpression(expression);
         return (J) this;
     }
 
-    public @org.jspecify.annotations.NonNull J setFilterValueGetterRaw(String rawJsFunction)
-    {
-        this.filterValueGetter = rawJsFunction == null ? null : new com.jwebmp.plugins.aggrid.options.selectors.FieldSelectorRaw(rawJsFunction);
+    public @org.jspecify.annotations.NonNull J setFilterValueGetterRaw(String rawJsFunction) {
+        this.filterValueGetter = rawJsFunction == null
+                ? null
+                : new com.jwebmp.plugins.aggrid.options.selectors.FieldSelectorRaw(rawJsFunction);
         return (J) this;
     }
 
     /**
      * @return the raw JavaScript function used to suppress keyboard events on this column
      */
-    public String getSuppressKeyboardEvent()
-    {
+    public String getSuppressKeyboardEvent() {
         return suppressKeyboardEvent;
     }
 
@@ -1905,8 +1769,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * The provided string is written to JSON without quotes via @JsonRawValue.
      * Example value: (params) => params.event.key === 'Enter'
      */
-    public @org.jspecify.annotations.NonNull J setSuppressKeyboardEventRaw(String rawJsFunction)
-    {
+    public @org.jspecify.annotations.NonNull J setSuppressKeyboardEventRaw(String rawJsFunction) {
         this.suppressKeyboardEvent = rawJsFunction;
         return (J) this;
     }
@@ -1924,16 +1787,14 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     /**
      * @return the column-specific context menu items configuration or callback
      */
-    public Object getContextMenuItems()
-    {
+    public Object getContextMenuItems() {
         return contextMenuItems;
     }
 
     /**
      * Set a list or structure describing context menu items for this column.
      */
-    public @org.jspecify.annotations.NonNull J setContextMenuItems(Object items)
-    {
+    public @org.jspecify.annotations.NonNull J setContextMenuItems(Object items) {
         this.contextMenuItems = items;
         return (J) this;
     }
@@ -1942,8 +1803,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * Set a raw JS callback for column context menu items: (params, defaultItems) => items[]
      * The function is serialized without quotes.
      */
-    public @org.jspecify.annotations.NonNull J setContextMenuItemsRaw(String rawJsCallback)
-    {
+    public @org.jspecify.annotations.NonNull J setContextMenuItemsRaw(String rawJsCallback) {
         this.contextMenuItems = rawJsCallback == null ? null : new RawJsFunction(rawJsCallback);
         return (J) this;
     }
@@ -1951,15 +1811,15 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
     /**
      * Minimal raw wrapper to serialize JS functions/objects without quotes.
      */
-    static class RawJsFunction extends com.jwebmp.core.htmlbuilder.javascript.JavascriptFunction<RawJsFunction>
-    {
+    static class RawJsFunction extends com.jwebmp.core.htmlbuilder.javascript.JavascriptFunction<RawJsFunction> {
         private final String raw;
 
-        RawJsFunction(String raw) {this.raw = raw;}
+        RawJsFunction(String raw) {
+            this.raw = raw;
+        }
 
         @Override
-        public String renderFunction()
-        {
+        public String renderFunction() {
             return raw == null ? "null" : raw;
         }
     }

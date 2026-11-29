@@ -10,8 +10,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * @author YourName
  * @since 2025
  */
-public enum PivotPanelShowType
-{
+public enum PivotPanelShowType {
     /**
      * Pivot panel is always shown.
      */
@@ -29,36 +28,29 @@ public enum PivotPanelShowType
 
     private final String json;
 
-    PivotPanelShowType(String json)
-    {
+    PivotPanelShowType(String json) {
         this.json = json;
     }
 
     @JsonValue
-    public String getJson()
-    {
+    public String getJson() {
         return json;
     }
 
     @Override
-    public String toString()
-    {
+    public String toString() {
         return json;
     }
 
     /**
      * Factory method to convert string to enum.
      */
-    public static PivotPanelShowType fromString(String value)
-    {
-        if (value == null)
-        {
+    public static PivotPanelShowType fromString(String value) {
+        if (value == null) {
             return null;
         }
-        for (PivotPanelShowType type : PivotPanelShowType.values())
-        {
-            if (type.json.equalsIgnoreCase(value))
-            {
+        for (PivotPanelShowType type : PivotPanelShowType.values()) {
+            if (type.json.equalsIgnoreCase(value)) {
                 return type;
             }
         }

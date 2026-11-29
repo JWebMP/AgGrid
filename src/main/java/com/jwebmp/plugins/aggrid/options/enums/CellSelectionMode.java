@@ -9,8 +9,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * @author DevSuite
  * @since 2025
  */
-public enum CellSelectionMode
-{
+public enum CellSelectionMode {
     /**
      * Multiple individual cells can be selected.
      */
@@ -23,23 +22,18 @@ public enum CellSelectionMode
 
     private final String value;
 
-    CellSelectionMode(String value)
-    {
+    CellSelectionMode(String value) {
         this.value = value;
     }
 
     @JsonValue
-    public String getValue()
-    {
+    public String getValue() {
         return value;
     }
 
-    public static CellSelectionMode fromString(String value)
-    {
-        for (CellSelectionMode mode : CellSelectionMode.values())
-        {
-            if (mode.value.equalsIgnoreCase(value))
-            {
+    public static CellSelectionMode fromString(String value) {
+        for (CellSelectionMode mode : CellSelectionMode.values()) {
+            if (mode.value.equalsIgnoreCase(value)) {
                 return mode;
             }
         }
@@ -47,8 +41,7 @@ public enum CellSelectionMode
     }
 
     @Override
-    public String toString()
-    {
+    public String toString() {
         return value;
     }
 }

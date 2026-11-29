@@ -14,10 +14,12 @@ import org.jspecify.annotations.Nullable;
  * @author DevSuite
  * @since 2025
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class AdvancedFilterOptions<J extends AdvancedFilterOptions<J>>
-{
+public class AdvancedFilterOptions<J extends AdvancedFilterOptions<J>> {
     /**
      * Enable the Advanced Filter feature.
      */
@@ -56,64 +58,54 @@ public class AdvancedFilterOptions<J extends AdvancedFilterOptions<J>>
 
     // Getters
 
-    public @Nullable Boolean getEnableAdvancedFilter()
-    {
+    public @Nullable Boolean getEnableAdvancedFilter() {
         return enableAdvancedFilter;
     }
 
-    public @Nullable String getAdvancedFilterBuilderParams()
-    {
+    public @Nullable String getAdvancedFilterBuilderParams() {
         return advancedFilterBuilderParams;
     }
 
-    public @Nullable String getAdvancedFilterParentElement()
-    {
+    public @Nullable String getAdvancedFilterParentElement() {
         return advancedFilterParentElement;
     }
 
-    public @Nullable String getAdvancedFilterClassName()
-    {
+    public @Nullable String getAdvancedFilterClassName() {
         return advancedFilterClassName;
     }
 
-    public @Nullable String getOnAdvancedFilterChanged()
-    {
+    public @Nullable String getOnAdvancedFilterChanged() {
         return onAdvancedFilterChanged;
     }
 
     // Setters with CRTP return type
 
     @SuppressWarnings("unchecked")
-    public J setEnableAdvancedFilter(@Nullable Boolean enableAdvancedFilter)
-    {
+    public J setEnableAdvancedFilter(@Nullable Boolean enableAdvancedFilter) {
         this.enableAdvancedFilter = enableAdvancedFilter;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setAdvancedFilterBuilderParams(@Nullable String advancedFilterBuilderParams)
-    {
+    public J setAdvancedFilterBuilderParams(@Nullable String advancedFilterBuilderParams) {
         this.advancedFilterBuilderParams = advancedFilterBuilderParams;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setAdvancedFilterParentElement(@Nullable String advancedFilterParentElement)
-    {
+    public J setAdvancedFilterParentElement(@Nullable String advancedFilterParentElement) {
         this.advancedFilterParentElement = advancedFilterParentElement;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setAdvancedFilterClassName(@Nullable String advancedFilterClassName)
-    {
+    public J setAdvancedFilterClassName(@Nullable String advancedFilterClassName) {
         this.advancedFilterClassName = advancedFilterClassName;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setOnAdvancedFilterChanged(@Nullable String onAdvancedFilterChanged)
-    {
+    public J setOnAdvancedFilterChanged(@Nullable String onAdvancedFilterChanged) {
         this.onAdvancedFilterChanged = onAdvancedFilterChanged;
         return (J) this;
     }

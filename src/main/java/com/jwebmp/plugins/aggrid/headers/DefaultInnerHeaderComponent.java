@@ -15,8 +15,10 @@ import com.jwebmp.core.plugins.ComponentInformation;
  * Base inner header component for AG Grid headers that can be extended by users.
  * Implements the IInnerHeaderAngularComp contract on the Angular side.
  */
-@ComponentInformation(name = "Default Inner Header Component",
-        description = "A default inner header component for AG Grid that can be extended to customize header label rendering.",
+@ComponentInformation(
+        name = "Default Inner Header Component",
+        description =
+                "A default inner header component for AG Grid that can be extended to customize header label rendering.",
         url = "https://www.ag-grid.com/angular-data-grid/column-headers/",
         wikiUrl = "https://github.com/JWebMP/JWebMP-AgGrid/wiki")
 
@@ -47,33 +49,26 @@ import com.jwebmp.core.plugins.ComponentInformation;
             return true;
         }
         """)
-public class DefaultInnerHeaderComponent<J extends DefaultInnerHeaderComponent<J>> extends DivSimple<J> implements INgComponent<J>
-{
-    public DefaultInnerHeaderComponent()
-    {
+public class DefaultInnerHeaderComponent<J extends DefaultInnerHeaderComponent<J>> extends DivSimple<J>
+        implements INgComponent<J> {
+    public DefaultInnerHeaderComponent() {
         setTag("span");
     }
 
     @Override
-    protected void init()
-    {
-        if (!isInitialized())
-        {
-            
-        }
+    protected void init() {
+        if (!isInitialized()) {}
         super.init();
     }
 
     @Override
-    public Boolean standaloneOverride()
-    {
+    public Boolean standaloneOverride() {
         return true;
     }
 
     @JsonRawValue
     @JsonValue
-    public String jsonRenderValue()
-    {
+    public String jsonRenderValue() {
         return AnnotationUtils.getTsFilename(getClass());
     }
 }

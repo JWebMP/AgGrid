@@ -12,7 +12,11 @@ class AgGridColumnDefTest {
         columnDef.setColId("athleteId");
         columnDef.setType("nonEditableColumn");
         columnDef.setEditable(true);
-        columnDef.setCellStyle(new java.util.HashMap<String, String>() {{ put("backgroundColor", "red"); }});
+        columnDef.setCellStyle(new java.util.HashMap<String, String>() {
+            {
+                put("backgroundColor", "red");
+            }
+        });
         columnDef.setValueParserRaw("params => Number(params.newValue)");
         columnDef.setValueSetterRaw("params => { params.data.value = params.newValue; return true; }");
         columnDef.setRowSpanRaw("params => params.data.rowSpan");
@@ -33,9 +37,12 @@ class AgGridColumnDefTest {
         assertTrue(json.contains("\"editable\" : true"));
         assertTrue(json.contains("\"cellStyle\" : {"));
         assertTrue(json.contains("\"backgroundColor\" : \"red\""));
-        assertTrue(json.contains("\"valueParser\":params => Number(params.newValue)") || json.contains("\"valueParser\" : params => Number(params.newValue)"));
-        assertTrue(json.contains("\"valueSetter\":params => { params.data.value = params.newValue; return true; }") || json.contains("\"valueSetter\" : params => { params.data.value = params.newValue; return true; }"));
-        assertTrue(json.contains("\"rowSpan\":params => params.data.rowSpan") || json.contains("\"rowSpan\" : params => params.data.rowSpan"));
+        assertTrue(json.contains("\"valueParser\":params => Number(params.newValue)")
+                || json.contains("\"valueParser\" : params => Number(params.newValue)"));
+        assertTrue(json.contains("\"valueSetter\":params => { params.data.value = params.newValue; return true; }")
+                || json.contains("\"valueSetter\" : params => { params.data.value = params.newValue; return true; }"));
+        assertTrue(json.contains("\"rowSpan\":params => params.data.rowSpan")
+                || json.contains("\"rowSpan\" : params => params.data.rowSpan"));
         assertTrue(json.contains("\"aggFunc\" : \"sum\""));
         assertTrue(json.contains("\"pivot\" : true"));
         assertTrue(json.contains("\"pivotIndex\" : 1"));
@@ -55,9 +62,12 @@ class AgGridColumnDefTest {
         String json = columnDef.toJson();
         System.out.println("Raw Functions JSON Output: " + json);
 
-        assertTrue(json.contains("\"editable\":params => params.data.canEdit") || json.contains("\"editable\" : params => params.data.canEdit"));
-        assertTrue(json.contains("\"cellStyle\":params => params.value > 10 ? {color: 'red'} : null") || json.contains("\"cellStyle\" : params => params.value > 10 ? {color: 'red'} : null"));
-        assertTrue(json.contains("\"aggFunc\":(params) => params.values.length") || json.contains("\"aggFunc\" : (params) => params.values.length"));
+        assertTrue(json.contains("\"editable\":params => params.data.canEdit")
+                || json.contains("\"editable\" : params => params.data.canEdit"));
+        assertTrue(json.contains("\"cellStyle\":params => params.value > 10 ? {color: 'red'} : null")
+                || json.contains("\"cellStyle\" : params => params.value > 10 ? {color: 'red'} : null"));
+        assertTrue(json.contains("\"aggFunc\":(params) => params.values.length")
+                || json.contains("\"aggFunc\" : (params) => params.values.length"));
     }
 
     @Test
@@ -69,7 +79,8 @@ class AgGridColumnDefTest {
         String json = columnDef.toJson();
         System.out.println("Typed Properties JSON Output: " + json);
 
-        assertTrue(json.contains("\"type\" : [ \"type1\", \"type2\" ]") || json.contains("\"type\":[\"type1\",\"type2\"]"));
+        assertTrue(json.contains("\"type\" : [ \"type1\", \"type2\" ]")
+                || json.contains("\"type\":[\"type1\",\"type2\"]"));
         assertTrue(json.contains("\"rowSpan\" : 2") || json.contains("\"rowSpan\":2"));
     }
 }

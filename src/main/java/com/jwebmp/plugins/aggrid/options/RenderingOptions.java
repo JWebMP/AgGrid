@@ -12,10 +12,12 @@ import org.jspecify.annotations.Nullable;
  * @author DevSuite
  * @since 2025
  */
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class RenderingOptions<J extends RenderingOptions<J>>
-{
+public class RenderingOptions<J extends RenderingOptions<J>> {
     /**
      * Set to false to disable row animation which is enabled by default.
      */
@@ -86,136 +88,114 @@ public class RenderingOptions<J extends RenderingOptions<J>>
 
     // Getters
 
-    public @Nullable Boolean getAnimateRows()
-    {
+    public @Nullable Boolean getAnimateRows() {
         return animateRows;
     }
 
-    public @Nullable Integer getCellFlashDuration()
-    {
+    public @Nullable Integer getCellFlashDuration() {
         return cellFlashDuration;
     }
 
-    public @Nullable Integer getCellFadeDuration()
-    {
+    public @Nullable Integer getCellFadeDuration() {
         return cellFadeDuration;
     }
 
-    public @Nullable Boolean getAllowShowChangeAfterFilter()
-    {
+    public @Nullable Boolean getAllowShowChangeAfterFilter() {
         return allowShowChangeAfterFilter;
     }
 
-    public @Nullable Boolean getSuppressColumnVirtualisation()
-    {
+    public @Nullable Boolean getSuppressColumnVirtualisation() {
         return suppressColumnVirtualisation;
     }
 
-    public @Nullable Boolean getSuppressRowVirtualisation()
-    {
+    public @Nullable Boolean getSuppressRowVirtualisation() {
         return suppressRowVirtualisation;
     }
 
-    public @Nullable Boolean getSuppressRowHoverHighlight()
-    {
+    public @Nullable Boolean getSuppressRowHoverHighlight() {
         return suppressRowHoverHighlight;
     }
 
-    public @Nullable Boolean getSuppressHorizontalScroll()
-    {
+    public @Nullable Boolean getSuppressHorizontalScroll() {
         return suppressHorizontalScroll;
     }
 
-    public @Nullable Boolean getSuppressTabbing()
-    {
+    public @Nullable Boolean getSuppressTabbing() {
         return suppressTabbing;
     }
 
-    public @Nullable Boolean getSuppressScrollOnNewData()
-    {
+    public @Nullable Boolean getSuppressScrollOnNewData() {
         return suppressScrollOnNewData;
     }
 
-    public @Nullable Boolean getSuppressAnimationFrame()
-    {
+    public @Nullable Boolean getSuppressAnimationFrame() {
         return suppressAnimationFrame;
     }
 
     // Setters with CRTP return type
 
     @SuppressWarnings("unchecked")
-    public J setAnimateRows(@Nullable Boolean animateRows)
-    {
+    public J setAnimateRows(@Nullable Boolean animateRows) {
         this.animateRows = animateRows;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setCellFlashDuration(@Nullable Integer cellFlashDuration)
-    {
+    public J setCellFlashDuration(@Nullable Integer cellFlashDuration) {
         this.cellFlashDuration = cellFlashDuration;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setCellFadeDuration(@Nullable Integer cellFadeDuration)
-    {
+    public J setCellFadeDuration(@Nullable Integer cellFadeDuration) {
         this.cellFadeDuration = cellFadeDuration;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setAllowShowChangeAfterFilter(@Nullable Boolean allowShowChangeAfterFilter)
-    {
+    public J setAllowShowChangeAfterFilter(@Nullable Boolean allowShowChangeAfterFilter) {
         this.allowShowChangeAfterFilter = allowShowChangeAfterFilter;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSuppressColumnVirtualisation(@Nullable Boolean suppressColumnVirtualisation)
-    {
+    public J setSuppressColumnVirtualisation(@Nullable Boolean suppressColumnVirtualisation) {
         this.suppressColumnVirtualisation = suppressColumnVirtualisation;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSuppressRowVirtualisation(@Nullable Boolean suppressRowVirtualisation)
-    {
+    public J setSuppressRowVirtualisation(@Nullable Boolean suppressRowVirtualisation) {
         this.suppressRowVirtualisation = suppressRowVirtualisation;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSuppressRowHoverHighlight(@Nullable Boolean suppressRowHoverHighlight)
-    {
+    public J setSuppressRowHoverHighlight(@Nullable Boolean suppressRowHoverHighlight) {
         this.suppressRowHoverHighlight = suppressRowHoverHighlight;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSuppressHorizontalScroll(@Nullable Boolean suppressHorizontalScroll)
-    {
+    public J setSuppressHorizontalScroll(@Nullable Boolean suppressHorizontalScroll) {
         this.suppressHorizontalScroll = suppressHorizontalScroll;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSuppressTabbing(@Nullable Boolean suppressTabbing)
-    {
+    public J setSuppressTabbing(@Nullable Boolean suppressTabbing) {
         this.suppressTabbing = suppressTabbing;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSuppressScrollOnNewData(@Nullable Boolean suppressScrollOnNewData)
-    {
+    public J setSuppressScrollOnNewData(@Nullable Boolean suppressScrollOnNewData) {
         this.suppressScrollOnNewData = suppressScrollOnNewData;
         return (J) this;
     }
 
     @SuppressWarnings("unchecked")
-    public J setSuppressAnimationFrame(@Nullable Boolean suppressAnimationFrame)
-    {
+    public J setSuppressAnimationFrame(@Nullable Boolean suppressAnimationFrame) {
         this.suppressAnimationFrame = suppressAnimationFrame;
         return (J) this;
     }

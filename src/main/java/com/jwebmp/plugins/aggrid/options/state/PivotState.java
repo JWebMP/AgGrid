@@ -9,12 +9,16 @@ import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 
 import java.util.List;
 
-@JsonAutoDetect(fieldVisibility = JsonAutoDetect.Visibility.ANY, getterVisibility = JsonAutoDetect.Visibility.NONE, setterVisibility = JsonAutoDetect.Visibility.NONE)
+@JsonAutoDetect(
+        fieldVisibility = JsonAutoDetect.Visibility.ANY,
+        getterVisibility = JsonAutoDetect.Visibility.NONE,
+        setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @NgDataType
 public class PivotState<T extends PivotState<T>> implements INgDataType<T> {
     @JsonProperty("pivotMode")
     public Boolean pivotMode;
+
     @JsonProperty("pivotColumnState")
     public List<ColumnState<?>> pivotColumnState;
 

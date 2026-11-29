@@ -9,8 +9,7 @@ import com.fasterxml.jackson.annotation.JsonValue;
  * @author DevSuite
  * @since 2025
  */
-public enum DomLayoutType
-{
+public enum DomLayoutType {
     /**
      * Standard layout with all grid features.
      */
@@ -28,23 +27,18 @@ public enum DomLayoutType
 
     private final String value;
 
-    DomLayoutType(String value)
-    {
+    DomLayoutType(String value) {
         this.value = value;
     }
 
     @JsonValue
-    public String getValue()
-    {
+    public String getValue() {
         return value;
     }
 
-    public static DomLayoutType fromString(String value)
-    {
-        for (DomLayoutType type : DomLayoutType.values())
-        {
-            if (type.value.equalsIgnoreCase(value))
-            {
+    public static DomLayoutType fromString(String value) {
+        for (DomLayoutType type : DomLayoutType.values()) {
+            if (type.value.equalsIgnoreCase(value)) {
                 return type;
             }
         }
@@ -52,8 +46,7 @@ public enum DomLayoutType
     }
 
     @Override
-    public String toString()
-    {
+    public String toString() {
         return value;
     }
 }
