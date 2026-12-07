@@ -3,19 +3,30 @@ package com.jwebmp.plugins.aggrid.options;
 import com.jwebmp.plugins.aggrid.options.enums.RowSelectionMode;
 import com.jwebmp.plugins.aggrid.options.state.FilterState;
 import org.junit.jupiter.api.Test;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.ObjectMapper;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 class AgGridOptionsTest {
 
     @Test
-    void configureSelection() {
+    void serializesConfiguredSelectionAndGrouping() {
         AgGridOptions<?> options = new AgGridOptions<>();
         options.configureSelection().setRowSelection(RowSelectionMode.MULTIPLE);
-
         options.configureRowGrouping().setRowGroupPanelShow("onlyWhenGrouping");
 
-        System.out.println(options.toJson());
+        ObjectMapper mapper = new ObjectMapper();
+        JsonNode json = mapper.readTree(options.toJson());
+
+        assertEquals("multiple", json.path("rowSelection").stringValue(null), "rowSelection");
+        assertEquals("onlyWhenGrouping", json.path("rowGroupPanelShow").stringValue(null), "rowGroupPanelShow");
+
+        JsonNode unsetSelection = mapper.readTree(new AgGridOptions<>().toJson());
+        assertTrue(unsetSelection.isObject(), "Unset selection should still serialize to a JSON object");
+        assertFalse(unsetSelection.has("rowSelection"), "rowSelection should be absent when unset");
     }
 
     @Test
