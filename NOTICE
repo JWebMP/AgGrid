@@ -1,0 +1,15 @@
+JWebMP aggrid
+Copyright (c) JWebMP contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This plugin declares the following third-party libraries as npm dependencies. They are
+downloaded by the application build and are not redistributed in this artifact; each remains
+under its own licence.
+
+  ag-grid-angular - MIT - https://github.com/ag-grid/ag-grid#readme
+  ag-grid-community - MIT - https://www.ag-grid.com/
+  ag-grid-enterprise - Commercial - https://www.ag-grid.com/
+
+Licence of the following libraries must be confirmed or obtained separately before use:
+  ag-grid-enterprise (Commercial)
