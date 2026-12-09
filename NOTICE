@@ -11,5 +11,7 @@ under its own licence.
   ag-grid-community - MIT - https://www.ag-grid.com/
   ag-grid-enterprise - Commercial - https://www.ag-grid.com/
 
-Licence of the following libraries must be confirmed or obtained separately before use:
-  ag-grid-enterprise (Commercial)
+Commercial licence required for ag-grid-enterprise:
+  ag-grid-enterprise is proprietary software of AG Grid Ltd, not covered by the Apache License of
+  this plugin, and not redistributed here. Enterprise features require a licence from AG Grid Ltd
+  (https://www.ag-grid.com/license-pricing/); without a key they run in evaluation mode.
