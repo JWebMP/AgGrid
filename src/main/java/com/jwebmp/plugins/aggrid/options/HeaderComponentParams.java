@@ -7,13 +7,15 @@ import com.jwebmp.plugins.aggrid.headers.DefaultInnerHeaderComponent;
 
 /**
  * Represents headerComponentParams for AG Grid headers, allowing template overrides and inner header components.
+ *
+ * @param <J> the self-referencing generic type
  */
 @JsonAutoDetect(
         fieldVisibility = JsonAutoDetect.Visibility.ANY,
         getterVisibility = JsonAutoDetect.Visibility.NONE,
         setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
-public class HeaderComponentParams {
+public class HeaderComponentParams<J extends HeaderComponentParams<J>> {
     /**
      * Custom HTML template for the Provided Header Component. Should re-use the same data-ref attributes.
      */
@@ -36,26 +38,26 @@ public class HeaderComponentParams {
         return template;
     }
 
-    public HeaderComponentParams setTemplate(String template) {
+    public @org.jspecify.annotations.NonNull J setTemplate(String template) {
         this.template = template;
-        return this;
+        return (J) this;
     }
 
     public DefaultInnerHeaderComponent<?> getInnerHeaderComponent() {
         return innerHeaderComponent;
     }
 
-    public HeaderComponentParams setInnerHeaderComponent(DefaultInnerHeaderComponent<?> innerHeaderComponent) {
+    public @org.jspecify.annotations.NonNull J setInnerHeaderComponent(DefaultInnerHeaderComponent<?> innerHeaderComponent) {
         this.innerHeaderComponent = innerHeaderComponent;
-        return this;
+        return (J) this;
     }
 
     public Object getInnerHeaderComponentParams() {
         return innerHeaderComponentParams;
     }
 
-    public HeaderComponentParams setInnerHeaderComponentParams(Object innerHeaderComponentParams) {
+    public @org.jspecify.annotations.NonNull J setInnerHeaderComponentParams(Object innerHeaderComponentParams) {
         this.innerHeaderComponentParams = innerHeaderComponentParams;
-        return this;
+        return (J) this;
     }
 }

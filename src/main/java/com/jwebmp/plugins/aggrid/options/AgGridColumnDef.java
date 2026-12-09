@@ -615,7 +615,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * Parameters for the Provided Header Component, allowing template and inner header customization
      */
     @JsonProperty("headerComponentParams")
-    private HeaderComponentParams headerComponentParams;
+    private HeaderComponentParams<?> headerComponentParams;
 
     /**
      * Whether to automatically adjust header height based on content
@@ -1171,7 +1171,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      *
      * @return The headerComponentParams
      */
-    public HeaderComponentParams getHeaderComponentParams() {
+    public HeaderComponentParams<?> getHeaderComponentParams() {
         return headerComponentParams;
     }
 
@@ -1181,7 +1181,7 @@ public class AgGridColumnDef<J extends AgGridColumnDef<J>> extends JavaScriptPar
      * @param headerComponentParams The params object
      * @return This object
      */
-    public @org.jspecify.annotations.NonNull J setHeaderComponentParams(HeaderComponentParams headerComponentParams) {
+    public @org.jspecify.annotations.NonNull J setHeaderComponentParams(HeaderComponentParams<?> headerComponentParams) {
         this.headerComponentParams = headerComponentParams;
         return (J) this;
     }

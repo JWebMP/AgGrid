@@ -17,11 +17,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The options for AG Grid
+ * The options for AG Grid (legacy flat model, retained for source compatibility).
  *
  * @author YourName
  * @since 2023
+ * @deprecated superseded by the modular {@link AgGridOptions}; not used by {@link com.jwebmp.plugins.aggrid.AgGrid}
  */
+@Deprecated
 @JsonAutoDetect(
         fieldVisibility = JsonAutoDetect.Visibility.ANY,
         getterVisibility = JsonAutoDetect.Visibility.NONE,
@@ -3259,13 +3261,16 @@ public class AgGridOptionsLegacy<J extends AgGridOptionsLegacy<J>> extends JavaS
     @JsonProperty("cacheOverflowSize")
     private Integer cacheOverflowSize;
 
-    @JsonProperty("maxConcurrentDatasourceRequests")
+    /** Shares its upstream property name with the server-side row model field, which is the serialised one. */
+    @JsonIgnore
     private Integer infiniteMaxConcurrentDatasourceRequests;
 
-    @JsonProperty("cacheBlockSize")
+    /** Shares its upstream property name with the server-side row model field, which is the serialised one. */
+    @JsonIgnore
     private Integer infiniteCacheBlockSize;
 
-    @JsonProperty("maxBlocksInCache")
+    /** Shares its upstream property name with the server-side row model field, which is the serialised one. */
+    @JsonIgnore
     private Integer infiniteMaxBlocksInCache;
 
     @JsonProperty("infiniteInitialRowCount")

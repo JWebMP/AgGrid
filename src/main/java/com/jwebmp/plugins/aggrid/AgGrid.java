@@ -20,6 +20,7 @@ import com.jwebmp.core.base.angular.client.services.interfaces.IComponent;
 import com.jwebmp.core.base.angular.client.services.interfaces.INgComponent;
 import com.jwebmp.core.base.angular.implementations.WebSocketAbstractCallReceiver;
 import com.jwebmp.core.base.html.DivSimple;
+import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 import com.jwebmp.core.plugins.ComponentInformation;
 import com.jwebmp.plugins.aggrid.cellrenderers.DefaultCellRenderer;
 import com.jwebmp.plugins.aggrid.cellrenderers.ICellRenderer;
@@ -451,10 +452,7 @@ public abstract class AgGrid<J extends AgGrid<J>> extends DivSimple<J> implement
      * @return This object
      */
     public J addRowData(Object rowData) {
-        Object existing = getOptions().getRowData();
-        if (existing instanceof List) {
-            ((List<Object>) existing).add(rowData);
-        }
+        rowDataList().add(rowData);
         return (J) this;
     }
 
@@ -465,11 +463,24 @@ public abstract class AgGrid<J extends AgGrid<J>> extends DivSimple<J> implement
      * @return This object
      */
     public J addRowData(List<Object> rowData) {
-        Object existing = getOptions().getRowData();
-        if (existing instanceof List) {
-            ((List<Object>) existing).addAll(rowData);
+        if (rowData != null) {
+            rowDataList().addAll(rowData);
         }
         return (J) this;
+    }
+
+    /**
+     * Returns the mutable row data list of the options, creating it when no row data has been set yet (previously
+     * rows added before any call to setRowData were silently dropped).
+     */
+    private List<Object> rowDataList() {
+        Object existing = getOptions().getRowData();
+        if (existing instanceof List) {
+            return (List<Object>) existing;
+        }
+        List<Object> created = new ArrayList<>();
+        getOptions().setRowData(created);
+        return created;
     }
 
     @Override
@@ -626,14 +637,17 @@ public abstract class AgGrid<J extends AgGrid<J>> extends DivSimple<J> implement
                 List<?> rowDataList = (List<?>) options.getRowData();
                 if (!rowDataList.isEmpty()) {
                     // Emit a local TS field and bind to it
-                    fields.add("rowData: any[] = " + rowDataList.toString() + ";");
+                    // Serialise as JSON: List.toString() would emit Java syntax such as {id=1, name=Ann}
+                    fields.add("rowData: any[] = " + new JavaScriptPart<>().objectAsString(rowDataList) + ";");
                     addAttribute("[rowData]", "rowData");
                 }
             }
         }
 
-        fields.add("getRowId: GetRowIdFunc = (params: GetRowIdParams) => String(params.data." + getRowIdFieldName()
-                + ");");
+        if (!Strings.isNullOrEmpty(getRowIdFieldName())) {
+            fields.add("getRowId: GetRowIdFunc = (params: GetRowIdParams) => String(params.data." + getRowIdFieldName()
+                    + ");");
+        }
 
         // Add default column definition field
         if (options != null && options.getDefaultColDef() != null) {

@@ -21,7 +21,7 @@ import jakarta.validation.constraints.NotNull;
         pluginName = "AG Grid",
         pluginDescription = "AG Grid is a feature-rich data grid supporting multiple frameworks",
         pluginUniqueName = "ag-grid",
-        pluginVersion = "34.2.0",
+        pluginVersion = "36.3.0",
         pluginCategories = "grid, table, data, ui, web ui, framework",
         pluginSubtitle = "AG Grid is a feature-rich data grid supporting multiple frameworks",
         pluginSourceUrl = "https://www.ag-grid.com/",
@@ -34,10 +34,10 @@ import jakarta.validation.constraints.NotNull;
         pluginGroupId = "com.jwebmp.plugins",
         pluginArtifactId = "ag-grid",
         pluginModuleName = "com.jwebmp.plugins.aggrid",
-        pluginLastUpdatedDate = "2023-01-01",
+        pluginLastUpdatedDate = "2026-12-09",
         pluginStatus = PluginStatus.Released)
-@TsDependency(value = "ag-grid-community", version = "^35.0.0")
-@TsDependency(value = "ag-grid-angular", version = "^35.0.0")
+@TsDependency(value = "ag-grid-community", version = "^36.3.0")
+@TsDependency(value = "ag-grid-angular", version = "^36.3.0")
 
 /*@NgScript(name = "AG Grid", value = "node_modules/ag-grid-community/dist/ag-grid-community.min.js")*/
 // @NgStyleSheet(name = "AG Grid", value = "node_modules/ag-grid-community/styles/ag-grid.css")
