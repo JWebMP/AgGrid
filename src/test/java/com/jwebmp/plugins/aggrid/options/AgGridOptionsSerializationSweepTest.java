@@ -99,7 +99,7 @@ class AgGridOptionsSerializationSweepTest {
         options.setPaginationPageSize(25);
 
         JsonNode json = MAPPER.readTree(options.toJson());
-        assertEquals("single", json.path("rowSelection").stringValue(null));
+        assertEquals("singleRow", json.path("rowSelection").path("mode").stringValue(null));
         assertEquals("fitGridWidth", json.path("autoSizeStrategy").stringValue(null));
         assertEquals(25, json.path("paginationPageSize").asInt());
 

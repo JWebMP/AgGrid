@@ -55,6 +55,18 @@ public class RowSelectionOptionsTest {
     }
 
     @Test
+    public void modeSerialisesAsTheObjectFormValuesAgGridExpects() throws Exception {
+        tools.jackson.databind.ObjectMapper mapper = new tools.jackson.databind.ObjectMapper();
+        RowSelectionOptions<?> multi = new RowSelectionOptions<>(RowSelectionMode.MULTIPLE);
+        multi.setCheckboxes(true);
+        tools.jackson.databind.JsonNode multiJson = mapper.readTree(mapper.writeValueAsString(multi));
+        assertEquals("multiRow", multiJson.path("mode").asText());
+        assertEquals(true, multiJson.path("checkboxes").asBoolean());
+        assertEquals("singleRow", mapper.readTree(mapper.writeValueAsString(new RowSelectionOptions<>(RowSelectionMode.SINGLE))).path("mode").asText());
+        assertFalse(mapper.readTree(mapper.writeValueAsString(new RowSelectionOptions<>())).has("mode"));
+    }
+
+    @Test
     public void testSingleRowSelection() {
         // Create row selection options for single selection
         RowSelectionOptions<?> options = new RowSelectionOptions<>();

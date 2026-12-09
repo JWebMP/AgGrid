@@ -1,6 +1,7 @@
 package com.jwebmp.plugins.aggrid.options;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.jwebmp.plugins.aggrid.options.enums.CheckboxLocation;
@@ -21,8 +22,16 @@ public class RowSelectionOptions<J extends RowSelectionOptions<J>> {
     /**
      * The row selection mode (single or multiple)
      */
-    @JsonProperty("mode")
+    @JsonIgnore
     private RowSelectionMode mode;
+
+    /**
+     * Serialises the mode as the {@code singleRow} / {@code multiRow} values AG Grid 32.2+ expects.
+     */
+    @JsonProperty("mode")
+    private String modeForSerialisation() {
+        return mode == null ? null : mode.getGridValue();
+    }
 
     /**
      * Whether to show checkboxes for row selection

@@ -21,7 +21,9 @@ class AgGridOptionsTest {
         ObjectMapper mapper = new ObjectMapper();
         JsonNode json = mapper.readTree(options.toJson());
 
-        assertEquals("multiple", json.path("rowSelection").stringValue(null), "rowSelection");
+        assertEquals("multiRow", json.path("rowSelection").path("mode").stringValue(null), "rowSelection is the object form, the bare string is deprecated by AG Grid (#306)");
+        assertTrue(json.path("rowSelection").path("enableClickSelection").asBoolean(false), "clicking a row still selects it, as the deprecated string form did");
+        assertFalse(json.path("rowSelection").path("checkboxes").asBoolean(true), "no checkbox column appears, as with the deprecated string form");
         assertEquals("onlyWhenGrouping", json.path("rowGroupPanelShow").stringValue(null), "rowGroupPanelShow");
 
         JsonNode unsetSelection = mapper.readTree(new AgGridOptions<>().toJson());

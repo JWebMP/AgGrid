@@ -1,10 +1,13 @@
 package com.jwebmp.plugins.aggrid.options;
 
 import com.fasterxml.jackson.annotation.JsonAutoDetect;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.jwebmp.plugins.aggrid.options.enums.RowSelectionMode;
 import org.jspecify.annotations.Nullable;
+
+import java.util.Map;
 
 /**
  * AG Grid Selection Options.
@@ -19,7 +22,7 @@ import org.jspecify.annotations.Nullable;
         setterVisibility = JsonAutoDetect.Visibility.NONE)
 @JsonInclude(JsonInclude.Include.NON_NULL)
 public class SelectionOptionsExpanded<J extends SelectionOptionsExpanded<J>> {
-    @JsonProperty("rowSelection")
+    @JsonIgnore
     private @Nullable RowSelectionMode rowSelection;
 
     @JsonProperty("cellSelection")
@@ -39,6 +42,19 @@ public class SelectionOptionsExpanded<J extends SelectionOptionsExpanded<J>> {
 
     @JsonProperty("suppressMultiSort")
     private @Nullable Boolean suppressMultiSort;
+
+    /**
+     * Serialises the row selection in the object form AG Grid 32.2+ expects
+     * ({@code rowSelection: {mode: 'multiRow'}}); the bare {@code "multiple"} string is deprecated
+     * (AG Grid warning #306).
+     */
+    @JsonProperty("rowSelection")
+    private @Nullable Map<String, Object> rowSelectionForSerialisation() {
+        if (rowSelection == null) {
+            return null;
+        }
+        return rowSelection.toGridOption();
+    }
 
     // Getters
 

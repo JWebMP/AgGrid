@@ -552,7 +552,7 @@ public abstract class AgGrid<J extends AgGrid<J>> extends DivSimple<J> implement
                     // Bind to a component field rather than inlining the object to avoid breaking HTML
                     addAttribute(
                             "[rowSelection]",
-                            "'" + options.configureSelection().getRowSelection().getValue() + "'");
+                            options.configureSelection().getRowSelection().toGridOptionLiteral());
                     addAttribute("(rowSelected)", "rowSelected($event)");
                 } else if (!onRowSelectJS().isEmpty()) {
                     addAttribute("(rowSelected)", "rowSelected($event)");

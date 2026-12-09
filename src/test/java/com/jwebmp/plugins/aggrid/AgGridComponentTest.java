@@ -62,7 +62,7 @@ class AgGridComponentTest {
         assertTrue(html.contains("[columnDefs]=\"columnDefs\""), html);
         assertTrue(html.contains("[rowData]=\"rowData\""), html);
         assertTrue(html.contains("[getRowId]=\"getRowId\""), html);
-        assertTrue(html.contains("[rowSelection]=\"'multiple'\""), html);
+        assertTrue(html.contains("[rowSelection]=\"{mode: 'multiRow', enableClickSelection: true, checkboxes: false, headerCheckbox: false}\""), html);
         assertTrue(html.contains("(rowSelected)=\"rowSelected($event)\""), html);
         assertTrue(html.contains("(gridReady)=\"onGridReady($event)\""), html);
     }
